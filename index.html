@@ -101,12 +101,12 @@ time{flex:none}
 <p>交稿前，怎样查清这三个人的差距？跟着一项虚构的步态训练研究，整理文献、回看原句、比较证据，再从图注一路查到随访记录。</p>
 <section aria-label="视频与章节">
 <div><div class="player">
-<video id="film" controls playsinline preload="metadata" poster="reflantern-preview.webp" src="reflantern-720.mp4" aria-label="卷中灯 reflantern 科研工作区演示，普通话解说，画面内含中文字幕" aria-describedby="film-note">
-<a href="reflantern.mp4">下载演示视频</a></video>
+<video id="film" controls playsinline preload="metadata" poster="reflantern-preview.webp" src="reflantern-720.mp4?voice=2" aria-label="卷中灯 reflantern 科研工作区演示，普通话解说，画面内含中文字幕" aria-describedby="film-note">
+<a href="reflantern.mp4?voice=2">下载演示视频</a></video>
 <button id="start" type="button" aria-label="播放卷中灯 reflantern 科研演示"></button>
 </div>
 <p id="reader" aria-hidden="true"></p>
-<div class="links"><span>01:40　·　中文解说及字幕<select id="quality" aria-label="播放清晰度"><option value="reflantern-720.mp4">流畅 720p</option><option value="reflantern.mp4">高清 1080p</option></select></span><div><a href="reflantern.mp4" download="reflantern.mp4">下载 1080p MP4</a><a href="reflantern.zh-Hans.srt" download>下载中文字幕</a></div></div>
+<div class="links"><span>01:40　·　中文解说及字幕<select id="quality" aria-label="播放清晰度"><option value="reflantern-720.mp4">流畅 720p</option><option value="reflantern.mp4">高清 1080p</option></select></span><div><a href="reflantern.mp4?voice=2" download="reflantern.mp4">下载 1080p MP4</a><a href="reflantern.zh-Hans.srt" download>下载中文字幕</a></div></div>
 <p id="film-note">本片展示 Mac 3.3.1 完整版。免费版与 Pro 的功能规划请看<a href="#editions">版本说明</a>。</p></div>
 <nav aria-label="选择章节播放">
 <button type="button" data-time="0"><time>00:00</time>三个人的差距</button>
@@ -132,7 +132,7 @@ time{flex:none}
 </details>
 <footer>演示使用卷中灯 reflantern Mac 3.3.1 的文献研究界面，在隔离环境中加载虚构文献与模拟项目。操作片段与界面关键帧经过剪辑，叠加了指针、局部放大与字幕。<br>
 片中模拟改稿回读。软件提示已绑定的文字发生变化，作者沿记录核对人数后手动修订图注。文献、人数和结果仅为操作示例。<br>
-普通话旁白由本机 Qwen3-TTS 合成，配乐由 Sound 生成。<a href="https://github.com/LiuyiLab/reflantern">查看项目说明 ↗</a></footer>
+普通话旁白由本机 Kokoro 合成，配乐由 Sound 生成。<a href="https://github.com/LiuyiLab/reflantern">查看项目说明 ↗</a></footer>
 </main>
 <script>
 const player=document.getElementById('film'),start=document.getElementById('start'),buttons=[...document.querySelectorAll('nav button')];
@@ -162,7 +162,7 @@ start.onclick=()=>go(player.ended?0:resume);
 quality.onchange=()=>{
  const at=player.ended?0:player.readyState?player.currentTime:resume;
  const playing=!player.paused;
- player.src=quality.value;
+ player.src=quality.value+'?voice=2';
  go(at,playing);
 };
 for(const btn of document.querySelectorAll('button[data-time]'))btn.onclick=()=>{
