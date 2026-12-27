@@ -1,4 +1,39 @@
-[← 返回双平台首页](../README.md)　·　[Mac 图文指南](../macos/README.md)
+[← 返回项目首页](../README.md)　·　[下载离线指南](https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-lite.1/reflantern-3.3.1-Lite-Windows-Guide.html)
+
+# 卷中灯 RefLantern Lite 3.3.1 · Windows
+
+**[下载 Windows x64 安装包（EXE）](https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-lite.1/reflantern-3.3.1-Lite-Windows-x64-Setup.exe)**　·　[发布说明](https://github.com/LiuyiLab/reflantern/releases/tag/v3.3.1-lite.1)　·　[SHA-256 校验文件](https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-lite.1/SHA256SUMS)
+
+在电脑上检索 PDF 和 Office 文档，查看 Zotero 个人库，打开原文核对摘录。免费试用，无需注册、激活或填写 API 密钥。
+
+- **先试检索和阅读。** 在「个人知识库」导入一个文件夹，等索引完成后，打开「文献库 · Zotero」搜索关键词。可以查看单篇正文、阅读 PDF 并记笔记。以上操作无需模型。
+- **只读访问 Zotero。** 在本机启动 Zotero 并允许本机 API 访问，即可查看个人库题录与已索引的文本。Lite 不移动附件，不写回分类。
+- **按需开启本机问答。** 从「本地模型」下载或导入所需组件，再回到「对话工作区」。安装包不含大模型权重。下载组件需要联网，本机推理需要支持 AVX2 的处理器。
+
+Lite 不含 Pro 的科研项目、系统综述与原始研究工作区、论文写作、WPS 联动、批量全文分析和外部模型 API。
+
+**安装条件**　Windows 10 2004 及以上版本或 Windows 11，均需 x64 系统。文献库界面需要 Microsoft Edge WebView2。安装包未做商业代码签名，请核对 SHA-256 并遵循设备安全策略。
+
+**与已有版本共存**　Lite 独立安装，首次打开是空库。旧版数据和设置不会自动导入。卸载保留本地记录、资料和另行下载的模型。
+
+## 如何核对安装包
+
+在下载文件夹打开 PowerShell，运行下面的命令。将结果与 [SHA256SUMS](https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-lite.1/SHA256SUMS) 中同名 EXE 对应的 64 位十六进制值逐位比较。若不一致，请停止安装。
+
+```powershell
+Get-FileHash -Algorithm SHA256 .\reflantern-3.3.1-Lite-Windows-x64-Setup.exe
+```
+
+## 数据与卸载
+
+程序默认安装在 `%LOCALAPPDATA%\Programs\RefLantern-Lite`，快捷方式为「卷中灯 reflantern Lite」。本地索引、摘录及对话保存在 `%LOCALAPPDATA%\MuseGlimmerLite` 下，没有额外加密。请只导入有权处理的资料。共享电脑可先使用示例文件。
+
+可从 Windows 设置中的应用列表卸载 Lite。需要清理模型时，请先检查模型路径，避免移除其他版本仍使用的文件。
+
+本次在 Windows Server 2025 自动化环境中验证安装、界面、文件读取、小型 GGUF 推理和卸载。Windows 10/11 实体电脑、不同显卡和大模型仍需更多兼容性反馈。[反馈问题](https://github.com/LiuyiLab/reflantern/issues)时请隐去个人信息、文件路径和文献内容。
+
+<details>
+<summary>已安装旧版？展开 Windows 3.3.1 R2 完整版说明（下载暂停）</summary>
 
 只整理资料、检索和浏览图谱时无需下载模型。文字问答可选 4B 或 9B。建议 32 GB 内存针对 27B 和 30B 大模型。打开「模型与 API」设置本库的模型、空闲释放时间和外发权限，默认仅本机。点「全库知识图谱」查看相邻文档或建立双链。
 
@@ -19,7 +54,7 @@
 <p align="center">在自己的电脑上读文档、看图片、跨资料提问，再点开原文核对。</p>
 <p align="center"><b>中文 3.3.1 R2</b>　·　Windows x64　·　图形化安装　·　本机推理</p>
 
-**免费版准备中。** 完整版下载入口已暂停。以下为历史版本使用说明。
+以下内容仅适用于旧版 Windows 完整版。
 <p align="center"><a href="docs/guide.md">图文指南</a>　·　<a href="../macos/README.md">Mac 版</a></p>
 
 ![Windows 对话工作区](docs/home.png)
@@ -121,3 +156,5 @@
 Windows 构建机使用小型 GGUF 验证引擎和流式对话，尚未在 Windows 实体电脑上完成 30B 全量推理、不同显卡及系统媒体组件的兼容性验证。
 
 [详细指南](docs/guide.md) · [隐私扫描](../PRIVACY.md) · [模型条款](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-GGUF) · [第三方说明](NOTICE.md) · [问题反馈](https://github.com/LiuyiLab/reflantern/issues)
+
+</details>

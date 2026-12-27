@@ -1,13 +1,28 @@
 <p align="center"><img src="windows/icon.png" width="100" alt="卷中灯 reflantern"></p>
-<h1 align="center">卷中灯 reflantern</h1>
-<p align="center">从一篇 PDF 找到证据，回到原文核对，再写进自己的稿子。</p>
-<p align="center"><a href="https://liuyilab.github.io/reflantern/">产品主页</a> · <a href="https://liuyilab.github.io/reflantern/#film">观看科研演示 · 02:12</a> · <a href="PRIVACY.md">隐私说明</a></p>
+<h1 align="center">卷中灯 RefLantern Lite</h1>
+<p align="center">在本机查找文献、阅读原文，向自己的资料提问。</p>
+<p align="center"><a href="https://liuyilab.github.io/reflantern/">产品主页</a> · <a href="windows/README.md">Windows 使用指南</a> · <a href="https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-lite.1/reflantern-3.3.1-Lite-Windows-Guide.html">下载离线指南</a></p>
 
-## 免费版准备中
+## Windows 免费试用版 · 3.3.1 Lite
 
-Mac 和 Windows 完整版下载入口已暂停。免费版计划保留文献库、Zotero、基础阅读、本地模型和基础问答。科研项目、综述与原始研究、论文写作、批量分析和多 API 自动切换计划归入 Pro。
+**[下载 Windows x64 安装包（EXE）](https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-lite.1/reflantern-3.3.1-Lite-Windows-x64-Setup.exe)**　·　[发布说明](https://github.com/LiuyiLab/reflantern/releases/tag/v3.3.1-lite.1)　·　[SHA-256 校验文件](https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-lite.1/SHA256SUMS)
 
-以下内容介绍此前发布的版本，已安装的客户端可继续使用。
+在电脑上检索 PDF 和 Office 文档，查看 Zotero 个人库，打开原文核对摘录。免费试用，无需注册、激活或填写 API 密钥。
+
+- **先试检索和阅读。** 在「个人知识库」导入一个文件夹，等索引完成后，打开「文献库 · Zotero」搜索关键词。可以查看单篇正文、阅读 PDF 并记笔记。以上操作无需模型。
+- **只读访问 Zotero。** 在本机启动 Zotero 并允许本机 API 访问，即可查看个人库题录与已索引的文本。Lite 不移动附件，不写回分类。
+- **按需开启本机问答。** 从「本地模型」下载或导入所需组件，再回到「对话工作区」。安装包不含大模型权重。下载组件需要联网，本机推理需要支持 AVX2 的处理器。
+
+Lite 不含 Pro 的科研项目、系统综述与原始研究工作区、论文写作、WPS 联动、批量全文分析和外部模型 API。
+
+**安装条件**　Windows 10 2004 及以上版本或 Windows 11，均需 x64 系统。文献库界面需要 Microsoft Edge WebView2。安装包未做商业代码签名，请核对 SHA-256 并遵循设备安全策略。
+
+**与已有版本共存**　Lite 独立安装，首次打开是空库。旧版数据和设置不会自动导入。卸载保留本地记录、资料和另行下载的模型。
+
+本次仅提供 Windows x64 版。Mac 和 Windows 完整版下载入口仍暂停。下方演示及仓库中的历史源码用于说明旧版功能，Lite 的功能范围以本页上方说明和[使用指南](windows/README.md)为准。
+
+<details>
+<summary>查看旧版 Mac 和 Windows 的使用说明、历史演示与构建资料</summary>
 
 两个平台均支持本地检索、中文问答、文献图谱、Zotero 题录读取及批量改显示名。勾选文献后点「一键重命名」和「一键应用」。默认保留原件、附件路径及引用题名，可恢复默认显示。纯编号文件尝试从已索引文字提取题名，识别不清时跳过。**Zotero 链接附件请勿另选磁盘改名。**
 
@@ -15,7 +30,7 @@ Mac 和 Windows 完整版下载入口已暂停。免费版计划保留文献库�
 
 从 Glimmer 升级前请备份数据和旧应用，退出后原位更新。继续使用已有模型、库和 [MCP 连接器](docs/mcp.md)。安装包不含模型。Mac 为本机临时签名，Windows 未做商业代码签名。请核验下载文件，遵守本机安全策略。[隐私说明](PRIVACY.md) · [从源码构建](docs/build.md)
 
-## 这 42 米，跟谁比？
+## Mac 完整版演示 · 这 42 米，跟谁比？
 
 “居家训练让患者多走了 42 米，效果持续半年。” 审稿人追问后，这句话还能保留多少？
 
@@ -240,3 +255,5 @@ Windows 需要 Microsoft Edge WebView2 运行时。
 [macOS 源码与指南](macos/) · [Windows 源码与指南](windows/) · [双平台构建](docs/build.md) · [发布前隐私检查](PRIVACY.md)
 
 非官方客户端，采用 [MIT 许可](LICENSE)。[模型](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-GGUF)、[llama.cpp](https://github.com/ggml-org/llama.cpp) 和[其他依赖](windows/NOTICE.md)各自遵循上游许可。
+
+</details>
