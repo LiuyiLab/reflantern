@@ -11,7 +11,7 @@ $compiler = 'C:\Program Files (x86)\Inno Setup 6\ISCC.exe'
 & $compiler /Qp install.iss
 if ($LASTEXITCODE) { throw 'Installer build failed' }
 $installer = (Get-ChildItem out/release/*Setup.exe).FullName
-$dest = Join-Path $env:RUNNER_TEMP "卷中灯 reflantern Check"
+$dest = Join-Path $env:RUNNER_TEMP "reflantern Check"
 $shell = New-Object -ComObject WScript.Shell
 $desktop = [Environment]::GetFolderPath('DesktopDirectory')
 $old = Join-Path $desktop 'Muse Glimmer.lnk'
@@ -23,7 +23,14 @@ if ($env:GITHUB_ACTIONS -eq 'true' -and !(Test-Path $old)) {
 $inst = Start-Process $installer -ArgumentList @('/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART',"/DIR=""$dest""") -Wait -PassThru
 if ($inst.ExitCode) {throw "Installation failed: $($inst.ExitCode)"}
 $link = Join-Path $desktop '卷中灯 reflantern.lnk'
-if (!(Test-Path $link) -or $shell.CreateShortcut($link).TargetPath -ne "$dest\MuseGlimmer.exe") {throw 'Wrong desktop shortcut'}
+# WScript.Shell rejects non-ANSI paths on an English runner. Check the actual
+# localized link and read its bytes under an ASCII alias without saving it.
+if (!(Test-Path -LiteralPath $link -PathType Leaf)) {throw 'Missing localized desktop shortcut'}
+$testLink = Join-Path $env:RUNNER_TEMP ("shortcut-"+[guid]::NewGuid().ToString("N")+".lnk")
+Copy-Item -LiteralPath $link -Destination $testLink
+if ((Get-FileHash -LiteralPath $testLink).Hash -ne (Get-FileHash -LiteralPath $link).Hash -or
+    $shell.CreateShortcut($testLink).TargetPath -ne "$dest\MuseGlimmer.exe") {throw 'Wrong desktop shortcut'}
+Write-Host 'PASS: localized desktop shortcut and exact executable path'
 if ($legacy -and (Test-Path $old)) {throw 'Legacy shortcut still present'}
 if ((Get-Item "$dest/MuseGlimmer.exe").VersionInfo.ProductName -ne '卷中灯 reflantern') {throw 'Wrong product name'}
 foreach($name in @('MuseGlimmer.exe','glimmer-office.exe','Office-Licenses.txt','Guide.html','LICENSE','NOTICE.md')){
