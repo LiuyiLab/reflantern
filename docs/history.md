@@ -1,6 +1,6 @@
 # 历史版本
 
-[下载当前版本](https://github.com/LiuyiLab/reflantern/releases/latest) · [观看康复医学备课演示](https://liuyilab.github.io/reflantern/#film) · [反馈问题](https://github.com/LiuyiLab/reflantern/issues)
+[下载当前版本](https://github.com/LiuyiLab/reflantern/releases/latest) · [观看卷中灯 reflantern 科研演示](https://liuyilab.github.io/reflantern/#film) · [反馈问题](https://github.com/LiuyiLab/reflantern/issues)
 
 从 [v1.6.0](https://github.com/LiuyiLab/reflantern/releases/tag/v1.6.0) 起，Mac 和 Windows 在同一版本中发布。原 [Windows 1.6 预览版](https://github.com/LiuyiLab/reflantern/releases/tag/v1.6) 仍使用 v1.6 标签。早期 Mac 版本使用 mac-v 前缀，保留各自的源码和原始安装包。
 

@@ -1,7 +1,7 @@
 <p align="center"><img src="windows/icon.png" width="100" alt="卷中灯 reflantern"></p>
 <h1 align="center">卷中灯 reflantern</h1>
 <p align="center">从一篇 PDF 找到证据，回到原文核对，再写进自己的稿子。</p>
-<p align="center"><a href="https://liuyilab.github.io/reflantern/">产品主页与演示</a> · <a href="PRIVACY.md">隐私说明</a></p>
+<p align="center"><a href="https://liuyilab.github.io/reflantern/">产品主页</a> · <a href="https://liuyilab.github.io/reflantern/#film">观看科研演示 · 01:40</a> · <a href="PRIVACY.md">隐私说明</a></p>
 
 ## 免费版准备中
 
@@ -15,9 +15,21 @@ Mac 和 Windows 完整版下载入口已暂停。免费版计划保留文献库�
 
 从 Glimmer 升级前请备份数据和旧应用，退出后原位更新。继续使用已有模型、库和 [MCP 连接器](docs/mcp.md)。安装包不含模型。Mac 为本机临时签名，Windows 未做商业代码签名。请核验下载文件，遵守本机安全策略。[隐私说明](PRIVACY.md) · [从源码构建](docs/build.md)
 
+## 100 秒看卷中灯 reflantern
+
+图注写着 107 人，分析记录却是 104 人。交稿前，怎么查清这三个人的差距？
+
+[![播放卷中灯 reflantern 科研演示，107 人，还是 104 人？](https://liuyilab.github.io/reflantern/reflantern-cover.jpg)](https://liuyilab.github.io/reflantern/#film)
+
+**[▶ 在线播放 · 01:40](https://liuyilab.github.io/reflantern/#film)**　·　[直接看图注复核](https://liuyilab.github.io/reflantern/?t=70.4#film)　·　[高清 MP4](https://liuyilab.github.io/reflantern/reflantern.mp4)　·　[中文字幕](https://liuyilab.github.io/reflantern/reflantern.zh-Hans.srt)
+
+从整理文献、浏览关联图，到精读原文、绘制研究设计图、比较证据和逐句绑定依据。最后，点开已改动的图注，沿图表追到分析记录，核对后手动改回正确人数。
+
+演示使用 Mac 3.3.1 完整版的文献研究界面，文献与研究数据均为虚构。播放页提供 9 个章节和完整文字稿。
+
 ## 操作示例
 
-下方教程保留早期界面。旧名 Glimmer 和 Muse Glimmer 仍可能出现在截图和演示中。
+下方教程保留早期界面。旧名 Glimmer 和 Muse Glimmer 仍可能出现在早期截图中。
 
 > **下载前确认**　安装包不含模型。只整理资料、检索和浏览图谱时无需下载模型。文字问答可选 4B 或 9B。建议 32 GB 内存针对 27B 和 30B 大模型。默认 GGUF 4bit 含视觉组件，首次下载约 17.4 GB。已有模型可直接沿用。
 
@@ -209,14 +221,6 @@ Windows 需要 Microsoft Edge WebView2 运行时。
 | ![Mac 原文查看](macos/docs/images/original.jpg) | ![Windows 资料分类](windows/docs/library.png) |
 
 两端支持 PDF、DOCX、文本、图片和视频抽帧。长文会分段处理，扫描件识别依赖系统组件。两端的检索和原文定位实现不同，重要数字与结论请回到原件核对。截图使用演示资料。
-
-## 康复医学备课演示
-
-[![点击播放康复医学备课演示](macos/docs/images/medical-demo.jpg)](https://liuyilab.github.io/reflantern/#film)
-
-用两份虚构记录和一张扫描计时卡，演示怎样从初评、复评数据回查资料，再整理讲稿和分镜。视频在 Mac 上录制，共 10 个章节，仅用于展示软件操作。
-
-[▶ 在线播放](https://liuyilab.github.io/reflantern/#film)　·　[高清 MP4](https://liuyilab.github.io/reflantern/medical.mp4)　·　[中文字幕](https://liuyilab.github.io/reflantern/medical.zh-Hans.srt)
 
 ## 两个平台的区别
 

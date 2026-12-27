@@ -26,15 +26,17 @@
 
 先核对原分类和目标，再勾选本页条目，每页最多 20 篇。默认追加。选择「覆盖原分类」只保留目标分类，不删除分类目录。点「写回 Zotero」并确认，建议在 Zotero 11 只授权一次。启用 Zotero 同步后，改动可能同步到其他设备。仅在本机保存分类变更备份，使用「撤销上次写入」可恢复最近一次已确认写入的归属。条目版本变化时请先刷新核对。
 
-## 康复医学备课演示
+## 100 秒看卷中灯 reflantern
 
-[![观看 Glimmer 横版演示，六分钟步行试验初评 320 米、复评 380 米，点击查看如何核对原始记录](docs/images/medical-demo.jpg)](https://liuyilab.github.io/reflantern/#film)
+图注写着 107 人，分析记录却是 104 人。交稿前，怎么查清这三个人的差距？
 
-**[▶ 在线播放 · 2 分 54 秒](https://liuyilab.github.io/reflantern/#film)**　·　[打开 MP4](https://liuyilab.github.io/reflantern/medical.mp4)　·　[中文字幕](https://liuyilab.github.io/reflantern/medical.zh-Hans.srt)
+[![播放卷中灯 reflantern 科研演示，107 人，还是 104 人？](https://liuyilab.github.io/reflantern/reflantern-cover.jpg)](https://liuyilab.github.io/reflantern/#film)
 
-两次六分钟步行试验相差 60 米，原始记录在哪一页？跟着一堂康复医学课，从两份 PDF 和一张扫描计时卡开始，跨文档提问、点击引用核对原页，再用图表和课堂动画整理讲稿与分镜。播放页有 10 个章节，可直接跳到想看的操作。
+**[▶ 在线播放 · 01:40](https://liuyilab.github.io/reflantern/#film)**　·　[直接看图注复核](https://liuyilab.github.io/reflantern/?t=70.4#film)　·　[高清 MP4](https://liuyilab.github.io/reflantern/reflantern.mp4)　·　[中文字幕](https://liuyilab.github.io/reflantern/reflantern.zh-Hans.srt)
 
-演示使用虚构资料，客户端在本机运行。已压缩操作和等待时间。内容仅用于展示软件功能，不用于临床判断。
+从整理文献、浏览关联图，到精读原文、绘制研究设计图、比较证据和逐句绑定依据。最后，点开已改动的图注，沿图表追到分析记录，核对后手动改回正确人数。
+
+演示使用 Mac 3.3.1 完整版的文献研究界面，文献与研究数据均为虚构。播放页提供 9 个章节和完整文字稿。
 
 ## 客户端概览
 
