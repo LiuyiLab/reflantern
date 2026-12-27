@@ -15,7 +15,7 @@ record Book(string File,string Category,string Stamp,string Digest,List<PageText
     [System.Text.Json.Serialization.JsonIgnore] public string Title=>Path.GetFileName(File);
     [System.Text.Json.Serialization.JsonIgnore] public string Details=>Category+"    ·    "+File;
 }
-record Passage(string File,string Digest,int Page,string Text);
+record Passage(string File,string Digest,int Page,string Text,string? ZoteroKey=null);
 record ChatLine(bool User,string Text,List<Passage>? References=null);
 class ThreadLog {
     public string Name {get;set;}="新对话";

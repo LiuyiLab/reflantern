@@ -1,9 +1,11 @@
 #!/bin/bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
+name=$(python3 -B ../tools/mac_product.py name)
+version=$(python3 -B ../tools/mac_product.py version)
 {
 cat <<'TEXT'
-适用于 Apple 芯片 Mac，需 macOS 14 或更新版本。只整理资料、检索和浏览图谱时无需下载模型。文字问答可选 4B 或 9B。建议 32 GB 内存针对 27B 和 30B 大模型。只装 Muse 预留 23 GB 磁盘空间。首次安装 GGUF 需下载约 17.4 至 19.3 GB。
+适用于 Apple 芯片 Mac，需 macOS 14 或更新版本。只整理资料、检索和浏览图谱时无需下载模型。文字问答可选 4B 或 9B。建议 32 GB 内存针对 27B 和 30B 大模型。只装 Muse 预留 23 GB 磁盘空间。首次安装 Muse GGUF 需下载约 17.4 至 19.3 GB。
 
 **如果正在安装磁盘中阅读**，请先把这份使用说明拖到桌面保存。推出磁盘后，仍可双击查看全文和图片。
 
@@ -17,7 +19,7 @@ cat <<'TEXT'
 <span id="usage"></span>
 ## 可以用它做什么？
 
-Glimmer 可以根据文字、图片和抽样视频画面生成文字回答，还能润色文稿、翻译、提取文档要点和解释代码。
+首页显示当前知识库和索引状态。点击库名切换知识库，点「导入资料」添加文档或文件夹。输入问题查找证据，也可以直接进入「文献图谱」或「Zotero」。图片和视频在「附件」菜单中。
 
 TEXT
 sed -n '/^### 导入视频/,/^## 数据存在哪里/{ /^## 数据存在哪里/d; p; }' README.md
@@ -25,6 +27,7 @@ echo '<span id="help"></span>'
 sed -n '/^## 按现象排查/,/^## 记录、备份/{ /^## 记录、备份/d; p; }' docs/setup.md
 echo '<span id="backup"></span>'
 sed -n '/^## 记录、备份/,$p' docs/setup.md
-} | pandoc -f gfm -t html5 --template=docs/manual.html --embed-resources --standalone --metadata title="Glimmer 使用说明" -o "$1"
+} | pandoc -f gfm -t html5 --template=docs/manual.html --embed-resources --standalone --wrap=none --metadata title="$name 使用说明" -V product="$name" -V version="$version" -o "$1"
+grep -Fq "$name.app" "$1"
 grep -q 'data:image/' "$1"
 if grep -Eq '终端|shasum|<pre|<img[^>]+src="[^d]|<img[^>]+src="docs/' "$1"; then exit 1; fi

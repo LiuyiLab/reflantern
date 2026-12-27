@@ -35,7 +35,7 @@ function plate(d,mode){
  }
  const title=flow?local('研究技术路线','Study workflow'):mechanism?local('医学示意图','Mechanistic overview'):local('图形摘要','Graphical abstract');
  rect(40,32,7,77,tone,3);
- text(65,52,'GLIMMER   /   '+title,20,tone,700);
+ text(65,52,'REFLANTERN   /   '+title,20,tone,700);
  lines(65,84,s.heading||cleanText(d.title),1008,22,2);
  let y=142;
  if(art.length){
@@ -133,7 +133,7 @@ function synthesis(papers){
    const key=/神经可塑性|皮质脊髓束/.test(v)?'neuron':/肌节|肌肉/.test(v)?'muscle':Object.keys(atlas).find(k=>atlas[k].pattern.test(v));
    return key?illustration(key,x-w/2,y-w*.45,w,teal):'<circle cx="'+x+'" cy="'+y+'" r="'+w*.32+'" fill="#d4eceb"/>'+txt(x,y+7,clip(v,2),20,teal,650,'middle');
  }
- body+=txt(50,48,'GLIMMER     /     EVIDENCE SYNTHESIS',18,teal,700)+txt(50,95,'跨文献机制线索',33,ink,700)+txt(1090,93,papers.length+' 篇　 ·　'+items.length+' 条关系',21,teal,650,'end');
+ body+=txt(50,48,'REFLANTERN     /     EVIDENCE SYNTHESIS',18,teal,700)+txt(50,95,'跨文献机制线索',33,ink,700)+txt(1090,93,papers.length+' 篇　 ·　'+items.length+' 条关系',21,teal,650,'end');
  while(pool.length&&n<24){
    const counts=new Map();
    for(const row of pool)for(const v of [row.a,row.b])counts.set(v,(counts.get(v)||0)+1);

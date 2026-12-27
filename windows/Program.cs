@@ -14,19 +14,21 @@ class Program
         if(args is ["--check-study"]){
             var app=new Application();
             using var engine=new Engine();
+            Store.Home=Path.Combine(Path.GetTempPath(),"reflantern-smoke-"+Guid.NewGuid().ToString("N"));
             var window=new StudyWindow(new Library(),engine,true);
             app.Run(window);
+            if(Directory.Exists(Store.Home))Directory.Delete(Store.Home,true);
             return window.Passed?0:1;
         }
         using var mutex=new Mutex(true,@"Local\MuseGlimmer.Windows.16",out var first);
-        if(!first){MessageBox.Show("Glimmer 已在运行，请切回已打开的窗口。");return 0;}
+        if(!first){MessageBox.Show("卷中灯 reflantern 已在运行，请切回已打开的窗口。");return 0;}
         try{
             var app=new Application();
             if(args.Contains("--preview")){Shell.Preview();return 0;}
             return app.Run(new Shell(Store.Load()));
         }catch(Exception e){
             if(args.Contains("--preview"))File.WriteAllText("preview-error.txt",e.ToString());
-            else MessageBox.Show("无法启动。请检查本地记录与存储权限。\n"+e.Message,"Glimmer");
+            else MessageBox.Show("无法启动。请检查本地记录与存储权限。\n"+e.Message,"卷中灯 reflantern");
             return 1;
         }
     }

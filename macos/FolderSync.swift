@@ -4,11 +4,12 @@ import CoreServices
 // The callback only invalidates the inventory. Reconcile still validates root
 // identity, exclusions, moves and changes across all linked folders.
 final class FolderEvents {
-  private final class Signal {var dirty=false}
+  private final class Signal {var dirty=false; var onFire:(()->Void)?}
   private let signal=Signal()
   private var stream:FSEventStreamRef?
   private var paths=[String]()
-  func watch(_ active:[String])->Bool {
+  func watch(_ active:[String], onChange:(()->Void)?=nil)->Bool {
+    signal.onFire = onChange
     guard paths != active else{return false}
     close()
     paths=active
@@ -18,8 +19,12 @@ final class FolderEvents {
     },release:{p in Unmanaged<Signal>.fromOpaque(p!).release()},copyDescription:nil)
     let flags=FSEventStreamCreateFlags(kFSEventStreamCreateFlagWatchRoot | kFSEventStreamCreateFlagNoDefer)
     guard let next=FSEventStreamCreate(nil,{_,info,_,_,_,_ in
-      if let info {Unmanaged<Signal>.fromOpaque(info).takeUnretainedValue().dirty=true}
-    },&context,paths as CFArray,FSEventStreamEventId(kFSEventStreamEventIdSinceNow),1,flags) else{return true}
+      if let info {
+        let sig = Unmanaged<Signal>.fromOpaque(info).takeUnretainedValue()
+        sig.dirty = true
+        sig.onFire?()
+      }
+    },&context,paths as CFArray,FSEventStreamEventId(kFSEventStreamEventIdSinceNow),1.5,flags) else{return true}
     FSEventStreamSetDispatchQueue(next,DispatchQueue.main)
     if FSEventStreamStart(next){stream=next}
     else {FSEventStreamInvalidate(next);FSEventStreamRelease(next)}
@@ -180,16 +185,19 @@ struct ImportMemo:Codable,Equatable {
       let changes=FolderEvents()
       var elapsed=seconds
       while !Task.isCancelled {
-        if let self,!self.syncing,!self.changingLibrary {
+        var hasActive=false
+        if let self,!self.syncing,!self.changingLibrary,!self.papers.isSleeping69 {
           let active=(self.categories.folders ?? []).filter{!$0.paused && $0.incomplete != true}.map(\.path).sorted()
+          hasActive = !active.isEmpty
           let changed=changes.watch(active)
-          if changed || changes.due(elapsed,seconds) {
+          if changed || (hasActive && changes.due(elapsed,seconds)) {
             await self.refreshFolders()
             elapsed=0
           }
         }
-        do {try await Task.sleep(nanoseconds:1_000_000_000)} catch {break}
-        elapsed+=1
+        let step:UInt64 = min(max(1, seconds), hasActive ? 10 : 30)
+        do {try await Task.sleep(nanoseconds:step * 1_000_000_000)} catch {break}
+        elapsed+=step
       }
     }
   }

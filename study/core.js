@@ -53,6 +53,15 @@ async function readZot(get,meta){
    if(d.itemType!=='attachment'||d.contentType!=='application/pdf')continue;
    let full;
    try{full=await get('items/'+row.key+'/fulltext',0)}catch{doc.issues.push('部分 PDF 尚无本机全文索引')}
+   if((!full?.content?.trim()||full.indexedPages<full.totalPages)&&typeof oneDesk!=='undefined'&&window.webkit?.messageHandlers?.study){
+     try{
+       const local=await nativeRequest('zPDF',{key:row.key});
+       if(local?.length){
+         doc.parts.push(...local.map(p=>({...p,key:row.key,page:Number(p.label.match(/第(\d+)页/)?.[1]||0)})));
+         full=null;doc.issues=doc.issues.filter(x=>x!=='部分 PDF 尚无本机全文索引')
+       }
+     }catch{}
+   }
    if(full?.content){
      const split=full.content.split('\f');
      if(full.indexedPages<full.totalPages)doc.issues.push('仅有部分页的索引');
@@ -166,7 +175,7 @@ function mechanism(doc){
    rows.push([l,i<0?null:links.splice(i,1)[0]]);
  }
  const h=232+Math.max(1,rows.length)*130;
- let body='<rect width="1080" height="'+h+'" fill="white"/>'+txt(42,42,'GLIMMER     /     '+(doc.key?'ZOTERO  /  EVIDENCE':'LOCAL RESEARCH'),15,'#127869','letter-spacing="2"')+txt(42,91,clip(doc.mapTitle,30),31,'#12304b','font-weight="700"');
+ let body='<rect width="1080" height="'+h+'" fill="white"/>'+txt(42,42,'REFLANTERN     /     '+(doc.key?'ZOTERO  /  EVIDENCE':'LOCAL RESEARCH'),15,'#127869','letter-spacing="2"')+txt(42,91,clip(doc.mapTitle,30),31,'#12304b','font-weight="700"');
  body+=txt(42,122,clip(cleanText(doc.title),52)+(cleanText(doc.title).length>52?'…':''),16,'#455e78');
  rows.forEach(([l,r],i)=>{
    const y=i*130+149,x=r?42:235;

@@ -11,7 +11,7 @@ $compiler = 'C:\Program Files (x86)\Inno Setup 6\ISCC.exe'
 & $compiler /Qp install.iss
 if ($LASTEXITCODE) { throw 'Installer build failed' }
 $installer = (Get-ChildItem out/release/*Setup.exe).FullName
-$dest = Join-Path $env:RUNNER_TEMP "Glimmer Check"
+$dest = Join-Path $env:RUNNER_TEMP "卷中灯 reflantern Check"
 $shell = New-Object -ComObject WScript.Shell
 $desktop = [Environment]::GetFolderPath('DesktopDirectory')
 $old = Join-Path $desktop 'Muse Glimmer.lnk'
@@ -22,10 +22,10 @@ if ($env:GITHUB_ACTIONS -eq 'true' -and !(Test-Path $old)) {
 }
 $inst = Start-Process $installer -ArgumentList @('/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART',"/DIR=""$dest""") -Wait -PassThru
 if ($inst.ExitCode) {throw "Installation failed: $($inst.ExitCode)"}
-$link = Join-Path $desktop 'Glimmer.lnk'
+$link = Join-Path $desktop '卷中灯 reflantern.lnk'
 if (!(Test-Path $link) -or $shell.CreateShortcut($link).TargetPath -ne "$dest\MuseGlimmer.exe") {throw 'Wrong desktop shortcut'}
 if ($legacy -and (Test-Path $old)) {throw 'Legacy shortcut still present'}
-if ((Get-Item "$dest/MuseGlimmer.exe").VersionInfo.ProductName -ne 'Glimmer') {throw 'Wrong product name'}
+if ((Get-Item "$dest/MuseGlimmer.exe").VersionInfo.ProductName -ne '卷中灯 reflantern') {throw 'Wrong product name'}
 foreach($name in @('MuseGlimmer.exe','glimmer-office.exe','Office-Licenses.txt','Guide.html','LICENSE','NOTICE.md')){
     if ((Get-FileHash "$dest/$name").Hash -ne (Get-FileHash "out/package/$name").Hash) { throw "Wrong payload: $name" }
 }
@@ -38,13 +38,14 @@ Get-Content checks.txt
 if ($check.ExitCode) {throw 'Installed client failed smoke test'}
 $study = Start-Process "$dest/MuseGlimmer.exe" -ArgumentList '--check-study' -PassThru -Wait
 if ($study.ExitCode) { if(Test-Path study-error.txt){ Get-Content study-error.txt }; throw 'Installed offline WebView2 study UI failed' }
+Get-Content checks.txt -Tail 1
 Write-Host 'PASS: installed study bridge, packaged JavaScript and WebView2'
 $render = Start-Process "$dest/MuseGlimmer.exe" -ArgumentList '--preview' -PassThru -Wait
 if ($render.ExitCode) {throw 'Installed client failed to open its UI'}
 $uninstall = Start-Process "$dest/unins000.exe" -ArgumentList '/VERYSILENT /NORESTART' -PassThru -Wait
 if ($uninstall.ExitCode -or (Test-Path "$dest/MuseGlimmer.exe")) {throw 'Uninstall failed'}
 Write-Host 'PASS: installation, UI, local inference and uninstallation'
-Copy-Item package/Guide.html release/Glimmer-2.5.0-Windows-Guide.html
+Copy-Item package/Guide.html release/reflantern-3.3.1-Windows-Guide.html
 Get-ChildItem release -File | ForEach-Object { '{0}  {1}' -f (Get-FileHash $_.FullName).Hash.ToLower(),$_.Name } | Set-Content SHA256SUMS -Encoding ascii
 Move-Item SHA256SUMS release/
 Pop-Location

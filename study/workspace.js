@@ -90,7 +90,7 @@ function studioControls(d){
  '<details '+(open?'open':'')+'><summary>离线医学矢量图库 · '+Object.keys(atlas).length+'　/　已用 '+s.art.length+' 个</summary><small>添加最多四幅插图，可拖动图中插图、编辑名称。图注语言仅切换内置标签，保留原文。</small>'+
  '<div id="gallery">'+Object.entries(atlas).map(([id,a])=>'<button data-symbol="'+id+'" '+(s.art.length>=4?'disabled':'')+'><svg viewBox="0 0 200 180">'+illustration(id,0,0,200,s.tone)+'</svg>＋ '+a.zh+'</button>').join('')+'</div></details>'+
  '<div id="labels">'+s.art.map((a,i)=>'<div class="row"><input class="grow" aria-label="插图名称 '+(i+1)+'" maxlength="14" placeholder="'+atlas[a.id][s.en?'en':'zh']+'"><button class="tiny" title="移除插图" aria-label="移除插图 '+(i+1)+'">×</button></div>').join('')+'</div>'+
- '<small>插图为 Glimmer 原创示意素材，按题名及原文概念选取。点图内关系查看出处，关系编辑见「机制线索」。PDF 为高清位图，SVG 可继续编辑。</small>';
+ '<small>插图为 卷中灯 reflantern 原创示意素材，按题名及原文概念选取。点图内关系查看出处，关系编辑见「机制线索」。PDF 为高清位图，SVG 可继续编辑。</small>';
  $('language').onclick=()=>{s.en=!s.en;update()};
  $('caption').value=s.heading;$('caption').oninput=e=>{s.heading=e.target.value;renderPlate()};
  $('tone').oninput=e=>{s.tone=e.target.value;renderPlate()};

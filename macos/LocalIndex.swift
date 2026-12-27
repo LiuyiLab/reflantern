@@ -126,6 +126,7 @@ actor LocalIndex {
   private var embeddings=[UUID:[Float]]()
   private var languageModel:NLEmbedding?
   private var attempted=false
+  private var retired=false
   private var ready=false
   // Discard whenever files change. Bound the extra in-memory index by passage count.
   private var courseWords=[UUID:[Set<String>]]()
@@ -136,7 +137,12 @@ actor LocalIndex {
   private func sql(_ s:String)throws{
     guard let db,sqlite3_exec(db,s,nil,nil,nil)==SQLITE_OK else {throw Problem("无法更新本地搜索索引，请检查磁盘和权限。")}
   }
+  func retire(){
+    retired=true;ready=false
+    if let db {sqlite3_close_v2(db);self.db=nil}
+  }
   private func open()throws{
+    if retired {throw CancellationError()}
     if ready{return}
     if let db{sqlite3_close_v2(db);self.db=nil}
     guard sqlite3_open(path,&db)==SQLITE_OK,let db else{throw Problem("无法创建本地搜索索引。")}

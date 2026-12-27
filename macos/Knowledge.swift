@@ -164,6 +164,7 @@ struct Reference: Codable, Equatable, Sendable, Identifiable {
   let title:String
   let passage:Passage
   var external:FileTrace? = nil
+  var zoteroKey:String? = nil
   var location:String { "[\(id)] \(title) · \(passage.label)" }
   static func normalize(_ answer:String, count:Int) -> String {
     let re=try! NSRegularExpression(pattern:#"[\[【［]\s*(?:来源|资料|文档)?\s*([0-9]+(?:\s*[,，、]\s*[0-9]+)*)\s*[\]】］]"#)
@@ -436,7 +437,10 @@ struct ClassificationPlan: Identifiable, Sendable {
 }
 
 // The original, unpartitioned shelf stays in place. Names are display-only.
-struct LibraryCatalog: Codable {
+struct LibraryCatalog: Codable, Equatable {
+  var shelves:[String:UUID]?
+  var undoID:UUID?
+  var deletedIDs:Set<UUID>?
   struct Item: Codable, Identifiable, Equatable {
     let id: UUID
     let name: String
@@ -444,11 +448,15 @@ struct LibraryCatalog: Codable {
   static let original=Item(id:UUID(uuidString:"00000000-0000-0000-0000-000000000000")!,name:"个人专业知识库")
   var selected=original.id
   var added=[Item]()
-  var items:[Item] { [Self.original]+added }
+  var originalName:String?
+  var items:[Item] { [Item(id:Self.original.id,name:originalName ?? Self.original.name)]+added }
   var current:Item { items.first{$0.id==selected} ?? Self.original }
   static func file(_ base:URL)->URL { base.appendingPathComponent("Libraries/catalog.json") }
   func dir(_ base:URL)->URL {
-    selected==Self.original.id ? base : Self.file(base).deletingLastPathComponent().appendingPathComponent(selected.uuidString)
+    if let shelf=shelves?[selected.uuidString] {
+      return Self.file(base).deletingLastPathComponent().appendingPathComponent("Shelves").appendingPathComponent(shelf.uuidString)
+    }
+    return selected==Self.original.id ? base : Self.file(base).deletingLastPathComponent().appendingPathComponent(selected.uuidString)
   }
   static func load(_ base:URL)throws -> Self {
     let path=file(base)
@@ -457,11 +465,23 @@ struct LibraryCatalog: Codable {
     guard value.current.id==value.selected, Set(value.items.map(\.id)).count==value.items.count else{throw Problem("知识库目录异常，请检查备份。")}
     return value
   }
-  mutating func create(_ input:String)throws {
+  func validatedName(_ input:String,except id:UUID?=nil)throws ->String {
     let name=input.trimmingCharacters(in:.whitespacesAndNewlines)
     guard !name.isEmpty,name.count<=32,name.rangeOfCharacter(from:.controlCharacters)==nil,
-          !items.contains(where:{$0.name.localizedCaseInsensitiveCompare(name) == .orderedSame})
+          !items.contains(where:{$0.id != id && $0.name.localizedCaseInsensitiveCompare(name) == .orderedSame})
     else{throw Problem("请输入不重复的知识库名称（1 至 32 字）。")}
+    return name
+  }
+  mutating func rename(_ input:String)throws {
+    let name=try validatedName(input,except:selected)
+    if selected==Self.original.id {
+      originalName=name==Self.original.name ? nil:name
+    }else if let i=added.firstIndex(where:{$0.id==selected}){
+      added[i]=Item(id:selected,name:name)
+    }else{throw Problem("知识库不存在。")}
+  }
+  mutating func create(_ input:String)throws {
+    let name=try validatedName(input)
     selected=UUID()
     added.append(Item(id:selected,name:name))
   }
@@ -471,14 +491,26 @@ struct LibraryCatalog: Codable {
   var libraryDir:URL {libraries.dir(archive.dir)}
   var libraryName:String {libraries.current.name}
 
+  func renameLibrary(_ input:String,expected:UUID)throws {
+    guard !changingLibrary,!writingZotero,libraryError.isEmpty,libraries.selected==expected,
+          try LibraryCatalog.load(archive.dir)==libraries else{throw Problem("知识库已变化或正在使用，请稍后重试。")}
+    var next=libraries
+    try next.rename(input)
+    guard next != libraries else{return}
+    let file=LibraryCatalog.file(archive.dir)
+    try FileManager.default.createDirectory(at:file.deletingLastPathComponent(),withIntermediateDirectories:true,attributes:[.posixPermissions:0o700])
+    try JSONEncoder().encode(next).write(to:file,options:.atomic)
+    libraries=next
+  }
+
   func openLibrary(_ id:UUID?=nil,creating name:String?=nil) async throws {
-    guard !busy,!syncing,!changingLibrary,currentRead==nil else{throw Problem("请等待当前操作完成后再切换。")}
+    guard !busy,!syncing,!changingLibrary,!writingZotero,currentRead==nil else{throw Problem("请等待当前操作完成后再切换。")}
     var next=libraries
     if let name {try next.create(name)}
     else if let id,next.items.contains(where:{$0.id==id}) {next.selected=id}
     else {throw Problem("找不到此知识库。")}
     guard next.selected != libraries.selected else{return}
-    guard try LibraryCatalog.load(archive.dir).items==libraries.items else{throw Problem("知识库列表已变更，请重开软件。")}
+    guard try LibraryCatalog.load(archive.dir)==libraries else{throw Problem("知识库列表已变更，请重开软件。")}
     guard flush() else{throw Problem(saveError)}
     changingLibrary=true
     defer{changingLibrary=false}
@@ -508,5 +540,249 @@ struct LibraryCatalog: Codable {
     // Persist the old conversation, then start without the previous library's context.
     switchTo()
     chooseMode(.smart)
+  }
+}
+
+// A clear commits a new, empty shelf with one atomic catalogue replacement.
+// Prior directories remain private local backups. Never walk a linked source tree.
+enum LibraryMaintenance:String,Identifiable {
+  case current,all,preferences,undo,delete
+  var id:String {rawValue}
+  var title:String {
+    switch self {
+    case .current:return "清空当前知识库"
+    case .all:return "清空全部知识库"
+    case .preferences:return "还原初始设置"
+    case .undo:return "撤销上次清空"
+    case .delete:return "移到废纸篓"
+    }
+  }
+}
+
+@MainActor extension Engine {
+  var canUndoClear:Bool {
+    libraries.undoID != nil && libraries.undoID==libraries.shelves?[libraries.selected.uuidString] &&
+      books.isEmpty && categories.names.isEmpty && (categories.folders ?? []).isEmpty && deferredFiles.isEmpty
+  }
+  func maintain(_ action:LibraryMaintenance,expected:LibraryCatalog,defaults:UserDefaults = .standard,
+                recycle:(URL)throws->Void = {try FileManager.default.trashItem(at:$0,resultingItemURL:nil)}) async throws {
+    let base=archive.dir, fm=FileManager.default
+    guard !busy,!syncing,!changingLibrary,currentRead==nil,!writingZotero,libraryError.isEmpty,
+          libraries==expected,try LibraryCatalog.load(base)==expected else{
+      throw Problem("当前知识库已变化或正在使用，请稍后重试。")
+    }
+    if action == .delete {
+      guard expected.selected != LibraryCatalog.original.id,expected.added.contains(where:{$0.id==expected.selected}) else{
+        throw Problem("默认知识库不能删除。")
+      }
+    }
+    guard flush() else{throw Problem(saveError)}
+    changingLibrary=true
+    defer{changingLibrary=false}
+    try releaseModel()
+    if action == .preferences {
+      let file=LibraryMode.file(libraryDir)
+      let original=fm.fileExists(atPath:file.path) ? try JSONDecoder().decode(LibraryMode.self,from:Data(contentsOf:file)):LibraryMode()
+      var fresh=LibraryMode()
+      fresh.links=original.links
+      var groups=categories
+      groups.autoClassify=nil
+      try fresh.write(libraryDir)
+      do {if categories != groups {try shelf.saveCategories(groups)}}
+      catch {try original.write(libraryDir);throw error}
+      categories=groups
+      for key in ["guide13Seen","useDFlash","glimmerAppearance"] {defaults.removeObject(forKey:key)}
+      chooseMode(.smart)
+      return
+    }
+    var next=expected
+    var restored=([SourceDoc](),Categories(),[String:ImportMemo]())
+    var retiring=[URL]()
+    defer {
+      if !retiring.isEmpty && libraries==expected {
+        localIndex=LocalIndex(libraryDir);scheduledRevision = -1;scheduleIndex()
+      }
+    }
+    if action == .undo || action == .delete {
+      if action == .delete {
+        let id=expected.selected
+        next.selected=LibraryCatalog.original.id
+        next.added.removeAll{$0.id==id}
+        if let sid=next.shelves?.removeValue(forKey:id.uuidString),sid==next.undoID {
+          next.undoID=next.shelves?[next.selected.uuidString]
+        }
+        next.deletedIDs=(expected.deletedIDs ?? []).union([id])
+        let oldIndex=localIndex
+        indexTask?.cancel()
+        await oldIndex.retire()
+        do{
+          retiring=try await Task.detached(priority:.userInitiated){
+            try LibraryRemoval.owned(expected,base:base)
+          }.value
+        }catch{
+          localIndex=LocalIndex(libraryDir);scheduledRevision = -1;scheduleIndex()
+          throw error
+        }
+      }else{
+        guard canUndoClear else{throw Problem("请在重新导入或创建分类之前撤销。")}
+        let file=libraryDir.appendingPathComponent("BeforeClear.backup")
+        next=try JSONDecoder().decode(LibraryCatalog.self,from:Data(contentsOf:file))
+        let deleted=(next.deletedIDs ?? []).union(expected.deletedIDs ?? [])
+        if !deleted.isEmpty {
+          next.deletedIDs=deleted
+          next.added.removeAll{deleted.contains($0.id)}
+          for id in deleted {next.shelves?[id.uuidString]=nil}
+          if deleted.contains(next.selected){next.selected=LibraryCatalog.original.id}
+        }
+        // A display name change must survive undo without changing the shelf identity.
+        if next.items.map({$0.id}) == expected.items.map({$0.id}) {
+          next.originalName=expected.originalName
+          next.added=expected.added
+        }
+        guard next.items.contains(where:{$0.id==next.selected}),
+              next.dir(base) != libraryDir, next.items==expected.items || expected.added.isEmpty else{
+          throw Problem("知识库列表已变化，未覆盖当前内容。")
+        }
+      }
+      let prior=next.dir(base)
+      guard fm.fileExists(atPath:prior.path) else{throw Problem("原知识库备份暂不可用。")}
+      restored=try await Task.detached(priority:.userInitiated){
+        let saved=Shelf(url:prior.appendingPathComponent("Knowledge"))
+        let url=saved.catalog.deletingLastPathComponent().appendingPathComponent("import-state.json")
+        let memos=fm.fileExists(atPath:url.path) ? try JSONDecoder().decode([String:ImportMemo].self,from:Data(contentsOf:url)) : [:]
+        return (try saved.load(),try saved.categories(),memos)
+      }.value
+    } else {
+      if action == .all {next=LibraryCatalog();next.deletedIDs=expected.deletedIDs}
+      let id=UUID()
+      var dirs=next.shelves ?? [:]
+      dirs[next.selected.uuidString]=id
+      next.shelves=dirs
+      next.undoID=id
+      let destination=next.dir(base)
+      try fm.createDirectory(at:destination,withIntermediateDirectories:true,attributes:[.posixPermissions:0o700])
+      try JSONEncoder().encode(expected).write(to:destination.appendingPathComponent("BeforeClear.backup"),options:.withoutOverwriting)
+    }
+    try Task.checkCancellation()
+    guard !syncing,!busy,!writingZotero,try LibraryCatalog.load(base)==expected else{throw Problem("知识库状态已更新，请重新核对。")}
+    if action == .delete {
+      try LibraryRemoval.commit(retiring,base:base,old:expected,next:next,recycle:recycle)
+    }else{
+      try JSONEncoder().encode(next).write(to:LibraryCatalog.file(base),options:.atomic)
+    }
+    indexTask?.cancel()
+    libraries=next
+    localIndex=LocalIndex(next.dir(base))
+    scheduledRevision = -1
+    indexStatus="";lastSync="";syncSummary="";folderStatus=[:];readProgress=""
+    queuedFiles=[];queueOffset=0;importReads=0;stopRefresh=false
+    deferredFiles=restored.2;categories=restored.1;books=restored.0
+    if action == .undo || action == .delete {recoverIncompleteFolders()}
+    full=false;switchTo();chooseMode(.smart)
+  }
+}
+
+
+// Only app-owned UUID directories can be retired. Never derive a file operation
+// from an imported path, a collection name, a citation or a Zotero record.
+private enum LibraryRemoval {
+  static let unsafe=Problem("无法安全确认此库的存储范围，未删除。请检查本机记录文件夹。")
+  static func check(_ dir:URL,inside root:URL)throws {
+    guard dir.resolvingSymlinksInPath().standardizedFileURL.path ==
+          root.resolvingSymlinksInPath().appendingPathComponent(dir.lastPathComponent).standardizedFileURL.path,
+          try dir.resourceValues(forKeys:[.isDirectoryKey,.isSymbolicLinkKey]).isDirectory==true else{throw unsafe}
+  }
+
+  // Stop on unknown files, aliases or links rather than moving a user's original.
+  static func inspect(_ dir:URL,_ prefix:String="")throws {
+    let fm=FileManager.default
+    let keys:Set<URLResourceKey>=[.isSymbolicLinkKey,.isRegularFileKey,.isDirectoryKey,.isAliasFileKey]
+    for item in try fm.contentsOfDirectory(at:dir,includingPropertiesForKeys:Array(keys)){
+      try Task.checkCancellation()
+      let flags=try item.resourceValues(forKeys:keys)
+      guard flags.isSymbolicLink==false,flags.isAliasFile != true else{throw unsafe}
+      let name=item.lastPathComponent
+      if flags.isDirectory==true {
+        switch prefix+name {
+        case "Knowledge","Knowledge/Organization","ZoteroHistory","Knowledge/Organization/Removal":
+          try inspect(item,prefix+name+"/")
+        default:
+          guard prefix=="Knowledge/Organization/Removal/",UUID(uuidString:name) != nil else{throw unsafe}
+          try inspect(item,"Knowledge/Removed/")
+        }
+        continue
+      }
+      guard flags.isRegularFile==true else{throw unsafe}
+      if name==".DS_Store"{continue}
+      let uuid=UUID(uuidString:item.deletingPathExtension().lastPathComponent)
+      switch prefix {
+      case "":
+        if name == DeskStore.filename {
+            guard DeskStore.isOwnedSettings(item) else { throw unsafe }
+            continue
+        }
+        guard ["Search17.sqlite","Search17.sqlite-wal","Search17.sqlite-shm","Search17.sqlite-journal",
+               "GlimmerMode25.settings","BeforeClear.backup","ZoteroLast.undo"].contains(name) else{throw unsafe}
+      case "Knowledge/","Knowledge/Removed/":
+        guard item.pathExtension=="json",uuid != nil else{throw unsafe}
+      case "Knowledge/Organization/":
+        guard ["categories.json","import-state.json"].contains(name) else{throw unsafe}
+      case "ZoteroHistory/":
+        guard item.pathExtension=="backup",uuid != nil else{throw unsafe}
+      default:throw unsafe
+      }
+    }
+  }
+
+  static func owned(_ catalog:LibraryCatalog,base:URL)throws->[URL]{
+    let id=catalog.selected,root=LibraryCatalog.file(base).deletingLastPathComponent()
+    guard id != LibraryCatalog.original.id,catalog.added.contains(where:{$0.id==id}) else{throw unsafe}
+    try check(root,inside:base)
+    let generations=root.appendingPathComponent("Shelves")
+    var cursor=catalog,dirs=[URL]()
+    while true {
+      let dir=cursor.dir(base)
+      guard cursor.selected==id,cursor.added.contains(where:{$0.id==id}),!dirs.contains(dir) else{throw unsafe}
+      if let sid=cursor.shelves?[id.uuidString] {
+        try check(generations,inside:root)
+        try check(dir,inside:generations)
+        for state in [catalog,cursor] {
+          guard state.shelves?.contains(where:{$0.key != id.uuidString && $0.value==sid}) != true else{throw unsafe}
+        }
+      }else{
+        try check(dir,inside:root)
+      }
+      try inspect(dir)
+      dirs.append(dir)
+      guard cursor.shelves?[id.uuidString] != nil else{break}
+      cursor=try JSONDecoder().decode(LibraryCatalog.self,from:Data(contentsOf:dir.appendingPathComponent("BeforeClear.backup")))
+    }
+    return dirs
+  }
+
+  // Commit the new catalogue before moving any directory. On a failed recycle,
+  // put the directories back before making the old catalogue visible again.
+  static func commit(_ dirs:[URL],base:URL,old:LibraryCatalog,next:LibraryCatalog,recycle:(URL)throws->Void)throws{
+    let file=LibraryCatalog.file(base),fm=FileManager.default
+    let batch=file.deletingLastPathComponent().appendingPathComponent("Glimmer-"+UUID().uuidString)
+    let before=try JSONEncoder().encode(old)
+    try fm.createDirectory(at:batch,withIntermediateDirectories:false,attributes:[.posixPermissions:0o700])
+    var moved=[(URL,URL)]()
+    try JSONEncoder().encode(next).write(to:file,options:.atomic)
+    do {
+      for (i,dir) in dirs.enumerated() {
+        let dest=batch.appendingPathComponent((i==0 ? "Current-" : "Backup-")+dir.lastPathComponent)
+        try fm.moveItem(at:dir,to:dest)
+        moved.append((dir,dest))
+      }
+      try recycle(batch)
+    }catch{
+      do{
+        for (dir,dest) in moved.reversed(){try fm.moveItem(at:dest,to:dir)}
+        try before.write(to:file,options:.atomic)
+        if (try? fm.contentsOfDirectory(atPath:batch.path).isEmpty)==true {try? fm.removeItem(at:batch)}
+      }catch{throw Problem("未能回滚，已停止操作。请保留本机记录文件夹内的 "+batch.lastPathComponent+" 并重新打开应用。")}
+      throw Problem("无法移到废纸篓，本次删除已撤销。")
+    }
   }
 }

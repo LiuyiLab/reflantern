@@ -1,4 +1,4 @@
-# 在 Codex 和 WorkBuddy 里检索 Glimmer
+# 在 Codex 和 WorkBuddy 里检索卷中灯 reflantern（Mac 和 Windows）
 
 使用 2.2.1 或更新版本。连接器通过本机标准输入输出（stdio）提供一个工具 glimmer_search。无需启动模型，不开放网络端口，不提供文件读取、导出、写入、重建索引或任意路径参数。连接器不会自动注册到其他客户端。
 
@@ -6,7 +6,7 @@
 
 ## 图形化配置
 
-1. 正常安装并打开 Glimmer。选好知识库，等后台索引完成。连接器只读最近保存的当前库快照，不搜索 Spotlight、Windows Search、磁盘其他目录或聊天。文件刚更新时以同步完成后的结果为准。
+1. 正常安装并打开客户端。选好知识库，等后台索引完成。连接器只读最近保存的当前库快照，不搜索 Spotlight、Windows Search、磁盘其他目录或聊天。文件刚更新时以同步完成后的结果为准。
 2. 在 Codex 的设置中打开 MCP 服务器并添加本地 stdio 服务。在 WorkBuddy 打开连接器，添加自定义 MCP。如果提供表单，请按下表填写。如果提供 JSON 编辑器，可参考下方示例，**保留原有连接器**。
 3. 保存、刷新连接，确认工具列表出现 glimmer_search。建议开启逐次确认。不同安装位置要改成自己机器上的完整路径，参数单列填写，不要把双引号写进表单路径。
 
@@ -14,12 +14,14 @@
 | --- | --- |
 | 名称 | glimmer |
 | 传输 | stdio |
-| Mac 程序 | /Applications/Glimmer.app/Contents/MacOS/MuseGlimmer |
+| Mac 程序 | /Applications/卷中灯 reflantern.app/Contents/Helpers/GlimmerMCP.app/Contents/MacOS/GlimmerMCP |
 | Windows 程序 | 在安装目录找到 MuseGlimmer.exe 并复制完整路径。默认位于本地应用数据的 Programs 下的 Glimmer 文件夹 |
 | 唯一参数 | --mcp |
 | 环境变量、密钥 | 留空 |
 
-旧版可能仍安装在 `Muse Glimmer.app` 或 Windows 的 `Programs\Muse Glimmer` 目录。更名后请核对连接器中的完整路径，保留程序文件名和参数。
+个人目录安装时，使用主目录下的完整应用路径。若旧的 `Glimmer.app` 已是指向同目录 `卷中灯 reflantern.app` 的隐藏链接，已有连接器可继续使用。不要覆盖或删除链接。
+
+旧版可能仍安装在 `Muse Glimmer.app` 或 Windows 的 `Programs\Muse Glimmer` 目录。更名后请核对连接器中的完整路径，保留参数。Mac 版 2.6.0（构建 29）起使用独立的后台连接器。首次更新时断开旧连接并重新连接。旧的 MuseGlimmer 路径也会转交给连接器。旧构建仍使用原路径。
 
 WorkBuddy 的 JSON 示例适用于安装到系统应用程序目录的 Mac。Windows 的路径分隔符在 JSON 中写成两个反斜杠。
 
@@ -28,7 +30,7 @@ WorkBuddy 的 JSON 示例适用于安装到系统应用程序目录的 Mac。Win
   "mcpServers": {
     "glimmer": {
       "type": "stdio",
-      "command": "/Applications/Glimmer.app/Contents/MacOS/MuseGlimmer",
+      "command": "/Applications/卷中灯 reflantern.app/Contents/Helpers/GlimmerMCP.app/Contents/MacOS/GlimmerMCP",
       "args": ["--mcp"]
     }
   }
@@ -37,7 +39,7 @@ WorkBuddy 的 JSON 示例适用于安装到系统应用程序目录的 Mac。Win
 
 ## 使用与隐私
 
-> 请调用 glimmer_search，关键词传“本机输入”。我自己在 Glimmer 查看结果。
+> 请调用 glimmer_search，关键词传“本机输入”。我自己在客户端查看结果。
 
 1. 在本机授权窗口核对知识库，输入真实关键词。未主动发起的请求请取消。
 2. 点「仅在本机搜索」。最多显示五条含来源的短预览。**关闭时只返回固定提示**，助手拿不到检索词、标题、命中数、路径和正文。未共享时，助手无法依据这些结果进行总结。

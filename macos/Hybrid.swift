@@ -145,6 +145,9 @@ enum Hybrid {
   func sourceFor(_ ref:Reference)->SourceDoc?{
     guard let link=ref.external else{return books.first{$0.id==ref.document}}
     let url=URL(fileURLWithPath:link.path)
+    if let record=papers.extras[ref.document.uuidString], record.trace==link,(try? papers.link(record)) != nil{
+      return SourceDoc(id:ref.document,original:link,title:ref.title,passage:ref.passage)
+    }
     guard (categories.folders ?? []).contains(where:{Hybrid.active($0) && Hybrid.allowed(url,$0)}),
           (try? FileTrace(url))==link else{return nil}
     return SourceDoc(id:ref.document,original:link,title:ref.title,passage:ref.passage)

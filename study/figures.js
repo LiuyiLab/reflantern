@@ -27,7 +27,7 @@ function researchFigure(d,mode=d.figure){
    }
    if(row)text(x,y,row,size);
  }
- rect(42,34,7,30,teal,3);text(65,58,'GLIMMER    /    '+(mode==='design'?'STUDY DESIGN':'OUTCOME REVIEW'),17,teal,700);
+ rect(42,34,7,30,teal,3);text(65,58,'REFLANTERN    /    '+(mode==='design'?'STUDY DESIGN':'OUTCOME REVIEW'),17,teal,700);
  text(42,111,plotNames[mode],35,ink,700);
  text(753,105,'自动摘录    /    [ ] 为原文段号',17,gray);
  wrap(42,151,cleanText(d.title),965,2,20);
@@ -67,7 +67,7 @@ function researchFigure(d,mode=d.figure){
 function coverageFigure(documents){
  const h=287+documents.length*83;
  const txt=(x,y,t,size=16,fill='#1e384d',anchor='start')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" font-size="'+size+'" fill="'+fill+'">'+escapeXML(t)+'</text>';
- let body=txt(42,48,'GLIMMER     /     EVIDENCE MATRIX',18,'#006c61')+txt(42,99,'跨文献证据矩阵',34)+txt(42,135,'按工作区导出顺序排列。数字是摘录的起始段号，横线表示未提取。',18);
+ let body=txt(42,48,'REFLANTERN     /     EVIDENCE MATRIX',18,'#006c61')+txt(42,99,'跨文献证据矩阵',34)+txt(42,135,'按工作区导出顺序排列。数字是摘录的起始段号，横线表示未提取。',18);
  const labels=['设计','人群','干预','对照','随访','指标','结果','局限'];
  body+=txt(42,192,'编号  /  DOI 或题名',17);
  labels.forEach((v,i)=>body+=txt(441+i*76,192,v,17,'#215178','middle'));

@@ -1,15 +1,314 @@
 import Foundation
 import PDFKit
+import Security
+import LocalAuthentication
 @main struct Tests {
  @MainActor static func main() async throws {
     ImportReader.runWorkerIfNeeded()
+    ReaderNotebook.selfTest()
+    let refs52=Citation52.references([(1,"10.1234/body\nReferences\n1. doi:10.1234/First."),(2,"2. 10.1234/SECOND\n3. 10.1234/First")])
+    precondition(refs52==["10.1234/first":1,"10.1234/second":2])
+    precondition(Citation52.references([(1,"See references and 10.1234/not-evidence")]).isEmpty)
+    precondition((try? Citation52.url("file:///secret"))==nil && (try? Citation52.url("abc","references"))==nil)
+    let url52=try Citation52.url("21933717","citations",2)
+    precondition(url52.path.hasSuffix("/MED/21933717/citations") && url52.query!.contains("page=2"))
+    let sample52=Data(#"{"hitCount":3,"referenceList":{"reference":[{"source":"MED","id":"120","title":"<i>Test</i>","pubYear":2021},{"source":"MED","id":"121","match":"N"},{"source":"PPR","id":"122"}]}}"#.utf8)
+    let rows52=try Citation52.parse(sample52,"references","21933717")["rows"] as! [[String:Any]]
+    precondition(rows52.count==1 && rows52[0]["title"] as? String=="Test" && rows52[0]["cited"]==nil)
+    let url47=try Research47.request("stroke 123 do-not-share",exact:false)
+    precondition(!url47.absoluteString.contains("share") && url47.absoluteString.contains("FIRST_PDATE"))
+    precondition((try? Research47.request("姓名与电话",exact:false))==nil)
+    let json47=Data(#"{"resultList":{"result":[{"doi":"10.1234/test","pmcid":"PMC247","journalInfo":{"journal":{"title":"Journal","issn":"1234-5678"}},"title":"<i>Synthetic</i>","abstractText":"<b>Abstract</b>","isOpenAccess":"Y","hasPDF":"Y"},{"title":"Other","doi":"10.1234/no","pmcid":"PMC248","isOpenAccess":"N","hasPDF":"Y"}]}}"#.utf8)
+    let remote47=try Research47.rows(json47,exact:nil)
+    precondition(remote47.count==1 && remote47[0]["pdf47"]=="PMC247" && remote47[0]["title"]=="Synthetic" && remote47[0]["journal"]=="Journal")
+    let closed47=try Research47.rows(json47,exact:"10.1234/no")
+    precondition(closed47.first?["pdf47"]=="")
+    if CommandLine.arguments.contains("--probe47"){
+        let ok=await PublicPaper44.probe("PMC13870054",session:StudyLoopback.session)
+        print("Live public PDF probe",ok)
+        if ok {
+            let (id,bytes)=try await PublicPaper44.download("PMC13870054",xml:false,session:StudyLoopback.session)
+            precondition(id=="PMC13870054" && PublicPaper44.pdf(bytes))
+            print("PASS live OA PDF",bytes.count)
+        }
+        return
+    }
+    if CommandLine.arguments.contains("--public47"){
+        let sample=try Research47.rows(Data(contentsOf:URL(fileURLWithPath:CommandLine.arguments.last!)),exact:nil)
+        precondition(!sample.isEmpty && sample[0]["abstract"]?.isEmpty==false)
+        print("PASS Europe PMC live public sample",sample.count)
+        return
+    }
+    print("PASS research topics, exact article, closed access and abstract metadata")
+    let query44=try PublicPaper44.request("PMC12345")
+    precondition(query44.host=="www.ebi.ac.uk" && !query44.absoluteString.contains("PMCID:"))
+    for badID in ["PMC12/a","PMC0","PMC12?query","10.0000/..","https://untrusted.invalid", "10.4321/b\\ntest","10.1234/a?b"] {
+        precondition((try? PublicPaper44.request(badID))==nil)
+    }
+    let response44=Data(#"{"resultList":{"result":[{"doi":"10.1234/x","pmcid":"PMC22","isOpenAccess":"N"},{"doi":"10.1234/y","pmcid":"PMC33","isOpenAccess":"Y"}]}}"#.utf8)
+    let exact44=try PublicPaper44.match(response44,"10.1234/Y")
+    precondition(exact44=="PMC33" && (try? PublicPaper44.match(response44,"PMC22"))==nil && (try? PublicPaper44.match(response44,"10.1234/x"))==nil)
+    let version44=try PublicPaper44.version(Data("<Prefix>PMC33.1/</Prefix><Prefix>PMC33.2/</Prefix><Prefix>PMC22.9/</Prefix>".utf8),"PMC33")
+    precondition(version44=="PMC33.2" && !PublicPaper44.pdf(Data("<html>no pdf</html>".utf8)))
+    let xml44=try OpenPapers.parse(Data("<article><body><p>中文正文。English.</p></body></article>".utf8))
+    precondition(xml44.first?.text=="中文正文。English.")
+    precondition(!DiscoveryRules().online && OpenPapers.query("123456 private") == nil)
+    let queryTopics44=OpenPapers.query("123456 private 康复 步行 疼痛 失眠")!.absoluteString
+    precondition(!queryTopics44.contains("private") && !queryTopics44.contains("123456") && OpenPapers.topics("康复 步行 疼痛 失眠").count==3)
+    print("PASS opt-in topics, exact public ID, OA and versions, bilingual XML")
+    precondition(PDFSession.elapsed(1,idle:20,active:true)==1)
+    precondition(PDFSession.elapsed(1,idle:91,active:true)==0)
+    precondition(PDFSession.elapsed(1,idle:1,active:false)==0)
+    precondition(PDFSession.elapsed(30,idle:0,active:true)==0)
+    let pageSample=String(repeating:"An English sentence. 一句中文。",count:150)
+    let chunks=PDFSession.chunks(pageSample)
+    precondition(chunks.joined()==pageSample && chunks.allSatisfy{$0.count<=900})
     precondition(StudyLoopback.endpoint("items/ABCD1234/fulltext",0)?.host=="127.0.0.1")
     for path in ["../items","items/top?q=x","items/ABCD1234/file","items/top\n","http://example.invalid"]{
         precondition(StudyLoopback.endpoint(path,0)==nil)
     }
-    print("PASS Zotero local read boundaries")
+    let entry:[String:Any]=["key":"ABCD1234","version":7,"before":["OLD00001","OLD00002"],"target":"NEW00001"]
+    let legacyPlan=try ZoteroMembership.plan([entry.merging(["version":0]){$1}],replace:false)
+    precondition(legacyPlan.first?.version==0)
+    let add=try ZoteroMembership.plan([entry],replace:false)
+    let replace=try ZoteroMembership.plan([entry],replace:true)
+    precondition(add.first?.after==["NEW00001","OLD00001","OLD00002"] && replace.first?.after==["NEW00001"])
+    for bad in [[],[entry,entry],Array(repeating:entry,count:51),[entry.merging(["target":"../items"]){$1}],[entry.merging(["target":"OLD00001"]){$1}]] {
+        precondition((try? ZoteroMembership.plan(bad,replace:false))==nil)
+    }
+    print("PASS Zotero local read boundaries and scoped classification")
     let p=FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
     defer {try? FileManager.default.removeItem(at:p)}
+    do{
+        var unique49=Array("/private/tmp/glimmer49.test.XXXXXXXX".utf8CString)
+        guard mkdtemp(&unique49) != nil else{throw Problem("无法创建验证目录")}
+        let d=URL(fileURLWithPath:String(cString:unique49),isDirectory:true)
+        defer{try? FileManager.default.removeItem(at:d)}
+        try FileManager.default.createDirectory(at:d,withIntermediateDirectories:true)
+        let urls=["A.pdf","B.pdf","C.pdf"].map{d.appendingPathComponent($0)}
+        for (i,u) in urls.enumerated(){try Data(("%PDF-1.7\n"+(i==2 ? "B":"A")+"\n%%EOF").utf8).write(to:u)}
+        let files=try urls.enumerated().map{LocalFile48(id:String($0.offset),trace:try FileTrace($0.element),manual:false)}
+        let (a,b,c)=(files[0],files[1],files[2])
+        let records=LocalFile48.inventory(files,roots:[],scan:true)
+        let sums=records.compactMap{$0["digest"] as? String}
+        precondition(sums.count==3 && sums[0].count==64 && sums[0]==sums[1] && sums[0] != sums[2])
+        precondition(a.identical(b) && !a.identical(a) && !a.identical(c))
+        let home=FileManager.default.homeDirectoryForCurrentUser.path
+        for f in ["/Zotero/storage/a/test.pdf","/同步空间/test.pdf","/Library/CloudStorage/a.pdf","/Dropbox/one.pdf","/Documents/a.pdf","/localWatch/a.pdf","/OneDrive - Work/s/a.pdf"]{
+            precondition(LocalFile48.restricted(home+f,roots:[home+"/localWatch"]))
+        }
+        precondition(!LocalFile48.restricted(home+"/ResearchLocal/demo.pdf",roots:[]))
+        precondition(!a.canTrash([d.path]))
+        let s=d.appendingPathComponent("同步目录")
+        try FileManager.default.createDirectory(at:s,withIntermediateDirectories:true)
+        let copy=s.appendingPathComponent("copy.pdf")
+        try Data(contentsOf:a.url).write(to:copy)
+        let hidden=s.appendingPathComponent("hidden.pdf")
+        try Data(contentsOf:a.url).write(to:hidden)
+        var priv=FilePolicy48()
+        priv.privateFiles["key"]=try FileTrace(hidden)
+        let inventory=try Center49.collect([d,d],initial:[:],rules:DiscoveryRules(),policy:priv){_ in}
+        precondition(inventory.files.count==4 && !inventory.files.values.contains{$0.trace.sameFile(priv.privateFiles["key"]!)})
+        let syncTrace=try FileTrace(copy)
+        guard let sync=inventory.files.values.first(where:{$0.trace.sameFile(syncTrace)}) else{throw Problem("测试副本未枚举")}
+        precondition(Center49.kind(sync)=="同步" && Center49.clean("../a:b/")=="a b")
+        let zn=d.appendingPathComponent("Zotero/storage/ABC12345/a.pdf")
+        try FileManager.default.createDirectory(at:zn.deletingLastPathComponent(),withIntermediateDirectories:true)
+        try Data(contentsOf:a.url).write(to:zn)
+        let z=LocalFile48(id:"z",trace:try FileTrace(zn),manual:false)
+        precondition(Center49.kind(z)=="Zotero" && !Center49.mutable(z))
+        let both=try Center49.actions50("smart",copy:LocalFile48(id:"record",trace:sync.trace,manual:false),keeper:z,move:["record"])
+        let onlyView=try Center49.actions50("smart",copy:z,keeper:a,move:[])
+        let onlyMove=try Center49.actions50("smart",copy:sync,keeper:z,move:[sync.id])
+        precondition(both.fold && both.trash && onlyView.fold && !onlyView.trash && !onlyMove.fold && onlyMove.trash)
+        precondition((try? Center49.actions50("smart",copy:z,keeper:a,move:[z.id]))==nil)
+        precondition((try? Center49.actions50("fold",copy:sync,keeper:z,move:[]))==nil)
+        precondition((try? Center49.actions50("trash",copy:sync,keeper:sync,move:[]))==nil)
+        let parents49=try Center49.parents(["A2345678","B2345678"].map{k in ["key":k,"data":["itemType":"attachment","parentItem":k]]},keys:["A2345678","B2345678"])
+        precondition(parents49==["A2345678","B2345678"] && (try? Center49.parents([],keys:["A2345678"]))==nil)
+        let dup49=try Center49.privateGroups(["a":a.trace,"b":b.trace,"c":c.trace])
+        precondition(dup49.count==2 && dup49["c"]==nil)
+        let blocked=try Center49.collect([d],initial:[:],rules:DiscoveryRules(excluded:[s.path]),policy:priv){_ in}
+        precondition(!blocked.files.values.contains{ $0.trace.sameFile(sync.trace) })
+        let clean=d.appendingPathComponent("selected")
+        try FileManager.default.createDirectory(at:clean,withIntermediateDirectories:true)
+        let oa=clean.appendingPathComponent("journal.pdf"),ob=clean.appendingPathComponent("backup.pdf")
+        try makePDF(oa,["Published online 2025 DOI 10.1234/check"])
+        try FileManager.default.copyItem(at:oa,to:ob)
+        let two=try Center49.collect([clean],initial:[:],rules:DiscoveryRules(),policy:priv){_ in}
+        let verified=try Center49.rows(two.files,metadata:[:],preferred:clean.path,reader:d,hash:true){_ in}
+        precondition(verified.count==2 && verified.allSatisfy { $0["doi"] as? String=="10.1234/check" && $0["stage"] as? String=="published" && $0["year"] as? String=="2025" && $0["preferred"] as? Bool==true && ($0["digest"] as? String)?.count==64 })
+        let trial52=d.appendingPathComponent("test52.pdf")
+        try makePDF(trial52,["DOI 10.1234/body","References","Study, 10.1234/ABCD."])
+        let f52=LocalFile48(id:"trial",trace:try FileTrace(trial52),manual:false)
+        let hits52=Citation52.scan([f52])
+        precondition(hits52.count==1 && hits52.first?["refs"] as? [String:Int]==["10.1234/abcd":3] && f52.valid())
+        let renameLedger55=d.appendingPathComponent("rename55.json")
+        let named55=d.appendingPathComponent("2025-03-12 － Synthetic paper.pdf")
+        let pdfBytes55=try Data(contentsOf:trial52)
+        try Center49.move(f52,to:named55,keeper:nil,ledger:renameLedger55)
+        let stamp55=try FileTrace(named55)
+        precondition(stamp55.contentStamp==f52.trace.contentStamp && stamp55.key==f52.trace.key)
+        let entry55=try Center49.history(renameLedger55)[0]
+        try Center49.restore(entry55,ledger:renameLedger55)
+        let after55=try Data(contentsOf:trial52)
+        precondition(pdfBytes55==after55)
+        print("PASS synthetic PDF date rename, stable ID, ledger restore and bytes")
+        let ledger=d.appendingPathComponent("journal.json")
+        let to=s.appendingPathComponent("archive.pdf")
+        try Center49.move(sync,to:to,keeper:nil,ledger:ledger)
+        precondition(!sync.valid() && FileManager.default.fileExists(atPath:to.path))
+        let rec=try Center49.history(ledger)[0]
+        try Data("collision".utf8).write(to:copy)
+        precondition((try? Center49.restore(rec,ledger:ledger))==nil)
+        try FileManager.default.removeItem(at:copy)
+        try Center49.restore(rec,ledger:ledger)
+        let restored=try Data(contentsOf:copy),before=try Data(contentsOf:a.url)
+        precondition(restored==before && !FileManager.default.fileExists(atPath:to.path))
+        precondition((try? Center49.move(c,to:a.url,keeper:nil,ledger:ledger))==nil)
+        precondition((try? Center49.move(z,to:to,keeper:nil,ledger:ledger))==nil)
+        precondition((try? Center49.move(c,to:nil,keeper:a,ledger:ledger))==nil)
+        let archive=d.appendingPathComponent("2025/paper.pdf")
+        let candidate=two.files.values.first!
+        try Center49.move(candidate,to:archive,keeper:nil,ledger:ledger)
+        let archived=try Center49.history(ledger).last!
+        try Data("%PDF-changed".utf8).write(to:archive)
+        precondition((try? Center49.restore(archived,ledger:ledger))==nil)
+        print("PASS center49 scoped discovery, sync labels, private exclusion, protected attachment, mismatch, collision and restore")
+        if CommandLine.arguments.contains("--trial49"){
+            guard String(cString:unique49).hasPrefix("/private/tmp/glimmer49.test.") else{throw Problem("仅限隔离目录")}
+            let f=LocalFile48(id:"copy",trace:try FileTrace(copy),manual:false)
+            try Center49.move(f,to:nil,keeper:a,ledger:ledger)
+            let last=try Center49.history(ledger).last!
+            precondition(!f.valid() && a.valid() && last.trash)
+            try Center49.restore(last,ledger:ledger)
+            let bytes=try Data(contentsOf:copy)
+            precondition(bytes==before && a.valid())
+            print("PASS trial49 trash and restore")
+            return
+        }
+        let store=UnifiedDesk(d)
+        var state=try store.policy48()
+        state.folds[b.id] = .init(keeper:a.id,copy:b.trace,original:a.trace)
+        try state.save(d)
+        let folded=try store.policy48()
+        precondition(!folded.visible(b.id,b.trace) && folded.visible(a.id,a.trace))
+        try store.protect48([a.url,a.url])
+        let locked=try store.policy48()
+        precondition(locked.privateFiles.count==1 && !locked.visible(a.id,a.trace))
+        let moved=d.appendingPathComponent("moved.pdf")
+        try FileManager.default.moveItem(at:a.url,to:moved)
+        let after=try FileTrace(moved)
+        precondition(locked.contains(after) && folded.visible(b.id,b.trace))
+        try Data("new contents".utf8).write(to:a.url)
+        precondition(!a.identical(b) && locked.contains(try! FileTrace(a.url)))
+        try Data("invalid".utf8).write(to:FilePolicy48.url(d))
+        precondition((try? store.policy48())==nil)
+        print("PASS privacy48 duplicate hashes, byte verification, safe exclusions, edited and moved files, isolation and fail closed")
+    }
+    let t46="https://archive.example.org/item/{doi}",id46="10.1234/Ab:C"
+    precondition(PublicPaper44.customURL(t46,doi:id46)?.absoluteString=="https://archive.example.org/item/10.1234/Ab%3AC")
+    precondition(PublicPaper44.customURL("https://lib.example.org/?id={doi}",doi:id46)?.absoluteString=="https://lib.example.org/?id=10.1234%2FAb%3AC")
+    for bad in ["http://a.example/{doi}","https://a.local/{doi}","https://127.0.0.1/{doi}","https://a.example/../{doi}",t46+"?q={doi}",t46+"#frag","https://host"+"@x.example/{doi}","https://x.example:234/{doi}","https://bad.example/%2e%2e/{doi}"] {
+        precondition(PublicPaper44.customURL(bad,doi:id46)==nil)
+    }
+    precondition(PublicPaper44.customURL(t46,doi:"10.1234/./x")==nil)
+    for (url,model) in [("https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions","qwen3.7-plus"),("https://ws-demo.cn-beijing.maas.aliyuncs.com/compatible-mode/v1/chat/completions","qwen3.7-plus"),("https://api.deepseek.com/chat/completions","deepseek-flash"),("https://api.deepseek.com/chat/completions","deepseek-v4-pro"),("https://open.bigmodel.cn/api/paas/v4/chat/completions","glm-4.6v")] {
+        var c=LibraryMode();c.policy="cloud";c.strategy="api";c.address=url;c.remoteModel=model
+        let req=try c.inferenceRequest("test",photo:nil,key:"sample-token",task:.translation)
+        precondition(req.url?.absoluteString==url && req.value(forHTTPHeaderField:"Authorization")=="Bearer sample-token")
+        let body=try JSONSerialization.jsonObject(with:req.httpBody!) as! [String:Any]
+        precondition(body["model"] as? String==model && body["stream"] as? Bool==false)
+        if model=="qwen3.7-plus"{precondition(body["enable_thinking"] as? Bool==false)}
+        precondition(LibraryMode.allowed("lan",url,model)==nil)
+        precondition(LibraryMode.allowed("cloud",url+"?q=123",model)==nil)
+    }
+    precondition(LibraryMode.allowed("cloud","https://custom.example/chat/completions","demo")==nil)
+    var r46=try JSONDecoder().decode(DiscoveryRules.self,from:Data(#"{"automatic":true,"online":false,"folders":[],"excluded":[]}"#.utf8))
+    let root46=DiscoveryRules.storage, sample46=root46.appendingPathComponent("ABCD1234/test.pdf")
+    precondition(r46.includesStorage(root46))
+    r46.automatic=false;precondition(!r46.includesStorage(root46))
+    r46.folders=[root46.path]
+    precondition(r46.accepts(sample46) && !r46.accepts(root46.appendingPathComponent("zotero.sqlite")))
+    r46.skipStorage=true;precondition(!r46.accepts(sample46))
+    r46.skipStorage=false;r46.excluded=[root46.path];precondition(!r46.accepts(sample46))
+    let sampleDir=p.appendingPathComponent("test-library/Zotero/storage/ABCD1234")
+    try FileManager.default.createDirectory(at:sampleDir,withIntermediateDirectories:true)
+    let bib46=sampleDir.appendingPathComponent("paper.ris")
+    try Data("TY  - JOUR\nTI  - A synthetic study\nDO  - 10.1234/example\nER  - \n".utf8).write(to:bib46)
+    r46.folders=[sampleDir.path,sampleDir.deletingLastPathComponent().path]
+    let scan46=try PaperDiscovery.scan(r46,known:[],cache:[:]){_,_ in}
+    let again46=try PaperDiscovery.scan(r46,known:[],cache:scan46){_,_ in}
+    precondition(scan46.count==1 && scan46.values.first?.records.first?.id != nil && scan46.values.first?.records.first?.id==again46.values.first?.records.first?.id)
+    print("PASS 2.8.1 local-only discovery, exclusion, deduplication, provider payloads and DOI link validation")
+    let old45=try JSONDecoder().decode(LibraryMode.self,from:Data(#"{"policy":"cloud","address":"https://example.invalid/v1/chat/completions","remoteModel":"demo","mcp":false,"choice":"auto","idle":5,"links":[]}"#.utf8))
+    precondition(old45.path=="local" && !old45.usesAPI(.analysis))
+    precondition((try? old45.inferenceRequest("blocked",photo:nil,key:"",task:.chat))==nil)
+    var smart45=old45
+    smart45.strategy="smart"
+    precondition(smart45.validPlan && smart45.usesAPI(.analysis) && smart45.usesAPI(.vision))
+    precondition(!smart45.usesAPI(.translation) && !smart45.usesAPI(.chat))
+    let image45=Data([255,216,255,217])
+    let photo45=try smart45.inferenceRequest("问图",photo:image45,key:"synthetic",task:.vision)
+    let body45=String(decoding:photo45.httpBody!,as:UTF8.self)
+    precondition(body45.contains("image_url") && body45.contains("问图") && !body45.contains("synthetic"))
+    precondition((try? smart45.inferenceRequest("no",photo:image45,key:"",task:.analysis))==nil)
+    smart45.choice="off";precondition(!smart45.validPlan)
+    smart45.strategy="api";precondition(smart45.validPlan && smart45.usesAPI(.translation) && smart45.usesAPI(.chat))
+    precondition(!smart45.sameRoute(old45))
+    smart45.policy="local";precondition(!smart45.validPlan)
+    precondition(LibraryMode.mask("demo" + "@example.invalid " + String(repeating:"0",count:8))=="[邮箱] [号码]")
+    print("PASS 2.8 local migration, route isolation, image request, redaction and denied sharing")
+    if CommandLine.arguments.contains("--synthetic48") {
+        let home=URL(fileURLWithPath:FileManager.default.currentDirectoryPath).deletingLastPathComponent().appendingPathComponent("qa48",isDirectory:true)
+        guard home.path.hasSuffix("/Glimmer-GrokBuild/qa48"),home.path==home.resolvingSymlinksInPath().path else{throw Problem("必须使用合成测试目录。")}
+        let local=home.appendingPathComponent("Trial-"+UUID().uuidString)
+        try FileManager.default.createDirectory(at:local,withIntermediateDirectories:false)
+        let text=Data("%PDF-1.4\n% Local fixture 48\n%%EOF".utf8)
+        let f=try ["keep","copy","other"].map{name ->LocalFile48 in
+            let u=local.appendingPathComponent(name+".pdf")
+            try (name=="other" ? Data("%PDF-1.4\n% Local fixture 49\n%%EOF".utf8):text).write(to:u)
+            return try LocalFile48(id:name,trace:FileTrace(u),manual:false)
+        }
+        guard f[0].identical(f[1]),!f[0].identical(f[2]),f[1].canTrash([]) else{throw Problem("临时文件目录被保护。")}
+        let root=local.appendingPathComponent("trialData")
+        let e48=Engine(archive:Archive(root))
+        defer{e48.shutdown()}
+        guard e48.public48,e48.modelShare48 else{throw Problem("公开初始状态异常")}
+        try e48.papers.protect48([f[2].url])
+        guard !e48.modelShare48,e48.public48 else{throw Problem("外部模型仍可用")}
+        e48.inPrivate48=true
+        guard !e48.public48 else{throw Problem("私密模式未拦截查询")}
+        let r=try f[1].moveCopy48(keeping:f[0],roots:[])
+        guard f[0].valid(),f[2].valid(),!f[1].valid(),try Data(contentsOf:r)==text else{throw Problem("移走测试副本后校验失败")}
+        try FileManager.default.moveItem(at:r,to:f[1].url)
+        guard try Data(contentsOf:f[1].url)==text else{throw Problem("还原测试失败")}
+        print("PASS synthetic only: protected API, public mode, isolated mode, trash and exact restore")
+        return
+    }
+    if CommandLine.arguments.contains("--local9-check") {
+        let dir=p.appendingPathComponent("local9")
+        let engine=Engine(archive:Archive(dir))
+        defer{engine.shutdown()}
+        guard LocalModel.q9.available,LocalModel.autoText(.muse) == .q9 else{throw Problem("缺少 9B")}
+        let value=try await engine.studyAnswer("将下面这句翻译成中文，只输出译文，保留阿拉伯数字。The trial included 37 participants.",translating:true)
+        guard value.contains("37"),value.range(of:"[一-龥]",options:.regularExpression) != nil,engine.activeModel == .q9 else{throw Problem("译文核对失败")}
+        let result=try await engine.studyAnswer("只回答数字。研究记录中纳入了几人？记录：本研究纳入 37 人。")
+        guard result.contains("37"),engine.activeModel == .q9 else{throw Problem("问答核对失败")}
+        try engine.releaseModel()
+        print("PASS 9B auto, real translation, evidence answer and release")
+        return
+    }
+    if let i=CommandLine.arguments.firstIndex(of:"--loopback-check"),CommandLine.arguments.count==i+2,let port=UInt16(CommandLine.arguments[i+1]){
+        var loop=LibraryMode()
+        loop.policy="lan";loop.strategy="api";loop.choice="off";loop.remoteModel="Qwen3.5-9B"
+        loop.address="http://127.0.0.1:"+String(port)+"/v1/chat/completions"
+        let req=try loop.inferenceRequest("用简体中文回答。观察记录：共有 37 人。多少人？用阿拉伯数字。",photo:nil,key:"",task:.analysis)
+        let reply=try await LibraryMode.send(req)
+        guard reply.contains("37") else{throw Problem("接口答复不完整")}
+        print("PASS 2.8 API-only loopback request and response")
+        return
+    }
     let privacyDir=p.appendingPathComponent("modes")
     var policy=LibraryMode.read(privacyDir)
     precondition(policy.policy=="local" && !policy.mcp && policy.idle==5)
@@ -23,6 +322,33 @@ import PDFKit
     policy.address=lan;policy.remoteModel="demo"
     precondition((try? policy.request("x",""))==nil)
     policy.policy="lan"
+    let testScope55=UUID()
+    precondition(EndpointKey55(policy,testScope55)==nil)
+    var secure55=policy
+    secure55.policy="cloud";secure55.address=remote
+    let vault55=EndpointKey55(secure55,testScope55)!
+    precondition(vault55.account != EndpointKey55(secure55,UUID())!.account)
+    secure55.address="https://other.example.invalid/v1/chat/completions"
+    precondition(vault55.account != EndpointKey55(secure55,testScope55)!.account)
+    precondition((try? EndpointKey55.validate("bad key"))==nil)
+    try EndpointKey55.validate("synthetic")
+    let probe56=try secure55.probe56("synthetic")
+    let payload56=try JSONSerialization.jsonObject(with:probe56.httpBody!) as! [String:Any]
+    let lines56=payload56["messages"] as! [[String:String]]
+    precondition(lines56==[["role":"user","content":"Reply only OK."]] && payload56["max_tokens"] as? Int==128)
+    precondition(!String(decoding:probe56.httpBody!,as:UTF8.self).contains("synthetic"))
+    precondition(probe56.value(forHTTPHeaderField:"Authorization")=="Bearer synthetic")
+    precondition((try? policy.probe56("synthetic"))==nil)
+    precondition((try? secure55.probe56(""))==nil)
+    for code in [301,400,401,403,404,429,500] {
+        precondition((try? LibraryMode.checkProbe56(code,Data()))==nil)
+    }
+    for invalid in ["<html>", "{}", #"{"choices":[{"message":{"content":"   "}}]}"#] {
+        precondition((try? LibraryMode.checkProbe56(200,Data(invalid.utf8)))==nil)
+    }
+    try LibraryMode.checkProbe56(200,Data(#"{"choices":[{"message":{"content":"OK"}}]}"#.utf8))
+    print("PASS fixed payload and API verification responses")
+    print("PASS vault endpoint and library isolation")
     precondition((try? policy.request("x","secret"))==nil)
     let req=try policy.request("synthetic","")
     precondition(req.httpMethod=="POST" && req.value(forHTTPHeaderField:"Authorization")==nil)
@@ -44,7 +370,11 @@ import PDFKit
     precondition(Compute.hours("课表统计",["每次3学时\n- 9/1、9/8 2–4 节"]).contains("合计 6 学时"))
     print("PASS 2.2 routing, decimal list, schedule filters, duplicates and multi-date sessions")
     try await checkLibraries(p)
+    try await checkLibraryRename(p)
+    try await checkDeleteShelf(p)
+    try await checkMaintenance(p)
     try await checkProgressive(p)
+    try await checkModelAndAPI57(p)
     if CommandLine.arguments.contains("--libraries") {return}
     let empty=Inspection(at:p,fast:true)
     precondition(empty.missing==19234547392 && empty.issues.count>=4)
@@ -1010,4 +1340,552 @@ extension Tests {
     let study=try SourceDoc("示例教学效果.pdf",[("","方法 结果 摘要 关键词 教学资料")])
     precondition(LocalClassification.suggest(memo)=="行政与事务" && LocalClassification.suggest(study)=="研究论文")
     print("PASS progressive",count,"load",loaded.timeIntervalSince(start),"index tail",indexed.timeIntervalSince(loaded),"search",searchEnd.timeIntervalSince(indexed),"no-change",end.timeIntervalSince(searchEnd),"one change, file identity, genre")
+}
+
+@MainActor private func checkMaintenance(_ p:URL) async throws {
+    let archive=Archive(p.appendingPathComponent("maintenance"))
+    let e=Engine(archive:archive)
+    let sample=try SourceDoc("示例",[("","院系代号 678901")])
+    try e.addBook(sample)
+    let original=e.libraries.selected
+    e.draft="保留草稿"
+    let chat=e.active
+    try await e.openLibrary(creating:"文献")
+    let folder=p.appendingPathComponent("linked-source")
+    try FileManager.default.createDirectory(at:folder,withIntermediateDirectories:true)
+    let file=folder.appendingPathComponent("材料.txt")
+    let bytes=Data("材料编号 989192".utf8)
+    try bytes.write(to:file)
+    _=await e.importFiles([folder],folders:true,category:""){_ in}
+    let saved=e.books
+    precondition(saved.count==1 && e.categories.folders?.count==1)
+    var m=LibraryMode()
+    m.zoteroSource="both";m.choice="off";m.idle=30;m.mcp=true;m.policy="cloud"
+    m.links=[["first","second"]]
+    try m.write(e.libraryDir)
+    e.categories.autoClassify=false
+    try e.shelf.saveCategories(e.categories)
+    let suite="TestReset-"+UUID().uuidString
+    let prefs=UserDefaults(suiteName:suite)!
+    defer{prefs.removePersistentDomain(forName:suite)}
+    prefs.set("dark",forKey:"glimmerAppearance")
+    try await e.maintain(.preferences,expected:e.libraries,defaults:prefs)
+    let fresh=LibraryMode.read(e.libraryDir)
+    precondition(fresh.policy=="local" && !fresh.mcp && fresh.links==m.links && fresh.choice=="auto" && fresh.zoteroSource==nil && fresh.idle==5)
+    precondition(prefs.object(forKey:"glimmerAppearance")==nil && e.books==saved && e.categories.autoClassify==nil && e.categories.folders?.count==1)
+    try m.write(e.libraryDir)
+    let prev=e.libraries
+    e.syncing=true
+    do{try await e.maintain(.current,expected:prev);preconditionFailure()}catch{}
+    e.syncing=false
+    e.writingZotero=true
+    do{try await e.maintain(.all,expected:prev);preconditionFailure()}catch{}
+    e.writingZotero=false
+    e.beginIndexing()
+    try await e.maintain(.current,expected:prev)
+    do{try await e.maintain(.current,expected:prev);preconditionFailure()}catch{}
+    await e.refreshFolders()
+    let hidden=try await e.lookup("989192",category:nil,semantic:false)
+    precondition(e.canUndoClear && hidden.hits.isEmpty && e.books.isEmpty && e.categories==Categories() && e.libraries.items.count==2)
+    precondition(LibraryMode.read(e.libraryDir).zoteroSource==nil && e.importReads==0)
+    e.shutdown()
+    let next=Engine(archive:archive)
+    precondition(next.canUndoClear && next.books.isEmpty)
+    try await next.maintain(.undo,expected:next.libraries)
+    precondition(next.books==saved && next.categories.folders?.count==1 && LibraryMode.read(next.libraryDir).links==m.links)
+    try await next.openLibrary(original)
+    precondition(next.books==[sample])
+    try await next.maintain(.all,expected:next.libraries)
+    let last=Engine(archive:archive)
+    precondition(last.libraries.items.count==1 && last.books.isEmpty && last.canUndoClear)
+    try await last.maintain(.undo,expected:last.libraries)
+    precondition(last.libraries.items.count==2 && last.books==[sample])
+    try await last.maintain(.all,expected:last.libraries)
+    _=await last.importFiles([folder],folders:true,category:""){_ in}
+    await last.refreshFolders()
+    precondition(last.books.count==1 && !last.canUndoClear)
+    do{try await last.maintain(.undo,expected:last.libraries);preconditionFailure()}catch{}
+    let intact=try Data(contentsOf:file),conversation=try archive.read(chat)
+    precondition(intact==bytes && conversation.draft=="保留草稿")
+    print("PASS reset: scoped settings, clear one/all, undo, guards, restart, no auto-refill, reimport once, original and chat retained")
+}
+
+@MainActor private func checkLibraryRename(_ base:URL) async throws {
+    let store=Archive(base.appendingPathComponent("rename-check"))
+    let e=Engine(archive:store)
+    let original=e.libraries.selected
+    try e.renameLibrary("资料总库",expected:original)
+    let first=Engine(archive:store)
+    precondition(first.libraryName=="资料总库" && first.libraryDir==store.dir)
+    try await e.openLibrary(creating:"原库")
+    let id=e.libraries.selected,dir=e.libraryDir
+    try e.editCategory(nil,to:"教学")
+    let doc=try SourceDoc("计划",[("","授课时间 671292")])
+    try e.addBook(doc,category:"教学")
+    e.categories.folders=[LinkedFolder(path:base.path,category:"教学",paused:true)]
+    try e.shelf.saveCategories(e.categories)
+    var policy=LibraryMode()
+    policy.zoteroSource="zot";policy.choice="q9";policy.links=[["x","y"]]
+    try policy.write(dir)
+    let saved=try Data(contentsOf:e.shelf.path(doc.id))
+    let mode=try Data(contentsOf:LibraryMode.file(dir))
+    let rev=e.libraryRevision,chat=e.active
+    e.draft="草稿"
+    let old=try await e.lookup("671292",category:nil,semantic:false)
+    precondition(old.hits.count==1)
+    for bad in ["","  ","资料总库",String(repeating:"稿",count:33),"a\nb"]{
+      do{try e.renameLibrary(bad,expected:id);preconditionFailure()}catch{}
+    }
+    do{try e.renameLibrary("不应写入",expected:original);preconditionFailure()}catch{}
+    do{try first.renameLibrary("过期目录",expected:original);preconditionFailure()}catch{}
+    try e.renameLibrary("  康复 / Research  ",expected:id)
+    precondition(e.libraryName=="康复 / Research" && e.libraries.selected==id && e.libraryDir==dir && e.active==chat && e.draft=="草稿" && e.libraryRevision==rev)
+    let copy=Engine(archive:store)
+    let updated=try Data(contentsOf:copy.shelf.path(doc.id))
+    let mode2=try Data(contentsOf:LibraryMode.file(copy.libraryDir))
+    precondition(updated==saved && mode==mode2 && copy.categories==e.categories && copy.libraryName==e.libraryName)
+    let hits=try await copy.lookup("671292",category:nil,semantic:false)
+    precondition(hits.hits.first?.document==doc.id)
+    try await e.maintain(.current,expected:e.libraries)
+    try e.renameLibrary("新名称",expected:id)
+    try await e.maintain(.undo,expected:e.libraries)
+    precondition(e.books==[doc] && e.libraryName=="新名称" && e.libraryDir==dir && e.libraries.selected==id)
+    print("PASS library rename: validation, stale catalogue, original and new IDs, restart, index, filters, sync, policy, draft and undo")
+}
+
+@MainActor private func checkDeleteShelf(_ p:URL) async throws {
+    let fm=FileManager.default
+    let archive=Archive(p.appendingPathComponent("delete-case"))
+    let e=Engine(archive:archive)
+    let home=LibraryCatalog.original.id
+    let input=p.appendingPathComponent("shared-input")
+    let original=input.appendingPathComponent("source.txt")
+    let z=p.appendingPathComponent("fake-zotero.sqlite")
+    try fm.createDirectory(at:input,withIntermediateDirectories:true)
+    let plain=Data("测试资料 561722".utf8)
+    try plain.write(to:original);try Data("zotero fixture".utf8).write(to:z)
+    let trash=p.appendingPathComponent("recycled")
+    func recycle(_ url:URL)throws {try fm.moveItem(at:url,to:trash)}
+    do{try await e.maintain(.delete,expected:e.libraries,recycle:recycle);preconditionFailure()}catch{}
+    _=await e.importFiles([input],folders:true,category:""){_ in}
+    let retained=e.books
+    precondition(retained.count==1)
+    try await e.openLibrary(creating:"备用库")
+    let keep=e.libraries.selected
+    try e.addBook(SourceDoc("other",[("","课表编号 112299")]))
+    let keepDir=e.libraryDir
+    try await e.openLibrary(creating:"要删除的库")
+    let doomed=e.libraries.selected
+    let oldDir=e.libraryDir
+    _ = try DeskStore.patch(oldDir, ["sorted": true, "reviews": [], "z:ABCD1234": ["star": 0]])
+    _=await e.importFiles([input],folders:true,category:""){_ in}
+    let hits=try await e.lookup("561722",category:nil,semantic:false)
+    precondition(!hits.hits.isEmpty)
+    try await e.openLibrary(home)
+    try await e.maintain(.current,expected:e.libraries)
+    let homeBackup=e.libraryDir.appendingPathComponent("BeforeClear.backup")
+    let backup=try Data(contentsOf:homeBackup)
+    try await e.openLibrary(doomed)
+    let stale=e.libraries
+    try await e.maintain(.current,expected:stale)
+    let dir=e.libraryDir
+    try await e.maintain(.current,expected:e.libraries)
+    let live=e.libraryDir
+    _ = try DeskStore.patch(live, ["sorted": false, "reviews": [], "z:ABCD1234": ["star": 1]])
+    let sample83:[String:Any]=["title":"Mock","md":"test","html":"<p>test</p>","citeMap":["1":"z:ABCD1234"]]
+    _=try DeskStore.patch(live,["writingDoc73":sample83,"writingBackups83":[sample83],"searchRecent81":["synthetic"],
+        "customCorpus67":[["text":"test","paperId":"z:ABCD1234","cid":"c:1"]],"colWidths62":["title":130],"hideSuspect62":true])
+    precondition(DeskStore.isOwnedSettings(DeskStore.file(live)))
+    let settings = [oldDir, live].map(DeskStore.file)
+    let savedSettings = try settings.map { try Data(contentsOf: $0) }
+    let src=try SourceDoc("temporary",[("","临时资料 923818")])
+    try e.addBook(src)
+    let id=e.active
+    e.draft="保留历史草稿"
+    var mode=LibraryMode();mode.zoteroSource="both";try mode.write(live)
+    e.beginIndexing()
+    _=try await e.lookup("923818",category:nil,semantic:false)
+    let expected=e.libraries
+    do{try await e.maintain(.delete,expected:stale,recycle:recycle);preconditionFailure()}catch{}
+    e.writingZotero=true
+    do{try await e.maintain(.delete,expected:expected,recycle:recycle);preconditionFailure()}catch{}
+    e.writingZotero=false
+    e.syncing=true
+    do{try await e.maintain(.delete,expected:expected,recycle:recycle);preconditionFailure()}catch{}
+    e.syncing=false
+    let alias=live.appendingPathComponent("alias")
+    try fm.createSymbolicLink(at:alias,withDestinationURL:input)
+    do{try await e.maintain(.delete,expected:expected,recycle:recycle);preconditionFailure()}catch{}
+    try fm.removeItem(at:alias)
+    let stray=live.appendingPathComponent("private.pdf")
+    try plain.write(to:stray)
+    do{try await e.maintain(.delete,expected:expected,recycle:recycle);preconditionFailure()}catch{}
+    try fm.moveItem(at:stray,to:p.appendingPathComponent("rescue.pdf"))
+    // A settings filename alone must not allow an unrelated file to be recycled.
+    for invalid in [Data("not JSON".utf8), Data(#"{"unrelated":true}"#.utf8)] {
+        try invalid.write(to: settings[0], options: .atomic)
+        var reachedRecycle = false
+        do {
+            try await e.maintain(.delete, expected: expected, recycle: { _ in
+                reachedRecycle = true
+                throw Problem("unexpected recycle")
+            })
+            preconditionFailure()
+        } catch {}
+        let unchanged = try Data(contentsOf: settings[0])
+        let catalog = try LibraryCatalog.load(archive.dir)
+        precondition(!reachedRecycle && unchanged == invalid && catalog == expected)
+    }
+    try savedSettings[0].write(to: settings[0], options: .atomic)
+    var attempted=false
+    do{
+      try await e.maintain(.delete,expected:expected,recycle:{_ in attempted=true;throw Problem("test failure")})
+      preconditionFailure()
+    }catch{}
+    let afterFailure=try LibraryCatalog.load(archive.dir)
+    let restoredSettings = try settings.map { try Data(contentsOf: $0) }
+    precondition(restoredSettings == savedSettings)
+    let still=try await e.lookup("923818",category:nil,semantic:false)
+    precondition(attempted && afterFailure==expected && e.books==[src] && !still.hits.isEmpty)
+    let index=e.localIndex
+    try await e.maintain(.delete,expected:expected,recycle:recycle)
+    do{_=try await index.update([src],generation:99999);preconditionFailure()}catch{}
+    let moved=try fm.contentsOfDirectory(atPath:trash.path)
+    precondition(moved.count==3 && [oldDir,dir,live].allSatisfy{!fm.fileExists(atPath:$0.path)})
+    precondition(fm.fileExists(atPath:keepDir.path) && e.libraries.selected==home && e.books.isEmpty && e.canUndoClear)
+    let chat=try archive.read(id),currentBytes=try Data(contentsOf:homeBackup)
+    precondition(chat.draft=="保留历史草稿" && currentBytes==backup)
+    let reopened=Engine(archive:archive)
+    try await reopened.maintain(.undo,expected:reopened.libraries)
+    precondition(reopened.books==retained && reopened.libraries.items.map(\.id)==[home,keep])
+    do{try await reopened.openLibrary(doomed);preconditionFailure()}catch{}
+    try await reopened.openLibrary(keep)
+    precondition(reopened.books.count==1)
+    let stillOriginal=try Data(contentsOf:original),zotero=try Data(contentsOf:z)
+    precondition(stillOriginal==plain && zotero==Data("zotero fixture".utf8))
+    print("PASS delete library: protected default, scoped IDs, shared originals, Zotero fixture, stale index, failure rollback, undo and restart")
+}
+
+@MainActor func checkModelAndAPI57(_ root:URL)async throws {
+    let fm=FileManager.default
+    let sim=root.appendingPathComponent("model-api-57")
+    try fm.createDirectory(at:sim,withIntermediateDirectories:true)
+
+    let sink=ServerDiagnostics83(),pipe=Pipe()
+    sink.attach(pipe)
+    try pipe.fileHandleForWriting.write(contentsOf:Data(repeating:65,count:500_000)+Data("out of memory".utf8))
+    try pipe.fileHandleForWriting.close()
+    for _ in 0..<100 where sink.message.isEmpty {try await Task.sleep(nanoseconds:10_000_000)}
+    precondition(sink.message=="（可用内存不足）")
+    try checkDocuments83(sim)
+    // 1. Local model inspection, integrity, disk space, symlink escape, active protection, and safe removal.
+    let engineBin=sim.appendingPathComponent("llama-b13526/llama-server")
+    try fm.createDirectory(at:engineBin.deletingLastPathComponent(),withIntermediateDirectories:true)
+    try Data("#!/bin/sh\nexit 0\n".utf8).write(to:engineBin)
+    try fm.setAttributes([.posixPermissions:0o755],ofItemAtPath:engineBin.path)
+    let external83=sim.appendingPathComponent("simulated-external-30B")
+    try fm.createDirectory(at:external83,withIntermediateDirectories:true)
+    let report83=Inspection(at:external83,fast:false,runtime:sim)
+    precondition(!report83.issues.contains(where:{$0.contains("llama.cpp")}) && report83.missing==Inspection.files.prefix(2).reduce(Int64(0)){$0+$1.1})
+    print("PASS 83 custom model directory, shared executable and large stderr drain")
+    precondition(LocalModel.executable(sim))
+
+    // Missing model + insufficient disk space check
+    let miss=LocalModel.q4.inspect(baseDir:sim,ramOverride:16,freeOverride:500_000_000)
+    precondition(miss.status=="missing" && !miss.installed && !miss.enoughSpace && miss.canRun && miss.issue.contains("磁盘空间不足"))
+    let lowRam=LocalModel.muse.inspect(baseDir:sim,ramOverride:16,freeOverride:100_000_000_000)
+    precondition(!lowRam.canRun && lowRam.issue.contains("内存不足"))
+
+    // Partial download (.part) and oversized .part
+    let q4Dir=LocalModel.q4.rootDir(sim)
+    try fm.createDirectory(at:q4Dir,withIntermediateDirectories:true)
+    let q4Name=LocalModel.q4.light!.name
+    let q4Part=q4Dir.appendingPathComponent(q4Name+".part")
+    try Data("GGUFpartial".utf8).write(to:q4Part)
+    let partState=LocalModel.q4.inspect(baseDir:sim,ramOverride:32,freeOverride:50_000_000_000)
+    precondition(partState.status=="partial" && partState.partial && !partState.corrupted && partState.installedBytes==11)
+    try fm.removeItem(at:q4Part)
+
+    // Corrupted file (wrong size / bad magic)
+    let q4File=q4Dir.appendingPathComponent(q4Name)
+    try Data("NOT_GGUF".utf8).write(to:q4File)
+    let badState=LocalModel.q4.inspect(baseDir:sim,ramOverride:32,freeOverride:50_000_000_000)
+    precondition(badState.status=="corrupted" && badState.corrupted && !badState.installed)
+
+    // Symlink escape protection: symlink inside model dir pointing outside must be rejected
+    let outside=sim.appendingPathComponent("user-precious.txt")
+    try Data("keep-me".utf8).write(to:outside)
+    try fm.removeItem(at:q4File)
+    try fm.createSymbolicLink(at:q4File,withDestinationURL:outside)
+    let symState=LocalModel.q4.inspect(baseDir:sim,ramOverride:32,freeOverride:50_000_000_000)
+    precondition(symState.status=="corrupted" && symState.issue.contains("越界"))
+    precondition(LocalModel.q4.removableFiles(baseDir:sim).isEmpty)
+    do {
+        _=try LocalModel.q4.removeManagedWeights(baseDir:sim,trash:{try fm.removeItem(at:$0)})
+        preconditionFailure()
+    } catch is Problem {}
+    precondition(fm.fileExists(atPath:outside.path))
+    try fm.removeItem(at:q4File)
+
+    // Safe removal: blocks while downloading or active without release; preserves shared engine and user files
+    try Data("GGUFdemo".utf8).write(to:q4File)
+    let unrelated=q4Dir.appendingPathComponent("notes.txt")
+    try Data("keep".utf8).write(to:unrelated)
+    do {
+        _=try LocalModel.q4.removeManagedWeights(baseDir:sim,activeModel:.q4,downloading:true,canRelease:true,trash:{try fm.removeItem(at:$0)})
+        preconditionFailure()
+    } catch is Problem {}
+    do {
+        _=try LocalModel.q4.removeManagedWeights(baseDir:sim,activeModel:.q4,downloading:false,canRelease:false,trash:{try fm.removeItem(at:$0)})
+        preconditionFailure()
+    } catch is Problem {}
+    var removedUrls=[URL]()
+    let removed=try LocalModel.q4.removeManagedWeights(baseDir:sim,activeModel:.q9,downloading:false,canRelease:true,trash:{removedUrls.append($0);try fm.removeItem(at:$0)})
+    precondition(removed.count==1 && removedUrls==[q4File])
+    precondition(!fm.fileExists(atPath:q4File.path) && fm.fileExists(atPath:engineBin.path) && fm.fileExists(atPath:unrelated.path))
+    precondition(LocalModel.q4.inspect(baseDir:sim,ramOverride:32,freeOverride:50_000_000_000).status=="missing")
+    print("PASS 57 local model management: integrity, space, RAM, symlink escape, active lock and shared engine preservation")
+
+    // 2. Multi-API Keychain isolation & legacy migration without silent auto-send upgrade
+    let libA=UUID(), libB=UUID()
+    let dsURL="https://api.deepseek.com/chat/completions"
+    let aliURL="https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions"
+    let glmURL="https://open.bigmodel.cn/api/paas/v4/chat/completions"
+    let acct1=APIProfile(id:"ds-1",name:"DeepSeek 账号1",policy:"cloud",address:dsURL,model:"deepseek-flash",enabled:true,priority:1,tasks:["chat","translation"],vision:false,autoApprove:true)
+    let acct2=APIProfile(id:"ds-2",name:"DeepSeek 账号2",policy:"cloud",address:dsURL,model:"deepseek-v4-pro",enabled:true,priority:2,tasks:["analysis","vision"],vision:true,autoApprove:true)
+    let ali=APIProfile(id:"ali-1",name:"通义视觉",policy:"cloud",address:aliURL,model:"qwen3.7-plus",enabled:true,priority:5,tasks:["analysis","vision","chat"],vision:true,autoApprove:true)
+    let glm=APIProfile(id:"glm-1",name:"智谱备用",policy:"cloud",address:glmURL,model:"glm-4.6v",enabled:true,priority:10,tasks:["vision"],vision:true,autoApprove:false)
+    // Same-address multi-account isolation & cross-library isolation & address-change isolation
+    let k1=ProfileKey57(acct1,libA)!, k2=ProfileKey57(acct2,libA)!, k1B=ProfileKey57(acct1,libB)!
+    precondition(k1.account != k2.account && k1.account != k1B.account)
+    var acct1Moved=acct1; acct1Moved.address=aliURL
+    precondition(ProfileKey57(acct1Moved,libA)!.account != k1.account)
+    // Text-only preset must never claim vision even if vision flag is toggled true
+    precondition(!acct2.supportsVision && !acct2.supports(.vision) && acct2.supports(.analysis))
+    precondition(ali.supportsVision && ali.supports(.vision))
+
+    let query58=Credential58.silent([kSecAttrAccount as String:k1.account])
+    precondition((query58[kSecUseAuthenticationContext as String] as? LAContext)?.interactionNotAllowed==true)
+    var status58=LibraryMode()
+    status58.profiles=[acct1,acct2]
+    let previous58=status58
+    try status58.recordVerification58(acct1,ok:true)
+    try status58.recordVerification58(acct2,ok:false)
+    let saved58=try JSONEncoder().encode(status58)
+    let reloaded58=try JSONDecoder().decode(LibraryMode.self,from:saved58)
+    precondition(reloaded58.verification58?[acct1.id]?.ok==true && reloaded58.verification58?[acct2.id]?.ok==false)
+    precondition(reloaded58.verification58?[acct1.id]?.matches(acct1Moved)==false && previous58.sameRoute(reloaded58))
+    var changed58=acct1;changed58.keyRevision58=UUID()
+    precondition((try? status58.recordVerification58(changed58,ok:true))==nil)
+    precondition(!status58.usesAPI(.chat) && !status58.hasAutoAuthorization)
+    print("PASS 58 silent Keychain queries, isolated verification records, reopening, stale-key rejection and local boundary")
+    // Legacy smooth migration: never silently upgrades per-request confirmation to autoAuthorize
+    let legacyJSON=Data(#"{"policy":"cloud","strategy":"smart","address":"https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions","remoteModel":"qwen3.7-plus","mcp":true,"choice":"auto","idle":5,"links":[]}"#.utf8)
+    let migrated=try JSONDecoder().decode(LibraryMode.self,from:legacyJSON)
+    precondition(migrated.autoAuthorize != true && !migrated.hasAutoAuthorization)
+    precondition(migrated.effectiveProfiles.count==1 && migrated.effectiveProfiles[0].id=="legacy-default" && !migrated.effectiveProfiles[0].autoApprove)
+    precondition(migrated.mcp && migrated.usesAPI(.analysis) && !migrated.usesAPI(.chat))
+    // Corrupted settings file falls back safely to local-only
+    let badModeDir=sim.appendingPathComponent("corrupt-mode")
+    try fm.createDirectory(at:badModeDir,withIntermediateDirectories:true)
+    try Data("{bad json".utf8).write(to:LibraryMode.file(badModeDir))
+    let fallback=LibraryMode.read(badModeDir)
+    precondition(fallback.path=="local" && fallback.policy=="local" && !fallback.hasAutoAuthorization)
+
+    // 3. Task routing, one-time authorization, privacy guards, and anti-double-billing fallback
+    var multi=LibraryMode()
+    multi.strategy="api";multi.choice="auto";multi.policy="cloud";multi.address=dsURL;multi.remoteModel="deepseek-flash"
+    multi.profiles=[acct1,acct2,ali,glm]
+    multi.taskRoutes=["chat":"auto","translation":"local","analysis":"auto","vision":"auto"]
+    multi.autoAuthorize=true
+    multi.authorizedTasks=["chat","analysis","vision"]
+    precondition(multi.candidates(for:.chat,requireAutoAuth:true).isEmpty)
+    multi.revoke()
+    for p in multi.effectiveProfiles where p.id != glm.id {multi.grant83(p,scope:libA,tasks:["chat","analysis","vision"])}
+    var vault83=["one":"synthetic","two":"other"]
+    func simulate83(_ code:OSStatus,_ read:String)throws {
+        try Credential58.persist83("synthetic",write:{code},readBack:{read},cleanup:{
+            vault83=try Credential58.removing83("one",expected:"synthetic",from:vault83)
+        })
+    }
+    do{try simulate83(errSecUserCanceled,"synthetic");preconditionFailure()}catch{}
+    do{try simulate83(errSecSuccess,"mismatch");preconditionFailure()}catch{}
+    precondition(vault83.count==2)
+    try simulate83(errSecSuccess,"synthetic")
+    precondition(vault83==["two":"other"])
+    print("PASS 83 simulated credential cancellation, read-back mismatch, account-only migration")
+    var narrow=multi
+    narrow.revoke()
+    var a=acct1,b=acct2
+    a.autoApprove=false;b.autoApprove=false
+    a.tasks=["chat","analysis"];b.tasks=a.tasks
+    narrow.profiles=[a,b]
+    narrow.grant83(a,scope:libA,tasks:["chat"])
+    narrow.grant83(b,scope:libA,tasks:["analysis"])
+    precondition(narrow.candidates(for:.chat,requireAutoAuth:true).map(\.id)==[a.id])
+    precondition(narrow.candidates(for:.analysis,requireAutoAuth:true).map(\.id)==[b.id])
+    var changed=narrow
+    changed.profiles?[0].keyRevision58=UUID()
+    precondition(changed.candidates(for:.chat,requireAutoAuth:true).isEmpty)
+    changed.normalize83(libB)
+    precondition(!changed.hasAutoAuthorization)
+    narrow.revoke()
+    try narrow.recordVerification58(a,ok:true)
+    precondition(narrow.candidates(for:.chat,requireAutoAuth:true).isEmpty)
+    precondition(a.usage83(libA) != b.usage83(libA) && a.usage83(libA) != a.usage83(libB))
+    precondition(narrow.permitsBalance83(a,sharing:true) && !narrow.permitsBalance83(a,sharing:false))
+    narrow.policy="local"
+    precondition(!narrow.permitsBalance83(a,sharing:true))
+    print("PASS 83 exact grants, legacy consent, verification after revoke, balance and account isolation")
+    multi.autoMask=true
+    // Persist & reload (restart simulation)
+    let modeDir=sim.appendingPathComponent("multi-mode")
+    try multi.write(modeDir)
+    let reloaded=LibraryMode.read(modeDir)
+    precondition(reloaded.sameRoute(multi) && reloaded.effectiveProfiles.count==4)
+    precondition(!reloaded.usesAPI(.translation) && reloaded.usesAPI(.chat) && reloaded.usesAPI(.vision))
+    precondition(reloaded.candidates(for:.chat).map(\.id)==["ds-1","ali-1"])
+    precondition(reloaded.candidates(for:.vision).map(\.id)==["ali-1","glm-1"])
+    precondition(reloaded.candidates(for:.vision,requireAutoAuth:true).map(\.id)==["ali-1"]) // glm-1 is NOT autoApprove!
+
+    precondition(reloaded.routeSummary59(.chat,sharing:true)["ids"] as? [String]==["ds-1","ali-1"])
+    precondition(reloaded.routeSummary59(.vision,sharing:true)["ids"] as? [String]==["ali-1"])
+    precondition(reloaded.routeSummary59(.translation,sharing:true)["kind"] as? String=="local")
+    precondition(reloaded.routeSummary59(.chat,sharing:false)["kind"] as? String=="private")
+    var preview59=reloaded
+    preview59.taskRoutes?["chat"]="ali-1"
+    precondition(preview59.routeSummary59(.chat,sharing:true)["ids"] as? [String]==["ali-1","ds-1"])
+    preview59.revoke()
+    precondition(preview59.routeSummary59(.chat,sharing:true)["kind"] as? String=="confirm")
+    precondition(preview59.routeSummary59(.chat,sharing:true)["ids"] as? [String]==["ali-1"])
+    precondition(Set(LibraryMode.applicationPages59.values.compactMap{URL(string:$0)?.host})==Set(["bailian.console.aliyun.com","bigmodel.cn","platform.deepseek.com"]))
+    precondition(LibraryMode.applicationPages59.values.allSatisfy{$0.hasPrefix("https://")})
+    print("PASS 59 static provider destinations, real routing order, explicit preference, private, local and revoked states")
+    // Authorized auto-route succeeds with masking and reports exact service
+    var sentBodies=[String]()
+    let syntheticAddr="demo"+"@example.invalid"
+    let syntheticNum=String(repeating:"0",count:9)
+    let okRes=try await LibraryMode.executeAutoRoute57(
+        plan:reloaded,task:.chat,text:"联系 "+syntheticAddr+" 电话 "+syntheticNum,photo:nil,modelShare48:true,
+        keyProvider:{_ in "synthetic-key"},
+        sender:{req in sentBodies.append(String(decoding:req.httpBody!,as:UTF8.self));return "答复"}
+    )
+    precondition(okRes.reply=="答复" && okRes.profile.id=="ds-1")
+    precondition(sentBodies[0].contains("[邮箱]") && sentBodies[0].contains("[号码]") && !sentBodies[0].contains(syntheticAddr))
+
+    // Private materials hard block (modelShare48 == false)
+    var callCount=0
+    do {
+        _=try await LibraryMode.executeAutoRoute57(plan:reloaded,task:.chat,text:"hello",photo:nil,modelShare48:false,keyProvider:{_ in "k"},sender:{_ in callCount+=1;return "x"})
+        preconditionFailure()
+    } catch is Problem {}
+    precondition(callCount==0)
+
+    // Local-only hard block
+    var localOnly=reloaded; localOnly.strategy="local"
+    do {
+        _=try await LibraryMode.executeAutoRoute57(plan:localOnly,task:.chat,text:"hello",photo:nil,modelShare48:true,keyProvider:{_ in "k"},sender:{_ in callCount+=1;return "x"})
+        preconditionFailure()
+    } catch is Problem {}
+    precondition(callCount==0)
+
+    // Definite pre-execution rejection (401/429) falls back ONLY to next authorized candidate
+    var tried=[String]()
+    let fbRes=try await LibraryMode.executeAutoRoute57(
+        plan:reloaded,task:.chat,text:"hello",photo:nil,modelShare48:true,
+        keyProvider:{_ in "synthetic-key"},
+        sender:{req in
+            tried.append(req.url!.absoluteString)
+            if tried.count==1 {throw APIFailure57.rejectedBeforeExecution(429,"限流")}
+            return "备用成功"
+        }
+    )
+    precondition(fbRes.reply=="备用成功" && fbRes.profile.id=="ali-1" && tried==[dsURL,aliURL])
+
+    // Vision task: when authorized ali-1 returns 429, MUST NOT switch to unauthorized glm-1!
+    var visionTried=[String]()
+    do {
+        _=try await LibraryMode.executeAutoRoute57(
+            plan:reloaded,task:.vision,text:"看图",photo:Data([0xff,0xd8,0xff,0xd9]),modelShare48:true,
+            keyProvider:{_ in "synthetic-key"},
+            sender:{req in visionTried.append(req.url!.absoluteString);throw APIFailure57.rejectedBeforeExecution(429,"限流")}
+        )
+        preconditionFailure()
+    } catch is Problem {}
+    precondition(visionTried==[aliURL])
+
+    // Uncertain execution (timeout / 500): MUST STOP immediately to prevent double billing!
+    var timeoutCalls=0
+    do {
+        _=try await LibraryMode.executeAutoRoute57(
+            plan:reloaded,task:.chat,text:"hello",photo:nil,modelShare48:true,
+            keyProvider:{_ in "synthetic-key"},
+            sender:{_ in timeoutCalls+=1;throw APIFailure57.uncertainExecution("超时")}
+        )
+        preconditionFailure()
+    } catch is Problem {}
+    precondition(timeoutCalls==1)
+
+    // Revoking authorization immediately blocks auto-send
+    var revoked=reloaded; revoked.autoAuthorize=false; revoked.authorizedTasks=[]
+    precondition(revoked.candidates(for:.chat,requireAutoAuth:true).isEmpty)
+    var conflicting=reloaded
+    conflicting.policy="local"
+    precondition(!conflicting.validPlan && !conflicting.usesAPI(.chat))
+    let linked=sim.appendingPathComponent("link")
+    try fm.createSymbolicLink(at:linked,withDestinationURL:q4Dir)
+    precondition(!LocalModel.safeDirectory(linked))
+    var revokedCalls=0
+    let aborted=try? await LibraryMode.executeAutoRoute57(plan:reloaded,task:.chat,text:"fixture",photo:nil,modelShare48:true,
+        recheck:{if revokedCalls>0{throw Problem("revoked")}},keyProvider:{_ in "synthetic"},
+        sender:{_ in revokedCalls+=1;throw APIFailure57.rejectedBeforeExecution(429,"limited")})
+    precondition(aborted==nil && revokedCalls==1)
+    print("PASS 57 multi-API isolation, legacy migration, task routing, one-time auth, privacy blocks and anti-double-billing")
+}
+
+@MainActor func checkDocuments83(_ dir:URL)throws {
+    let fm=FileManager.default
+    let bad=ProjectWord.packDocx78(title:"",markdown:"Body\nReferences\nOriginal\nAppendix",references:[])
+    do{_=try ProjectWord.citations83(bad);preconditionFailure()}catch{}
+    var parts=try ProjectWord.unpack(ProjectWord.packDocx78(title:"",markdown:"Text {@RL_second} ok\nReferences\nOriginal\nAppendix",references:[]))
+    let table="<w:tbl><w:tr><w:tc><w:p><w:r><w:t>Table value</w:t></w:r></w:p></w:tc></w:tr></w:tbl>"
+    parts["word/document.xml"]=Data(String(decoding:parts["word/document.xml"]!,as:UTF8.self).replacingOccurrences(of:"<w:sectPr>",with:table+"<w:sectPr>").utf8)
+    parts["word/media/sample.png"]=Data([0,1,255])
+    let original=ProjectWord.zipStore(parts.map{($0.key,$0.value)})
+    let first=try ProjectWord.citations83(original,replacements:["RL_second":["id":"RL_second","inline":"(Author, 2026)"]],refs:["Second & only"]).output!
+    let firstText=try ProjectWord.read(first).compactMap{$0["text"] as? String}
+    precondition(firstText.contains("Text (Author, 2026) ok"))
+    let second=try ProjectWord.citations83(first,replacements:["RL_second":["id":"RL_second","inline":"[1]"]],refs:["New"]).output!
+    let reloaded=try ProjectWord.unpack(second,preserve:true)
+    let xml=String(decoding:reloaded["word/document.xml"]!,as:UTF8.self)
+    precondition(reloaded["word/media/sample.png"]==Data([0,1,255]) && xml.contains("superscript"))
+    for text in ["References","Original","Appendix","Table value","New"] {precondition(xml.contains(text))}
+    precondition(!xml.contains("Second") && xml.components(separatedBy:"参考文献").count==2)
+    print("PASS 83 DOCX markers, APA, second reformat, table, media, appendix, unmanaged refs")
+    let root=dir.appendingPathComponent("jsaddons")
+    try fm.createDirectory(at:root,withIntermediateDirectories:true)
+    let registry=root.appendingPathComponent("jsplugins.xml")
+    for encoding in [String.Encoding.utf8,.utf16] {
+        let declaration=encoding == .utf8 ? "UTF-8":"UTF-16"
+        let old="<?xml version=\"1.0\" encoding=\""+declaration+"\"?><jsplugins><jsplugin name=\"existing\"/></jsplugins>"
+        try old.write(to:registry,atomically:true,encoding:encoding)
+        _=try WPSBridge78.writeAddinBundle(into:root)
+        _=try WPSBridge78.writeAddinBundle(into:root)
+        let merged=try XMLDocument(contentsOf:registry,options:[])
+        let names=merged.rootElement()!.elements(forName:"jsplugin").compactMap{$0.attribute(forName:"name")?.stringValue}
+        precondition(names==["existing","reflantern-wps"])
+    }
+    let damaged=Data("broken".utf8)
+    try damaged.write(to:registry)
+    do{_=try WPSBridge78.writeAddinBundle(into:root);preconditionFailure()}catch{}
+    let retained=try Data(contentsOf:registry)
+    precondition(retained==damaged)
+    let code=UUID().uuidString
+    var headers=["host":"127.0.0.1:17821","origin":"null"]
+    precondition(!WPSBridge78.allowed83(headers,code:code,preflight:false))
+    headers["x-reflantern"]=code
+    precondition(WPSBridge78.allowed83(headers,code:code,preflight:false))
+    headers["origin"]="https://example.invalid"
+    precondition(!WPSBridge78.allowed83(headers,code:code,preflight:false))
+    print("PASS 83 WPS session, XML UTF-8/16, repeat merge and preservation on failure")
 }

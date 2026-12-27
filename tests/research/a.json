@@ -1,0 +1,33 @@
+{
+  "synthetic": true,
+  "purpose": "仅作合成测试，不能引用。PDF 由测试代码在临时目录生成，页号从 1 起算，附件键为占位符。",
+  "project": {"id":"P1","name":"膝伸肌力与舒适步速","question":"成人基线膝伸峰力矩与舒适步速是否相关？"},
+  "hypotheses": [
+    {"id":"H1","version":1,"text":"同次基线访视中成人膝伸峰力矩与舒适步速呈正相关。"},
+    {"id":"H2","version":1,"text":"调整年龄后两者仍呈正相关。"}
+  ],
+  "reports": [
+    {"id":"R1","study":"S1","title":"甲报告","stage":"include","design":"横断面","attachment":"mock-A","page":5,"table":"表 2","quote":"膝伸峰力矩与舒适步速呈正相关（r = 0.34，95% CI 0.13 至 0.52）。"},
+    {"id":"R2","study":"S2","title":"乙报告","stage":"include","design":"横断面","attachment":"mock-B","page":7,"table":"表 3","quote":"调整年龄后，关联的置信区间跨过零（标准化 β = 0.08，95% CI −0.12 至 0.28）。"}
+  ],
+  "results": [
+    {"id":"E01","report":"R1","time":"基线","n":80,"adjust":[],"measure":"r","value":0.34,"ci95":[0.13,0.52]},
+    {"id":"E02","report":"R2","time":"基线","n":96,"adjust":["年龄"],"measure":"标准化 β","value":0.08,"ci95":[-0.12,0.28]}
+  ],
+  "judgments": [
+    {"result":"E01","hypothesis":"H1","version":1,"role":"支持","reason":"同次测量，未调整相关系数为正。"},
+    {"result":"E01","hypothesis":"H2","version":1,"role":"无法判断","reason":"未检验调整年龄后的关联。"},
+    {"result":"E02","hypothesis":"H1","version":1,"role":"间接或背景","reason":"调整模型与未调整分析回答的问题不同。"},
+    {"result":"E02","hypothesis":"H2","version":1,"role":"未见明确关联或差异","reason":"置信区间跨零，不能据此证明无关联。"}
+  ],
+  "claims": [
+    {"id":"C1","text":"甲研究中，基线膝伸峰力矩与舒适步速呈正相关。","results":["E01"],"status":"已核对"},
+    {"id":"C2","text":"乙研究在调整年龄后未观察到明确关联。","results":["E02"],"status":"已核对"}
+  ],
+  "independentCases": [
+    {"action":"将 C1 改为提高膝伸肌力能够加快步速。","flagged":["C1"],"reason":"缺干预证据","preserve":["C2"]},
+    {"action":"排除 R1","flagged":["C1"],"reason":"来源已排除","preserve":["C2"]},
+    {"action":"排除 R1 后恢复纳入","flagged":["C1"],"reason":"待复核","preserve":["C2"]},
+    {"action":"更换 R2 附件且内容不同","flagged":["C2"],"reason":"定位需重新核对","preserve":["C1"]}
+  ]
+}

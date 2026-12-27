@@ -5,6 +5,8 @@ const cleanText=s=>String(s||'').replace(/&lt;/gi,'<').replace(/&gt;/gi,'>').rep
  .replace(/[\w.+-]+@[\w.-]+\.\w+/g,'[邮箱已隐藏]').replace(/(?:\/(?:Users|home)\/|[A-Z]:\\Users\\)\S+/gi,'[路径已隐藏]')
  .replace(/[\u0000-\u001f\s]+/g,' ').trim();
 function studySentences(parts){
+ const originals=parts;
+ if(typeof bodyParts==="function")parts=bodyParts(parts);
  const out=[];
  let stopped=false,lastKey,phase='正文',carry='',from=-1;
  const boundary=/(?:^|\n\s*|[。.!?]\s*)(?:references|bibliography|参考文献|acknowledg(?:e)?ments|致谢)(?=\s|[:：.\d]|$)/i;
@@ -17,6 +19,9 @@ function studySentences(parts){
    let raw=p.text;
    const end=raw.search(boundary);
    if(end>=0){raw=raw.slice(0,end);stopped=true}
+   else if(boundary.test(originals[index].text))stopped=true;
+   raw=raw.replace(/(?:^|\n|[。.]\s*)(?:key\s*words?|关\s*键\s*[词字])\s*[:：][^\n]*/gi,
+      m=>/^[。.]/.test(m)?m[0]:'');
    // Join only consecutive chunks from the same source. Preserve both locators.
    const same=from===index-1 && p.label?.includes('段 ')&&carry;
    const prefix=same?carry:'';

@@ -28,7 +28,7 @@ sealed partial class StudyWindow:Window {
     public StudyWindow(Library library,Engine model,bool test=false,Store? store=null,string tab="read"){
         state=store??new Store();scopeId=state.ActiveId;
         lib=library;engine=model;check=test;
-        Title="Glimmer  /  文献研究    ·    关闭后清空工作区，请先导出";
+        Title="卷中灯 reflantern  /  文献图谱    ·    关闭后清空工作区，请先导出";
         Width=1110;Height=780;MinWidth=850;MinHeight=530;
         WindowStartupLocation=WindowStartupLocation.CenterOwner;
         Content=view;
@@ -53,11 +53,20 @@ sealed partial class StudyWindow:Window {
                     for(int i=0;i<150&&!stop.IsCancellationRequested;i++){
                         await Task.Delay(100,stop.Token);
                         if(await core.ExecuteScriptAsync("document.getElementById('status')?.textContent.includes('已读取') && typeof researchFigure==='function' && typeof guidedReading==='function' && typeof workbook==='function'")=="true"){
+                            const string renameCheck = @"(()=>{
+                              list=[{id:'z:TEST1234',key:'TEST1234',title:'本机文献显示名测试',year:'2024'}];
+                              rebuildGroups();checked.add(list[0].id);results();
+                              $('rename84').click();$('applyNames84').click();return true
+                            })()";
+                            if(await core.ExecuteScriptAsync(renameCheck)!="true")break;
+                            for(int t=0;t<50&&await core.ExecuteScriptAsync("!local48.busy")!="true";t++)await Task.Delay(100,stop.Token);
+                            if(!ReadNames().TryGetValue("z:TEST1234",out var savedName)||savedName!="2024 － 本机文献显示名测试")break;
+                            if(await core.ExecuteScriptAsync("checked.clear();list[0].title==='本机文献显示名测试' && $('list').innerText.includes('2024 － 本机文献显示名测试')")!="true")break;
                             const string smoke = @"(()=>{
                               const d=assemble({title:'Demo',parts:[{kind:'body',label:'1',text:'共纳入36名患者。第2周与对照组相比，步行功能差异不显著（P = 0.751）。因素甲促进因素乙。'}]});
                               const a=assemble({id:'alpha',title:'运动训练',parts:[{kind:'body',text:'脊髓损伤与神经元。'}]});
                               const b=assemble({id:'beta',title:'步行训练',parts:[{kind:'body',text:'脊髓损伤与步态。'}]});
-                              list=[a,b].map(d=>({id:d.id,title:d.title,sample:d.parts[0].text.slice(0,240)}));tab='modes';render();
+                              list=[a,b].map(d=>({id:d.id,title:d.title,sample:d.parts[0].text.slice(0,240)}));rebuildGroups();tab='modes';render();
                               if(!document.getElementById('remoteBox').hidden || document.getElementById('policy').value!=='local')return false;
                               tab='library';render();
                               if(directory.byId.size!==2 || !document.querySelector('[data-link]') || !document.getElementById('whyList').textContent.includes('脊髓损伤'))return false;
@@ -72,7 +81,9 @@ sealed partial class StudyWindow:Window {
                                 researchFigure(d,'map').includes('因素乙') && coverageFigure([d]).includes('R001') &&
                                 workbook(evidence([d])).size>5000;
                             })()";
-                            Passed=await core.ExecuteScriptAsync(smoke)=="true";break;
+                            Passed=await core.ExecuteScriptAsync(smoke)=="true";
+                            if(Passed)File.AppendAllText("checks.txt","PASS: WebView2 offline display names, original title, networks and export"+Environment.NewLine);
+                            break;
                         }
                     }
                     Close();
@@ -80,7 +91,7 @@ sealed partial class StudyWindow:Window {
             }catch(Exception e){
                 if(stop.IsCancellationRequested)return;
                 if(check)File.WriteAllText("study-error.txt",e.GetType().Name);
-                else MessageBox.Show("无法加载离线工作区。请检查 Microsoft Edge WebView2 运行时。","Glimmer");
+                else MessageBox.Show("无法加载离线工作区。请检查 Microsoft Edge WebView2 运行时。","卷中灯 reflantern");
                 Close();
             }
         };
@@ -95,7 +106,13 @@ sealed partial class StudyWindow:Window {
             using var reader=new StreamReader(stream);
             return reader.ReadToEnd();
         }
-        return Resource("study.html").Replace("/*CORE*/",Resource("core.js")).Replace("/*RESEARCH*/",Resource("research.js")).Replace("/*FIGURES*/",Resource("figures.js")).Replace("/*ATLAS*/",Resource("atlas.js")).Replace("/*NETWORK*/",Resource("network.js")).Replace("/*STUDIO*/",Resource("studio.js")).Replace("/*WORKSPACE*/",Resource("workspace.js")).Replace("/*LIBRARY*/",Resource("library.js")).Replace("/*APP*/",Resource("app.js"));
+        var html=Resource("study.html");
+        foreach(var stem in "core research figures atlas network studio workspace library overview citations desk trace synthesis process review ideas reading unified writing app".Split(' ')){
+            var text=Resource(stem+".js");
+            if(stem=="app")text=Resource("desktop.js")+"\n"+text;
+            html=html.Replace("/*"+stem.ToUpperInvariant()+"*/",text);
+        }
+        return html;
     }
     internal static Uri Endpoint(string path,int start){
         if(start is <0 or >50000||!Regex.IsMatch(path,@"\A(?:collections|(?:collections/[A-Z0-9]{8}/)?items/top|items/[A-Z0-9]{8}/(?:children|fulltext))\z"))
@@ -103,6 +120,25 @@ sealed partial class StudyWindow:Window {
         var api=new Uri("http://127.0.0.1:23119/api/");
         var personal=new Uri(api,"users/0/");
         return new Uri(personal,$"{path}?limit=100&start={start}");
+    }
+    internal static async Task<JsonElement> ZPage(string path,int start,CancellationToken ct,string server="",string query="",int since=-1,bool versions=false){
+        if(!Regex.IsMatch(server,@"\A[A-Za-z0-9_-]{0,128}\z")||query.Length>300||since< -1)throw new InvalidDataException();
+        var url=Endpoint(path,start).AbsoluteUri;
+        if(path=="items/top"){
+            if(query!="")url+="&qmode=everything&q="+Uri.EscapeDataString(query);
+            if(since>=0)url+="&since="+since;
+            if(versions)url+="&format=versions";
+        }
+        using var get=new HttpRequestMessage(HttpMethod.Get,url);
+        get.Headers.Add("Zotero-API-Version","3");
+        if(server!="")get.Headers.Add("Zotero-Server-ID",server);
+        using var response=await Local.SendAsync(get,ct);
+        response.EnsureSuccessStatusCode();
+        string Header(string name)=>response.Headers.TryGetValues(name,out var a)?a.FirstOrDefault()??"":"";
+        string sid=Header("Zotero-Server-ID");
+        if(server!=""&&sid!=server)throw new InvalidDataException();
+        var rows=JsonSerializer.Deserialize<JsonElement>(await response.Content.ReadAsByteArrayAsync(ct));
+        return JsonSerializer.SerializeToElement(new {rows,server=sid,version=Header("Last-Modified-Version"),client=Header("X-Zotero-Version")});
     }
     async void Receive(object? sender,CoreWebView2WebMessageReceivedEventArgs args){
         if(stop.IsCancellationRequested||args.Source!="about:blank")return;
@@ -116,13 +152,33 @@ sealed partial class StudyWindow:Window {
         catch(Exception){reply=new {id,error="操作未完成，请检查本库授权、接口、模型或保存位置。不会自动切换到其他服务。"};}
         if(!stop.IsCancellationRequested)view.CoreWebView2.PostWebMessageAsJson(JsonSerializer.Serialize(reply));
     }
+    string NamesFile()=>Path.Combine(Store.Home,"DisplayNames",scopeId.ToString("N")+".json");
+    Dictionary<string,string> ReadNames()=>File.Exists(NamesFile())?
+        JsonSerializer.Deserialize<Dictionary<string,string>>(File.ReadAllBytes(NamesFile()))??throw new InvalidDataException():new();
     async Task<object> Handle(JsonElement req){
         string Field(string name)=>req.GetProperty(name).GetString()!;
         var ct=stop.Token;
         if(state.ActiveId!=scopeId)throw new InvalidDataException();
         switch(Field("op")){
-            case "modes":case "preferences":case "remote":case "pair":case "compact":case "release":
+            case "zSource":case "modes":case "preferences":case "remote":case "pair":case "compact":case "release":
                 return await ModeAction(Field("op"),req);
+            case "deskLoad":return ReadNames();
+            case "deskPatch":{
+                var patch=req.GetProperty("patch");
+                if(patch.EnumerateObject().Count()!=1)throw new InvalidDataException();
+                var next=patch.GetProperty("displayNames84").Deserialize<Dictionary<string,string>>()!;
+                var prior=req.GetProperty("expectedNames84").Deserialize<Dictionary<string,string>>()!;
+                var stored=ReadNames();
+                if(stored.Count!=prior.Count||stored.Any(p=>!prior.TryGetValue(p.Key,out var v)||v!=p.Value)
+                    ||next.Count>50000||next.Any(p=>!Regex.IsMatch(p.Key,@"\A(?:[A-F0-9]{64}|z:[A-Z0-9]{8})\z")
+                    ||string.IsNullOrWhiteSpace(p.Value)||p.Value.Length>400||p.Value.Any(char.IsControl)))throw new InvalidDataException();
+                var path=NamesFile();
+                Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+                var temp=path+"."+Guid.NewGuid().ToString("N");
+                try{File.WriteAllBytes(temp,JsonSerializer.SerializeToUtf8Bytes(next));File.Move(temp,path,true);}
+                finally{if(File.Exists(temp))File.Delete(temp);}
+                return true;
+            }
             case "list":
                 records.Clear();
                 foreach(var b in lib.Books.Values)records.Add(Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(b.File.ToUpperInvariant()))),b);
@@ -135,12 +191,10 @@ sealed partial class StudyWindow:Window {
                 if(!lib.Books.TryGetValue(b.File,out var current)||current.Digest!=b.Digest)throw new InvalidDataException();
                 return Library.Pieces(b).Select(p=>new {text=p.Text,label=$"第 {p.Page} 页",kind="body"}).ToArray();
             }
-            case "zot":{
-                using var get=new HttpRequestMessage(HttpMethod.Get,Endpoint(Field("path"),req.GetProperty("start").GetInt32()));
-                get.Headers.Add("Zotero-API-Version","3");
-                using var response=await Local.SendAsync(get,ct);
-                response.EnsureSuccessStatusCode();
-                return JsonSerializer.Deserialize<JsonElement>(await response.Content.ReadAsByteArrayAsync(ct));
+            case "zPage":{
+                var page=await ZPage(Field("path"),req.GetProperty("start").GetInt32(),ct,Field("server"),Field("query"),req.GetProperty("since").GetInt32(),req.GetProperty("versions").GetBoolean());
+                if(state.ActiveId!=scopeId)throw new InvalidDataException();
+                return page;
             }
             case "jump":{
                 string key=Field("key");int page=req.GetProperty("page").GetInt32();

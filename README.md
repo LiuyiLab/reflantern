@@ -1,29 +1,30 @@
-<p align="center"><img src="windows/icon.png" width="84" alt="Glimmer"></p>
-<h1 align="center">Glimmer · 本地 AI 知识库</h1>
-<p align="center">把医学文献、科研资料和教学文件放进同一个知识库。同步本地文件夹，检索全文，向多份文档和图片提问，点击回答中的出处回到原文。</p>
-<p align="center"><i>A local AI knowledge base for macOS and Windows. Search research papers, compare documents and images, and follow citations back to the source.</i></p>
-<p align="center"><b>中文桌面客户端 2.5.0</b>　·　macOS 和 Windows　·　本地推理　·　MIT 开源</p>
+<p align="center"><img src="windows/icon.png" width="100" alt="卷中灯 reflantern"></p>
+<h1 align="center">卷中灯 reflantern</h1>
+<p align="center">从一篇 PDF 找到证据，回到原文核对，再写进自己的稿子。</p>
+<p align="center"><a href="https://liuyilab.github.io/reflantern/">产品主页与演示</a> · <a href="https://github.com/LiuyiLab/reflantern/releases/tag/v3.3.1">3.3.1 发布说明</a> · <a href="https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1/SHA256SUMS">SHA-256 校验</a> · <a href="https://github.com/LiuyiLab/reflantern/issues">反馈问题</a></p>
 
-| 选择你的电脑 | 下载安装包 | 第一次使用 |
-| :--- | :--- | :--- |
-| **Mac** · Apple 芯片，macOS 14 或以上 | **[下载 DMG ↓](https://github.com/LiuyiLab/Glimmer/releases/download/v2.5.0/Glimmer-2.5.0-arm64.dmg)** | [图文安装](macos/README.md) · [离线指南](https://github.com/LiuyiLab/Glimmer/releases/download/v2.5.0/Glimmer-2.5.0-Guide.html) |
-| **Windows 预览版** · Windows 10 2004 或以上，x64、AVX2 | **[下载 EXE ↓](https://github.com/LiuyiLab/Glimmer/releases/download/v2.5.0/Glimmer-2.5.0-Windows-x64-Setup.exe)** | [图文安装](windows/docs/guide.md) · [离线指南](https://github.com/LiuyiLab/Glimmer/releases/download/v2.5.0/Glimmer-2.5.0-Windows-Guide.html) |
+## 下载 3.3.1
 
-[发布说明与校验文件](https://github.com/LiuyiLab/Glimmer/releases/tag/v2.5.0)　·　[观看 2 分 54 秒演示](https://liuyilab.github.io/glimmer/#film)　·　[反馈问题](https://github.com/LiuyiLab/Glimmer/issues)
+| 设备 | 安装包 | 使用指南 |
+| --- | --- | --- |
+| Apple 芯片 Mac，macOS 14+ | [下载 Mac 版 DMG](https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1/reflantern-3.3.1-arm64.dmg) | [安装与升级](macos/README.md) · [离线手册](https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1/reflantern-3.3.1-Guide.html) |
+| Windows 10 2004+，x64、AVX2、WebView2 | [下载 Windows 预览版 EXE](https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1/reflantern-3.3.1-Windows-x64-Setup.exe) | [图文指南](windows/docs/guide.md) · [离线手册](https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1/reflantern-3.3.1-Windows-Guide.html) |
 
-> **更名说明**　桌面客户端已从 Muse Glimmer 更名为 Glimmer，图标不变。[旧版安装包](https://github.com/LiuyiLab/Glimmer/releases/tag/v2.2.1)和演示仍使用旧名。已有模型、对话和知识库可以继续使用。Mac 用户升级后请核对 [MCP 程序路径](docs/mcp.md)。
+两个平台均支持本地检索、中文问答、文献图谱、Zotero 题录读取及批量改显示名。勾选文献后点「一键重命名」和「一键应用」。默认保留原件、附件路径及引用题名，可恢复默认显示。纯编号文件尝试从已索引文字提取题名，识别不清时跳过。**Zotero 链接附件请勿另选磁盘改名。**
+
+**Mac** 支持多组 API、按任务授权、PDF 批注、科研项目、系统综述、原始研究结果溯源和写作。**Windows 预览版** 保留本机模型和逐次确认的单次外部问答。上述 Mac 专属功能尚未移植到 Windows。
+
+从 Glimmer 升级前请备份数据和旧应用，退出后原位更新。继续使用已有模型、库和 [MCP 连接器](docs/mcp.md)。安装包不含模型。Mac 为本机临时签名，Windows 未做商业代码签名。请核验下载文件，遵守本机安全策略。[旧版本](docs/history.md) · [隐私说明](PRIVACY.md) · [从源码构建](docs/build.md)
+
+## 操作示例
+
+下方教程保留早期界面。旧名 Glimmer 和 Muse Glimmer 仍可能出现在截图和演示中。
 
 > **下载前确认**　安装包不含模型。只整理资料、检索和浏览图谱时无需下载模型。文字问答可选 4B 或 9B。建议 32 GB 内存针对 27B 和 30B 大模型。默认 GGUF 4bit 含视觉组件，首次下载约 17.4 GB。已有模型可直接沿用。
 
-## 从哪里开始
-
-- **整理资料**　[同步文件夹并自动分类](#文件夹同步和本地自动分类)，也可以[不加载模型直接检索](#手动安装与本机检索)。
-- **核对回答**　[对比多份文件并查看出处](#比较多份资料核对原文)，或看[康复医学备课演示](#康复医学备课演示)。
-- **阅读论文**　[从 Zotero 选读到医学证据表和科研绘图](#科研绘图工作室与文献关系网)。
-
 ## 2.5.0　轻量运行、按库授权与全库图谱
 
-**按需运行**　打开侧栏「轻量与隐私」。只想查资料时选「无模型」，在知识库中直接检索。要边工作边问答，可选 Qwen3.5-4B 或 9B，再点「从文件夹安装」或「联网下载所选小模型」。先阅读 [4B 许可与模型卡](https://huggingface.co/unsloth/Qwen3.5-4B-GGUF) 和 [9B 许可与模型卡](https://huggingface.co/unsloth/Qwen3.5-9B-GGUF)。离线安装请按 [下载清单](https://github.com/LiuyiLab/Glimmer/blob/main/docs/models.md) 准备原名权重与对应引擎压缩包。小模型只支持文字，不需要视觉组件。权重约 2.74 GB 和 5.68 GB，运行还需要额外内存。
+**按需运行**　打开侧栏「轻量与隐私」。只想查资料时选「无模型」，在知识库中直接检索。要边工作边问答，可选 Qwen3.5-4B 或 9B，再点「从文件夹安装」或「联网下载所选小模型」。先阅读 [4B 许可与模型卡](https://huggingface.co/unsloth/Qwen3.5-4B-GGUF) 和 [9B 许可与模型卡](https://huggingface.co/unsloth/Qwen3.5-9B-GGUF)。离线安装请按 [下载清单](https://github.com/LiuyiLab/reflantern/blob/main/docs/models.md) 准备原名权重与对应引擎压缩包。小模型只支持文字，不需要视觉组件。权重约 2.74 GB 和 5.68 GB，运行还需要额外内存。
 
 点「保存本库设置」，首次提问时才启动模型。空闲 1、5、15 或 30 分钟后释放，默认 5 分钟。也可点「立即释放模型」，权重仍留在磁盘。需要图片或视频时切回「自动」。小模型缺失时不会自动加载大模型。
 
@@ -85,9 +86,9 @@ Windows 需要 Microsoft Edge WebView2 运行时。
 
 **首次离线安装再选一个引擎**　[Mac Apple 芯片](https://github.com/ggml-org/llama.cpp/releases/download/b13526/llama-b13526-bin-macos-arm64.tar.gz) · [Windows CPU](https://github.com/ggml-org/llama.cpp/releases/download/b13526/llama-b13526-bin-win-cpu-x64.zip) · [Windows Vulkan（实验）](https://github.com/ggml-org/llama.cpp/releases/download/b13526/llama-b13526-bin-win-vulkan-x64.zip)。保留原名与压缩格式，两个模型可以共用同一平台的引擎。
 
-**手动安装模型**　可在联网设备打开 [下载清单](https://github.com/LiuyiLab/Glimmer/blob/main/docs/models.md)，将一个模型的主文件、对应视觉组件和本平台引擎压缩包放入同一个文件夹，保持文件原名。打开模型向导，选择对应版本，阅读并同意许可。Mac 点「手动安装 → 从文件夹安装」，Windows 先选保存位置，再点「从文件夹安装」。选中下载文件夹，等待校验完成后连接。未下载 DFlash 请取消加速勾选。已有完整文件可复用，下载目录和安装目录不同时请预留复制空间。
+**手动安装模型**　可在联网设备打开 [下载清单](https://github.com/LiuyiLab/reflantern/blob/main/docs/models.md)，将一个模型的主文件、对应视觉组件和本平台引擎压缩包放入同一个文件夹，保持文件原名。打开模型向导，选择对应版本，阅读并同意许可。Mac 点「手动安装 → 从文件夹安装」，Windows 先选保存位置，再点「从文件夹安装」。选中下载文件夹，等待校验完成后连接。未下载 DFlash 请取消加速勾选。已有完整文件可复用，下载目录和安装目录不同时请预留复制空间。
 
-**让 Codex 或 WorkBuddy 检索**　按 [MCP 接入说明](https://github.com/LiuyiLab/Glimmer/blob/main/docs/mcp.md) 添加本机连接器。先在 Glimmer 切换到所需知识库，等索引完成。对助手说「请用 glimmer_search 搜索，关键词为本机输入」，在 Glimmer 弹窗中填写真正的关键词。默认只在本机预览，不向助手返回命中、标题、路径或正文。如需分享，选中不超过 360 字，核对并删去敏感信息后再发送。助手可能把你的提问和发送的摘录上传云端。请勿直接在助手中填写敏感词，也不要授予它资料目录、应用数据或屏幕读取权限。
+**让 Codex 或 WorkBuddy 检索**　按 [MCP 接入说明](https://github.com/LiuyiLab/reflantern/blob/main/docs/mcp.md) 添加本机连接器。先在 Glimmer 切换到所需知识库，等索引完成。对助手说「请用 glimmer_search 搜索，关键词为本机输入」，在 Glimmer 弹窗中填写真正的关键词。默认只在本机预览，不向助手返回命中、标题、路径或正文。如需分享，选中不超过 360 字，核对并删去敏感信息后再发送。助手可能把你的提问和发送的摘录上传云端。请勿直接在助手中填写敏感词，也不要授予它资料目录、应用数据或屏幕读取权限。
 
 ## 2.2　自动切换本地模型与程序计算
 
@@ -210,11 +211,11 @@ Windows 需要 Microsoft Edge WebView2 运行时。
 
 ## 康复医学备课演示
 
-[![点击播放康复医学备课演示](macos/docs/images/medical-demo.jpg)](https://liuyilab.github.io/glimmer/#film)
+[![点击播放康复医学备课演示](macos/docs/images/medical-demo.jpg)](https://liuyilab.github.io/reflantern/#film)
 
 用两份虚构记录和一张扫描计时卡，演示怎样从初评、复评数据回查资料，再整理讲稿和分镜。视频在 Mac 上录制，共 10 个章节，仅用于展示软件操作。
 
-[▶ 在线播放](https://liuyilab.github.io/glimmer/#film)　·　[高清 MP4](https://liuyilab.github.io/Glimmer/medical.mp4)　·　[中文字幕](https://liuyilab.github.io/Glimmer/medical.zh-Hans.srt)
+[▶ 在线播放](https://liuyilab.github.io/reflantern/#film)　·　[高清 MP4](https://liuyilab.github.io/reflantern/medical.mp4)　·　[中文字幕](https://liuyilab.github.io/reflantern/medical.zh-Hans.srt)
 
 ## 两个平台的区别
 

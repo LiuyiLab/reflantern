@@ -1,13 +1,13 @@
 ﻿[Setup]
 AppId=MuseGlimmer.Windows
-AppName=Glimmer
-AppVersion=2.5.0
-AppVerName=Glimmer 2.5.0
+AppName=卷中灯 reflantern
+AppVersion=3.3.1
+AppVerName=卷中灯 reflantern 3.3.1
 AppPublisher=Glimmer Contributors
-AppPublisherURL=https://github.com/LiuyiLab/Glimmer
+AppPublisherURL=https://github.com/LiuyiLab/reflantern
 DefaultDirName={localappdata}\Programs\Glimmer
 UsePreviousAppDir=yes
-DefaultGroupName=Glimmer
+DefaultGroupName=卷中灯 reflantern
 DisableProgramGroupPage=yes
 DisableDirPage=yes
 PrivilegesRequired=lowest
@@ -15,7 +15,7 @@ MinVersion=10.0.19041
 ArchitecturesAllowed=x64
 ArchitecturesInstallIn64BitMode=x64
 OutputDir=out\release
-OutputBaseFilename=Glimmer-2.5.0-Windows-x64-Setup
+OutputBaseFilename=reflantern-3.3.1-Windows-x64-Setup
 SetupIconFile=app.ico
 UninstallDisplayIcon={app}\MuseGlimmer.exe
 Compression=lzma2/fast
@@ -51,10 +51,10 @@ Source: "out\package\Guide.html"; DestDir: "{app}"; Flags: ignoreversion
 Source: "out\package\LICENSE"; DestDir: "{app}"; Flags: ignoreversion
 Source: "out\package\NOTICE.md"; DestDir: "{app}"; Flags: ignoreversion
 [Icons]
-Name: "{autoprograms}\Glimmer"; Filename: "{app}\MuseGlimmer.exe"
-Name: "{autodesktop}\Glimmer"; Filename: "{app}\MuseGlimmer.exe"
+Name: "{autoprograms}\卷中灯 reflantern"; Filename: "{app}\MuseGlimmer.exe"
+Name: "{autodesktop}\卷中灯 reflantern"; Filename: "{app}\MuseGlimmer.exe"
 [Run]
-Filename: "{app}\MuseGlimmer.exe"; Description: "打开 Glimmer"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\MuseGlimmer.exe"; Description: "打开卷中灯 reflantern"; Flags: nowait postinstall skipifsilent
 Filename: "{app}\Guide.html"; Description: "查看离线图文指南"; Flags: shellexec postinstall skipifsilent unchecked
 
 [Code]
@@ -77,9 +77,15 @@ end;
 procedure CurStepChanged(CurStep: TSetupStep);
 begin
   if CurStep = ssPostInstall then begin
-    if FileExists(ExpandConstant('{autoprograms}\Glimmer.lnk')) then
+    if FileExists(ExpandConstant('{autoprograms}\卷中灯 reflantern.lnk')) then
+      begin
       RemoveOldShortcut(ExpandConstant('{autoprograms}\Muse Glimmer.lnk'));
-    if FileExists(ExpandConstant('{autodesktop}\Glimmer.lnk')) then
+      RemoveOldShortcut(ExpandConstant('{autoprograms}\Glimmer.lnk'));
+    end;
+    if FileExists(ExpandConstant('{autodesktop}\卷中灯 reflantern.lnk')) then
+      begin
       RemoveOldShortcut(ExpandConstant('{autodesktop}\Muse Glimmer.lnk'));
+      RemoveOldShortcut(ExpandConstant('{autodesktop}\Glimmer.lnk'));
+    end;
   end;
 end;

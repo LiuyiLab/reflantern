@@ -43,7 +43,7 @@ def package_lower(data):
     # directories, private terms and credentials everywhere else.
     for enc in ('utf8','utf-16le'):
         for suffix in ('/blob/main/docs/models.md',''):
-            url = ('https://github.com/' + 'L' + 'iuyiLab/Glimmer' + suffix).encode(enc)
+            url = ('https://github.com/' + 'L' + 'iuyiLab/reflantern' + suffix).encode(enc)
             end = '\0'.encode(enc)
             data = data.replace(url+end,b'<project>'+end)
     return data.lower()
@@ -55,7 +55,7 @@ def text(s, label):
     s = images.sub('',s)
     # Only the public project namespace is exempt from the local word
     # match. Retain URL suffixes, file paths and all other privacy checks.
-    project = r'(?:Glimmer|Muse-Glimmer(?:-Mac|-Windows)?)'
+    project = r'(?:reflantern|Glimmer|Muse-Glimmer(?:-Mac|-Windows)?)'
     owner = (r'(?:(?<=https://github\.com/)|(?<=https://raw\.githubusercontent\.com/))'
              r'[L]iuyiLab(?=/'+project+r'(?:[/#")\s]|$))'
              r'|(?<=https://)[l]iuyilab(?=\.github\.io/'+project+r'/)'
@@ -103,7 +103,10 @@ def scan(name,data,label,package=False):
                 for el in ElementTree.fromstring(z.read('docProps/core.xml')):
                     if el.tag.endswith(('creator','lastModifiedBy')) and el.text not in ('Contributors',None):
                         fail(label,'author metadata')
-    elif package and (path.name in ('MuseGlimmer','glimmer-office') or ext=='.exe'):
+    elif package and (path.name in ('MuseGlimmer','glimmer-office') or ext=='.exe' or
+                      name in ('Glimmer.app/Contents/Helpers/GlimmerMCP.app/Contents/MacOS/GlimmerMCP',
+                               '卷中灯 RefLantern.app/Contents/Helpers/GlimmerMCP.app/Contents/MacOS/GlimmerMCP',
+                               '卷中灯 reflantern.app/Contents/Helpers/GlimmerMCP.app/Contents/MacOS/GlimmerMCP')):
         lower = package_lower(data)
         for needle in words + ['/Users/', '\\Users\\', '/home/']:
             for enc in ('utf8','utf-16le'):
@@ -141,6 +144,7 @@ def history(refs):
 
 def main():
     parser = argparse.ArgumentParser()
+    parser.add_argument('--include-untracked',action='store_true')
     parser.add_argument('--history',action='store_true')
     parser.add_argument('--package',type=Path)
     parser.add_argument('refs',nargs='*')
@@ -159,7 +163,8 @@ def main():
             elif f.is_file():
                 scan(name,f.read_bytes(),'stage '+str(count+1),True)
     else:
-        for name in git('ls-files','-z').decode().split('\0'):
+        options = ['--cached','--others','--exclude-standard'] if args.include_untracked else []
+        for name in git('ls-files','-z',*options).decode().split('\0'):
             if name:
                 scan(name,Path(name).read_bytes(),'tracked '+str(count+1))
         text(public_commit_metadata(git('log','-1','--format=raw').decode()),'HEAD')

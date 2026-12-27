@@ -19,18 +19,19 @@ struct Inspection {
         let bytes=Edition.gguf.assets(fast:true).reduce(Int64(0)){$0+$1.size-$1.available(folder)}
         return Self.preferFast(ram:ram,free:free,remaining:bytes)
     }
-    static var fast:Bool {
-        let r=Inspection(fast:false)
-        return r.ram>=32 && (UserDefaults.standard.object(forKey:"useDFlash") as? Bool ?? (length(folder.appendingPathComponent(files[2].0))==files[2].1))
+    static func fast(at dir:URL)->Bool {
+        ProcessInfo.processInfo.physicalMemory >> 30 >= 32 &&
+        (UserDefaults.standard.object(forKey:"useDFlash") as? Bool ?? (length(dir.appendingPathComponent(files[2].0))==files[2].1))
     }
-    init(at dir:URL = folder,fast:Bool = Inspection.fast) {
+    static var fast:Bool {fast(at:folder)}
+    init(at dir:URL = folder,fast:Bool = Inspection.fast,runtime:URL?=nil) {
         let fm = FileManager.default
         var root = dir
         while !fm.fileExists(atPath:root.path) && root.path != "/" { root.deleteLastPathComponent() }
         free = (try? fm.attributesOfFileSystem(forPath:root.path)[.systemFreeSize] as? Int64) ?? 0
         if metal == nil { issues.append("未检测到 Metal 设备") }
         if ram < 20 { issues.append("此配置内存不足，建议使用 32 GB 或以上的 Mac") }
-        if !fm.isExecutableFile(atPath:dir.appendingPathComponent("llama-b13526/llama-server").path) {
+        if !fm.isExecutableFile(atPath:(runtime ?? dir).appendingPathComponent("llama-b13526/llama-server").path) {
             issues.append("缺少可执行的 llama.cpp b13526")
         }
         for (name,size) in Self.files.prefix(fast ? 3:2) {
@@ -65,7 +66,7 @@ struct Guide:View {
     var canRun:Bool{report.ram>=20 && report.metal != nil}
     var recommendation:String {
         if report.free<remaining+2_000_000_000 && remaining>0 {return "所选版本磁盘空间不足，需额外预留 2 GB。"}
-        if edition == .qwen {return "日常文字优先 Qwen，图片、扫描件或精读优先 Muse。一次只加载一个模型。"}
+        if edition == .qwen {return "需要在本机读图表、扫描件时，可选 27B。若已装 30B，通常不必再装。"}
         if !canRun {return "不建议在本机加载 30B。可连接已有服务。"}
         return report.recommendedFast ? "推荐 GGUF 加速版 · 图文对话 + DFlash":"推荐 GGUF 标准版 · 图文对话，关闭 DFlash 以节省资源"
     }
@@ -117,7 +118,7 @@ struct Guide:View {
                 Label("模型与下载",systemImage:"sparkles").font(.title.bold()).foregroundStyle(accent)
                 Spacer()
                 Menu("手动安装"){
-                    Link("下载清单与安装说明",destination:URL(string:"https://github.com/LiuyiLab/Glimmer/blob/main/docs/models.md")!)
+                    Link("下载清单与安装说明",destination:URL(string:"https://github.com/LiuyiLab/reflantern/blob/main/docs/models.md")!)
                     Button("从文件夹安装…"){manual()}.disabled(!accepted || download.active || engine.busy)
                     if !accepted {Text("请先勾选同意模型许可")}
                 }
@@ -155,9 +156,9 @@ struct Guide:View {
             }
             if !download.status.isEmpty {Text(download.status).textSelection(.enabled).lineLimit(3)}
             Divider()
-            Text("自动切换 · 文字优先 Qwen，图片与精读优先 Muse。只装一种时沿用可用模型。").foregroundStyle(.secondary)
+            Text("只做检索或全部使用 API 可跳过下载。日常离线问答和翻译可用 9B，需在本机读图时再选 27B 或 30B。").foregroundStyle(.secondary)
             HStack{
-                Button("关闭"){dismiss()}.disabled(download.active)
+                Button("暂不下载，返回主界面"){dismiss()}.disabled(download.active).help("整理、检索、文献图谱和证据表均可直接使用")
                 Spacer()
                 if edition == .qwen {
                     Button("连接 Qwen"){dismiss();Task{await engine.connect(.qwen)}}.disabled(!LocalModel.qwen.available || download.active || engine.busy)

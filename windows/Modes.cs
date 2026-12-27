@@ -6,6 +6,7 @@ sealed class LibraryMode {
     public string Policy {get;set;}="local";
     public string Address {get;set;}="";
     public string RemoteModel {get;set;}="";
+    public string ZSource {get;set;}="off";
     public bool Mcp {get;set;}
     public string Choice {get;set;}="auto";
     public int Idle {get;set;}=5;
@@ -52,7 +53,7 @@ sealed partial class StudyWindow {
     object Options(){
         var m=LibraryMode.Load(scopeId);
         return new {name=state.ActiveName,policy=m.Policy,address=m.Address,remoteModel=m.RemoteModel,mcp=m.Mcp,
-            choice=m.Choice,idle=m.Idle,links=m.Links,state=engine.Ready?engine.Active:"本机 · 按需加载",
+            zSource=m.ZSource,choice=m.Choice,idle=m.Idle,links=m.Links,state=engine.Ready?engine.Active:"本机 · 按需加载",
             q4=Engine.Installed("q4",state.Folder,false,state.Gpu),q9=Engine.Installed("q9",state.Folder,false,state.Gpu)};
     }
     bool Confirm(LibraryMode m,string text){
@@ -77,10 +78,13 @@ sealed partial class StudyWindow {
         ct.ThrowIfCancellationRequested();
         switch(op){
           case "modes":return Options();
+          case "zSource":
+            if(Field("source") is not ("off" or "zot" or "both" or "local"))break;
+            m.ZSource=Field("source");m.Save(scopeId);return Options();
           case "pair":{
             var a=Field("a");var b=Field("b");
             bool Valid(string id)=>records.ContainsKey(id)||Regex.IsMatch(id,@"\Az:[A-Z0-9]{8}\z");
-            if(!Valid(a)||!Valid(b)||a==b||a.StartsWith("z:")!=b.StartsWith("z:"))break;
+            if(!Valid(a)||!Valid(b)||a==b)break;
             m.Links.RemoveAll(x=>x.Contains(a)&&x.Contains(b));
             if(req.GetProperty("add").GetBoolean())m.Links.Add([a,b]);
             m.Save(scopeId);return m.Links;
