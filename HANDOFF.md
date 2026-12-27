@@ -1,4 +1,8 @@
-# 卷中灯 reflantern 3.3.1 · Build 57
+# 卷中灯 reflantern · Windows 3.3.1 R2 / macOS 3.3.1 Build 57
+
+Windows 从 Shell.xaml 打开 WebView2 工作区。Study.cs 和 desktop.js 对接共享的 study 脚本。设置、加密凭据、模型、批注和项目文件分别由 Settings、Routing、ModelManager、PdfNotes、Workspace 与 ProjectDocument 处理。wps.json 保存配套的离线加载项。修改共享脚本时同时核对 Windows 消息、数据结构与 Mac 实现。
+
+发布前先在独立环境运行 Windows 工作流和 Mac 完整验收。Windows 工作流在安装前后用原生解析器读取合成 DOCX，按照原 A/B/C 示例和预期结果复验。切勿将真实文档、授权配置和测试日志打包。R2 使用同一个应用标识，文件版本 3.3.1.2。版本附件和清单必须对应同一轮验证，不覆盖历史标签。
 
 GitHub 双端发布使用 [reflantern](https://github.com/LiuyiLab/reflantern)。应用显示名统一为「卷中灯 reflantern」。Windows 的 WebView2 共用 study 脚本与模板，平台设置入口在 windows/desktop.js，按库保存显示名。Windows 独立安测与 macOS 完整验收均须通过。下面章节保留过去的开发记录，旧版号和旧分支仅用于追溯。
 

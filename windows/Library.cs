@@ -27,6 +27,11 @@ record CollectionState(Guid Id,string Name,List<Root> Roots,List<string> Exclude
 class Store
 {
     public static string Home=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"MuseGlimmer");
+    public Dictionary<Guid,List<string>> Blocked {get;set;}=[];
+    public Dictionary<Guid,List<string>> PrivateFiles {get;set;}=[];
+    public bool HasPrivate()=>PrivateFiles.GetValueOrDefault(ActiveId)?.Count>0;
+    public string[] Omit()=> (Blocked.GetValueOrDefault(ActiveId)??[]).Concat(PrivateFiles.GetValueOrDefault(ActiveId)??[]).ToArray();
+    public bool Excludes(string file)=>Path.IsPathFullyQualified(file)&&Omit().Any(dir=>Guard.Inside(dir,file));
     public string Folder {get;set;}=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),"Models",Engine.Model+"-GGUF");
     public bool Fast {get;set;}
     public bool Gpu {get;set;}
@@ -98,8 +103,8 @@ static class Reader
         if(new[]{".mp4",".mov",".m4v",".wmv"}.Contains(Path.GetExtension(file).ToLowerInvariant())){
             var mix=new MediaComposition();
             mix.Clips.Add(await MediaClip.CreateFromFileAsync(await StorageFile.GetFileFromPathAsync(file)));
-            for(int i=0;i<5;i++){
-                using var thumb=await mix.GetThumbnailAsync(TimeSpan.FromTicks(mix.Duration.Ticks*(2*i+1)/10),512,0,VideoFramePrecision.NearestFrame);
+            for(int i=0;i<6;i++){
+                using var thumb=await mix.GetThumbnailAsync(TimeSpan.FromTicks(mix.Duration.Ticks*(2*i+1)/12),512,0,VideoFramePrecision.NearestFrame);
                 using var stream=thumb.AsStreamForRead();
                 data.Add(Jpeg(stream,512));
             }
@@ -230,7 +235,7 @@ class Library
             try{
                 using var stream=File.OpenRead(path);
                 var b=JsonSerializer.Deserialize<Book>(stream);
-                if(b==null || deferred.ContainsKey(b.File) || !Reader.Supported(b.File) || b.Pages is not {Count:>0} || ignored.Contains(b.File) || Entry(b.File)!=path)continue;
+                if(b==null || deferred.ContainsKey(b.File) || !Reader.Supported(b.File) || b.Pages is not {Count:>0} || db.Excludes(b.File)|| ignored.Contains(b.File) || Entry(b.File)!=path)continue;
                 if(db.Roots.FirstOrDefault(r=>Under(r.Path,b.File)) is Root root)
                     Books[b.File]=b;
             }catch(Exception e) when(e is IOException or UnauthorizedAccessException or JsonException){
@@ -239,7 +244,7 @@ class Library
         }
         Failed=deferred.Values.Count(m=>m.Original==null);
         Duplicates=deferred.Count-Failed;
-        CategoryChoice.Restore(db,this);
+        HideBlocked(db);CategoryChoice.Restore(db,this);
         Index.Update(Books,default);
     }
     public void Disconnect(Store db,Root root){
@@ -263,12 +268,16 @@ class Library
         try{db.Save();}catch{db.Confirmed=prev;db.Excluded=old;throw;}
         foreach(string file in files){Books.Remove(file);Drop(file);}
     }
+    public void HideBlocked(Store db){
+        foreach(var path in Books.Keys.Where(db.Excludes).ToArray()){Books.Remove(path);Drop(path);}
+        foreach(var path in deferred.Keys.Where(db.Excludes).ToArray())Forget(path);
+    }
     void Drop(string file){
         try{Forget(file);File.Delete(Entry(file));Index.Remove(file);}
         catch(Exception e) when(e is IOException or UnauthorizedAccessException){Errors.Add("本地缓存清理失败，请检查目录权限。");}
     }
     public async Task Refresh(Root[] roots,bool deep,CancellationToken ct,IEnumerable<string>? excluded=null,
-                              Action<int,int,string,int,int>? progress=null,bool retry=false,Action<Book[],string[]>? publish=null,IReadOnlySet<string>? only=null){
+                              Action<int,int,string,int,int>? progress=null,bool retry=false,Action<Book[],string[]>? publish=null,IReadOnlySet<string>? only=null,IReadOnlyList<string>? blocked=null){
         Directory.CreateDirectory(Cache);
         bool resuming=Paused;
         if(only==null)File.WriteAllText(Marker,"1");
@@ -285,6 +294,7 @@ class Library
                     deferred.TryGetValue(path,out var m)&&m.Original==null&&Hybrid.Allowed(path,root,ignored,true));
                 foreach(var path in candidates){
                     ct.ThrowIfCancellationRequested();
+                    if(blocked?.Any(dir=>Guard.Inside(dir,path))==true)continue;
                     if((root.OfficeSync||!Office.Supports(path))&&!ignored.Contains(path)&&seen.Add(path))files.Add((path,root));
                 }
             }catch(Exception e) when(e is IOException or UnauthorizedAccessException){

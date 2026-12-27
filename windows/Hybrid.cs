@@ -55,7 +55,7 @@ static class Hybrid {
         return rows.Select(f=>f.Path).ToArray();
     }
     public static async Task<List<Passage>> Supplement(List<Passage> local,Dictionary<string,Book> books,
-        Root[] roots,IEnumerable<string> removed,string query,CancellationToken ct){
+        Root[] roots,IEnumerable<string> removed,string query,CancellationToken ct,string[]? blocked=null){
         var words=Keywords(query);
         if(roots.Length==0||words.Length==0)return local;
         var excluded=new HashSet<string>(removed,StringComparer.OrdinalIgnoreCase);
@@ -75,7 +75,7 @@ static class Hybrid {
                 catch(Exception) when(!ct.IsCancellationRequested){} // Windows Search can be disabled.
                 void Add(string f,bool indexed){
                     int score=words.Where(w=>Path.GetFileName(f).Contains(w,StringComparison.OrdinalIgnoreCase)).Sum(w=>w.Length);
-                    if((score>0||indexed)&&Allowed(f,root,excluded)){
+                    if(blocked?.Any(dir=>Guard.Inside(dir,f))!=true&&(score>0||indexed)&&Allowed(f,root,excluded)){
                         excluded.Add(f);options.Add((f,root,score));
                     }
                 }
@@ -93,7 +93,7 @@ static class Hybrid {
         var hashes=books.Values.Select(b=>b.Digest).ToHashSet();
         foreach(var (path,root,score) in options.OrderByDescending(v=>v.rank).ThenByDescending(v=>Path.GetFileName(v.file),StringComparer.Ordinal).Take(6)){
             ct.ThrowIfCancellationRequested();
-            if(clock.ElapsedMilliseconds>6500||!Allowed(path,root,skip))continue;
+            if(blocked?.Any(dir=>Guard.Inside(dir,path))==true||clock.ElapsedMilliseconds>6500||!Allowed(path,root,skip))continue;
             try{
                 string stamp=Library.Stamp(path);
                 using var budget=CancellationTokenSource.CreateLinkedTokenSource(ct);

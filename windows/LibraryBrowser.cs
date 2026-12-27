@@ -51,7 +51,7 @@ public partial class Shell {
         if(task!=null||selecting){updatingCatalog=true;Catalogs.SelectedIndex=0;updatingCatalog=false;return;}
         var next=new Library(value.Id);
         await Run("打开知识库…",async ct=>{
-            var state=new Store{Roots=value.Roots,Excluded=value.Excluded,Confirmed=value.Confirmed};
+            var state=new Store{ActiveId=value.Id,Blocked=db.Blocked,PrivateFiles=db.PrivateFiles,Roots=value.Roots,Excluded=value.Excluded,Confirmed=value.Confirmed};
             await Task.Run(()=>next.Restore(state),ct);
             ct.ThrowIfCancellationRequested();
             engine.Stop();db.Choose(value);

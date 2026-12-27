@@ -49,7 +49,7 @@ public partial class Shell : Window
         if(preview)return;
         timer.Tick+=async (_,_)=>{
             if(task==null && engine.Ready && engine.ReleaseIdle(LibraryMode.Load(db.ActiveId).Idle,DateTime.UtcNow))Inspect();
-            if(task!=null||Paused||selecting||db.Roots.Count==0)return;
+            if(task!=null||Paused||selecting||db.Roots.Count==0||!LibraryMode.Load(db.ActiveId).Scan)return;
             if(Interlocked.Exchange(ref dirty,0)==0 && DateTime.UtcNow<checkDue)return;
             checkDue=DateTime.UtcNow.AddMinutes(watchers.Count==db.Roots.Count?5:1);
             await Sync(false);
@@ -59,7 +59,7 @@ public partial class Shell : Window
                 await Run("读取已保存的本机索引…",async ct=>{
                     await Task.Run(()=>lib.Restore(db),ct);
                     RenderLibrary();
-                    if(!Paused)await RefreshBooks(false,ct);
+                    if(!Paused&&LibraryMode.Load(db.ActiveId).Scan)await RefreshBooks(false,ct);
                 });
             }
             if(!closing)timer.Start();

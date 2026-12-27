@@ -47,12 +47,24 @@ $study = Start-Process "$dest/MuseGlimmer.exe" -ArgumentList '--check-study' -Pa
 if ($study.ExitCode) { if(Test-Path study-error.txt){ Get-Content study-error.txt }; throw 'Installed offline WebView2 study UI failed' }
 Get-Content checks.txt -Tail 1
 Write-Host 'PASS: installed study bridge, packaged JavaScript and WebView2'
+if ($env:REFLANTERN_TEST_DOCX -eq '1') {
+    Push-Location ../..
+    try {
+        New-Item -ItemType Directory -Force windows/out/recheck | Out-Null
+        $env:READ_WORD = 'windows/out/research'
+        $env:READ_CAPTION = 'windows/out/research'
+        node tests/research-b.js tests/research/B windows/out/recheck
+        if ($LASTEXITCODE) {throw 'Installed DOCX B failed'}
+        node tests/research-c.js tests/research/C windows/out/recheck
+        if ($LASTEXITCODE) {throw 'Installed DOCX C failed'}
+    } finally { Pop-Location }
+}
 $render = Start-Process "$dest/MuseGlimmer.exe" -ArgumentList '--preview' -PassThru -Wait
 if ($render.ExitCode) {throw 'Installed client failed to open its UI'}
 $uninstall = Start-Process "$dest/unins000.exe" -ArgumentList '/VERYSILENT /NORESTART' -PassThru -Wait
 if ($uninstall.ExitCode -or (Test-Path "$dest/MuseGlimmer.exe")) {throw 'Uninstall failed'}
 Write-Host 'PASS: installation, UI, local inference and uninstallation'
-Copy-Item package/Guide.html release/reflantern-3.3.1-Windows-Guide.html
+Copy-Item package/Guide.html release/reflantern-3.3.1-r2-Windows-Guide.html
 Get-ChildItem release -File | ForEach-Object { '{0}  {1}' -f (Get-FileHash $_.FullName).Hash.ToLower(),$_.Name } | Set-Content SHA256SUMS -Encoding ascii
 Move-Item SHA256SUMS release/
 Pop-Location

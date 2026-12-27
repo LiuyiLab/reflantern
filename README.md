@@ -1,18 +1,18 @@
 <p align="center"><img src="windows/icon.png" width="100" alt="卷中灯 reflantern"></p>
 <h1 align="center">卷中灯 reflantern</h1>
 <p align="center">从一篇 PDF 找到证据，回到原文核对，再写进自己的稿子。</p>
-<p align="center"><a href="https://liuyilab.github.io/reflantern/">产品主页与演示</a> · <a href="https://github.com/LiuyiLab/reflantern/releases/tag/v3.3.1">3.3.1 发布说明</a> · <a href="https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1/SHA256SUMS">SHA-256 校验</a> · <a href="https://github.com/LiuyiLab/reflantern/issues">反馈问题</a></p>
+<p align="center"><a href="https://liuyilab.github.io/reflantern/">产品主页与演示</a> · <a href="https://github.com/LiuyiLab/reflantern/releases/tag/v3.3.1-r2">3.3.1 R2 发布说明</a> · <a href="https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-r2/SHA256SUMS">SHA-256 校验</a> · <a href="https://github.com/LiuyiLab/reflantern/issues">反馈问题</a></p>
 
-## 下载 3.3.1
+## 下载 · Mac 3.3.1 和 Windows 3.3.1 R2
 
 | 设备 | 安装包 | 使用指南 |
 | --- | --- | --- |
-| Apple 芯片 Mac，macOS 14+ | [下载 Mac 版 DMG](https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1/reflantern-3.3.1-arm64.dmg) | [安装与升级](macos/README.md) · [离线手册](https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1/reflantern-3.3.1-Guide.html) |
-| Windows 10 2004+，x64、AVX2、WebView2 | [下载 Windows 预览版 EXE](https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1/reflantern-3.3.1-Windows-x64-Setup.exe) | [图文指南](windows/docs/guide.md) · [离线手册](https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1/reflantern-3.3.1-Windows-Guide.html) |
+| Apple 芯片 Mac，macOS 14+ | [下载 Mac 版 DMG](https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-r2/reflantern-3.3.1-arm64.dmg) | [安装与升级](macos/README.md) · [离线手册](https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-r2/reflantern-3.3.1-Guide.html) |
+| Windows 10 2004+，x64、AVX2、WebView2 | [下载 Windows R2 EXE](https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-r2/reflantern-3.3.1-r2-Windows-x64-Setup.exe) | [图文指南](windows/docs/guide.md) · [离线手册](https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-r2/reflantern-3.3.1-r2-Windows-Guide.html) |
 
 两个平台均支持本地检索、中文问答、文献图谱、Zotero 题录读取及批量改显示名。勾选文献后点「一键重命名」和「一键应用」。默认保留原件、附件路径及引用题名，可恢复默认显示。纯编号文件尝试从已索引文字提取题名，识别不清时跳过。**Zotero 链接附件请勿另选磁盘改名。**
 
-**Mac** 支持多组 API、按任务授权、PDF 批注、科研项目、系统综述、原始研究结果溯源和写作。**Windows 预览版** 保留本机模型和逐次确认的单次外部问答。上述 Mac 专属功能尚未移植到 Windows。
+**两端共用研究工作区**　标注 PDF，建立科研项目，记录系统综述筛选和原始研究结果，在写作时追溯证据。可按任务配置多组 API。Windows R2 使用 Windows Search、DPAPI 和 WebView2，Mac 继续使用 Spotlight、钥匙串和 WebKit。
 
 从 Glimmer 升级前请备份数据和旧应用，退出后原位更新。继续使用已有模型、库和 [MCP 连接器](docs/mcp.md)。安装包不含模型。Mac 为本机临时签名，Windows 未做商业代码签名。请核验下载文件，遵守本机安全策略。[旧版本](docs/history.md) · [隐私说明](PRIVACY.md) · [从源码构建](docs/build.md)
 
@@ -24,13 +24,15 @@
 
 ## 2.5.0　轻量运行、按库授权与全库图谱
 
-**按需运行**　打开侧栏「轻量与隐私」。只想查资料时选「无模型」，在知识库中直接检索。要边工作边问答，可选 Qwen3.5-4B 或 9B，再点「从文件夹安装」或「联网下载所选小模型」。先阅读 [4B 许可与模型卡](https://huggingface.co/unsloth/Qwen3.5-4B-GGUF) 和 [9B 许可与模型卡](https://huggingface.co/unsloth/Qwen3.5-9B-GGUF)。离线安装请按 [下载清单](https://github.com/LiuyiLab/reflantern/blob/main/docs/models.md) 准备原名权重与对应引擎压缩包。小模型只支持文字，不需要视觉组件。权重约 2.74 GB 和 5.68 GB，运行还需要额外内存。
+**按需运行**　打开侧栏「模型与 API」。只想查资料时选「无模型」，在知识库中直接检索。要边工作边问答，可选 Qwen3.5-4B 或 9B，再点「从文件夹安装」或「联网下载所选小模型」。先阅读 [4B 许可与模型卡](https://huggingface.co/unsloth/Qwen3.5-4B-GGUF) 和 [9B 许可与模型卡](https://huggingface.co/unsloth/Qwen3.5-9B-GGUF)。离线安装请按 [下载清单](https://github.com/LiuyiLab/reflantern/blob/main/docs/models.md) 准备原名权重与对应引擎压缩包。小模型只支持文字，不需要视觉组件。权重约 2.74 GB 和 5.68 GB，运行还需要额外内存。
 
 点「保存本库设置」，首次提问时才启动模型。空闲 1、5、15 或 30 分钟后释放，默认 5 分钟。也可点「立即释放模型」，权重仍留在磁盘。需要图片或视频时切回「自动」。小模型缺失时不会自动加载大模型。
 
 ![轻量运行与每库隐私设置，示例库](macos/docs/images/privacy.png)
 
-**外发默认关闭**　每个库单独设置。主聊天和 AI 选读使用本机模型。只在确需外发时选择局域网或云端，填入兼容 Chat Completions 的完整地址（以 /v1/chat/completions 结尾）和模型名，保存后在下方「单次问答」输入问题。可从当前精读手动追加一段。遮盖功能仅处理部分号码和邮箱，发送前请逐字核对。每次发送都要确认，密钥只用于当次 HTTPS 请求。不会自动附带文件、聊天记录或全库检索结果。
+**外发默认关闭**　打开「模型与 API」，为本库添加多组接口。可分别选择对话、翻译、文献分析和图像任务。验证会用固定短句请求服务，可能计费。先核对地址和服务商，再保存密钥。Windows 使用当前用户的 DPAPI 加密，Mac 使用钥匙串。更改服务或密钥后请重新授权。
+
+**自动切换**　选定接口与任务并确认授权后，范围内的请求可直接发出，包括所选资料片段或图片。遮盖只处理部分号码、邮箱，不能遮盖图片。遇到明确拒绝或限流可切换到另一家已授权服务。超时或执行状态未知时，请先核对用量。可随时撤销后续授权。单次问答在「高级工具」中。联网查文献和 MCP 共享分开授权。
 
 局域网仅支持私有 IPv4 地址或 127.0.0.1。HTTP 是明文，不允许携带密钥。云端仅支持 HTTPS 域名。服务方可能转发或保存文字，患者资料请保持「仅本机」。点「恢复仅本机」可撤回后续发送权限。MCP 文字共享还需在云端权限下单独勾选并逐次确认。更新后请断开再连接旧的 MCP 进程。
 
@@ -75,7 +77,7 @@ Windows 需要 Microsoft Edge WebView2 运行时。
 
 ![虚构研究的双向文献关系网](windows/docs/study.png)
 
-**关闭或切换前先导出。** 工作区不写回 Zotero，不复制附件，不向 MCP 共享工作区。Zotero 本机接口也允许其他本机程序访问，用后可关闭。导出的文件未加密，可能包含题名、原文和标识符，请保存在不自动同步的私有目录。
+**先核对再分享**　文献显示名保存在本库。写回 Zotero 分类需要另行确认，可能随 Zotero 同步。导出文件可能含原文、标识符和研究资料，请在分享前核对并去标识。
 
 ## 手动安装与本机检索
 
@@ -219,16 +221,16 @@ Windows 需要 Microsoft Edge WebView2 运行时。
 
 ## 两个平台的区别
 
-| 功能 | Mac | Windows 预览版 |
+| 功能 | Mac | Windows R2 |
 | --- | --- | --- |
 | 推理引擎 | Apple 芯片、Metal | 默认 CPU，Vulkan 为实验选项 |
 | 知识库 | 全文索引与系统语义向量 | 关键词索引与常用同义词，每次最多选取 9 个片段 |
-| 视频分析 | 6 帧画面 | 5 帧画面，依赖系统解码器 |
+| 视频分析 | 6 帧画面 | 6 帧画面，依赖系统解码器 |
 | 验证范围 | Apple 芯片 Mac 上测试过完整模型 | Windows 自动安装、卸载和小型 GGUF 推理通过，完整 30B 性能、视觉与显卡兼容性待实机验证 |
 
 两端使用 Muse Glimmer 1.5 30B。GGUF 可直接加载，DFlash 需额外下载约 1.9 GB。INT4 和 BF16 Safetensors 仅提供下载，需另配推理环境。Mac 安装包未经 Apple 公证，Windows 安装包未经商业代码签名。请核对下载来源并遵守设备安全策略。
 
-**个人数据**　初次下载访问模型与引擎提供方，问答在本机运行，无需云端 API 密钥。聊天记录和知识库分别保存在各自电脑上，不会因项目合并而跨设备同步。正文索引和聊天未额外加密，请先备份资料，勿在问题反馈中上传个人记录、私密文件或未遮挡的截图。
+**个人数据**　初次下载访问模型与引擎提供方，默认问答在本机运行，无需云端 API 密钥。聊天记录和知识库分别保存在各自电脑上，不会因项目合并而跨设备同步。正文索引和聊天未额外加密，请先备份资料，勿在问题反馈中上传个人记录、私密文件或未遮挡的截图。
 
 ## 源码与维护
 

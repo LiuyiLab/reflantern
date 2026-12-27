@@ -1,16 +1,26 @@
 [← 返回双平台首页](../README.md)　·　[Mac 图文指南](../macos/README.md)
 
-只整理资料、检索和浏览图谱时无需下载模型。文字问答可选 4B 或 9B。建议 32 GB 内存针对 27B 和 30B 大模型。打开「轻量与隐私」设置本库的模型、空闲释放时间和外发权限，默认仅本机。点「全库知识图谱」查看相邻文档或建立双链。
+只整理资料、检索和浏览图谱时无需下载模型。文字问答可选 4B 或 9B。建议 32 GB 内存针对 27B 和 30B 大模型。打开「模型与 API」设置本库的模型、空闲释放时间和外发权限，默认仅本机。点「全库知识图谱」查看相邻文档或建立双链。
+
+## Windows 3.3.1 R2 的研究工作区
+
+**先把资料放进库**　点「个人知识库」关联文件夹，再打开「文献库 · Zotero」。在授权范围内可读 PDF 及常见 RIS、BibTeX、NBIB 文本题录。批量改显示名不移动附件。Zotero 分类写回有单独的确认和回读，若版本冲突请先刷新。
+
+**从原文到稿件**　点「研究首页 · 写作」，建立项目，选取文献并核对页码。PDF 支持荧光笔和带页码的笔记。综述可记录筛选、提取和证据，原始研究可核验分析文件、结果与图注。导出 DOCX 后保留原件，在副本上修改，再导入核对引文和证据。项目保存在当前库，临时精读和未保存内容请在关闭窗口前导出。
+
+**本地优先**　整理和查找无需模型。短问答可选 4B，常用翻译和阅读可选 9B。有充足内存且需要复杂文献分析或看图时再考虑 27B、30B 和视觉组件。可从「模型与 API」查看安装、校验、下载和移除状态。选择「私密沙盒」后，登记期间暂停本库的模型外发和 MCP 共享。不会清除既有历史或阻止其他应用同步原件。
+
+**联网和写作插件**　中英文公开检索可访问 Europe PMC 和 OpenAlex，下载开放全文可能访问出版方。开启自动补充后可发送固定主题词，正文只缓存在本次工作窗口。需要 WPS 时，在写作页导出或安装加载项，启动本机配对，使用完立即停止。请保护配对码，勿将资料保存到未经授权的同步目录。
 
 **文献研究 · Zotero**　使用 WebView2 在本机精读已收录文档或 Zotero 个人库，按比较范围和时点核对出处。科研绘图工作室内置 13 个原创素材，可绘制医学示意图、技术路线与图形摘要。文献关系网支持双向跳转，导出离线双链网页、Excel、SVG、PNG 和 PDF。关闭前请导出。[操作图解](docs/guide.md)。
 
 <p align="center"><img src="icon.png" width="82" alt="卷中灯 reflantern"></p>
 <h1 align="center">卷中灯 reflantern for Windows</h1>
 <p align="center">在自己的电脑上读文档、看图片、跨资料提问，再点开原文核对。</p>
-<p align="center"><b>中文预览版 3.3.1</b>　·　Windows x64　·　图形化安装　·　本机推理</p>
+<p align="center"><b>中文 3.3.1 R2</b>　·　Windows x64　·　图形化安装　·　本机推理</p>
 
-<p align="center"><a href="https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1/reflantern-3.3.1-Windows-x64-Setup.exe"><b>下载 Windows 安装包 · EXE ↓</b></a></p>
-<p align="center"><a href="docs/guide.md">图文指南</a>　·　<a href="https://github.com/LiuyiLab/reflantern/releases/tag/v3.3.1">发布说明与校验文件</a>　·　<a href="../macos/README.md">Mac 版</a></p>
+<p align="center"><a href="https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-r2/reflantern-3.3.1-r2-Windows-x64-Setup.exe"><b>下载 Windows 安装包 · EXE ↓</b></a></p>
+<p align="center"><a href="docs/guide.md">图文指南</a>　·　<a href="https://github.com/LiuyiLab/reflantern/releases/tag/v3.3.1-r2">发布说明与校验文件</a>　·　<a href="../macos/README.md">Mac 版</a></p>
 
 ![Windows 对话工作区](docs/home.png)
 
@@ -47,7 +57,7 @@
 
 ## 三步开始使用
 
-1. **安装客户端**　从[发布页](https://github.com/LiuyiLab/reflantern/releases/tag/v3.3.1) 下载名称以 **Setup.exe** 结尾的安装包，双击后点「安装」。安装完成时勾选「查看离线图文指南」，点击「完成」。以后可从桌面打开。预览版未经商业代码签名，请核对来源并遵守设备安全策略。
+1. **安装客户端**　从[发布页](https://github.com/LiuyiLab/reflantern/releases/tag/v3.3.1-r2) 下载名称以 **Setup.exe** 结尾的安装包，双击后点「安装」。安装完成时勾选「查看离线图文指南」，点击「完成」。以后可从桌面打开。安装包未经商业代码签名，请核对来源并遵守设备安全策略。
 2. **准备模型**　打开「模型与环境」，选择 GGUF 4bit。阅读许可、勾选同意并点「开始下载」。可暂停续传。已有同版本 GGUF 时直接选择权重所在文件夹，由客户端补齐 Windows 组件。
 3. **开始对话**　校验完成后点「连接模型」。绿色提示出现后输入「请只回答数字，1 加 1 等于几？」并发送。模型加载和首次回答可能较慢。
 
@@ -62,7 +72,7 @@
 
 ## 阅读文档与图片
 
-点「附件」选择 Excel、PPT、PDF、DOCX、TXT、Markdown、CSV、图片或视频。长文分段提取再汇总。视频选取五帧画面，不处理音轨。扫描 PDF 尝试使用 Windows OCR，准确性和可用性取决于语言组件与原件质量。
+点「附件」选择 Excel、PPT、PDF、DOCX、TXT、Markdown、CSV、图片或视频。长文分段提取再汇总。视频选取六帧画面，不处理音轨。扫描 PDF 尝试使用 Windows OCR，准确性和可用性取决于语言组件与原件质量。
 
 ## 让回答可以回到原文
 

@@ -20,15 +20,15 @@ record Asset(string Kind, string Name, long Bytes, string Digest, string Url)
     public static Asset[] Select(string group,bool fast,bool gpu) => All.Where(a =>
         (group is "gguf" or "qwen" or "q4" or "q9") ? (a.Kind==group && (fast || !a.Name.StartsWith("dflash-"))) ||
         a.Kind==(gpu?"vulkan":"cpu") : a.Kind==group).OrderBy(x=>x.Kind is "cpu" or "vulkan").ToArray();
-    public string Target(string folder) => Path.Combine(Kind switch {
+    public string Target(string folder) => Guard.Local(Path.Combine(Kind switch {
         "cpu" or "vulkan" => Path.Combine(Store.Home,"engine"),
         "gguf" => folder, _ => Path.Combine(folder,Kind.ToUpperInvariant())
-    }, Name);
+    }, Name));
     public long Remaining(string folder)
     {
         var name=Target(folder);
         if(File.Exists(name)) return new FileInfo(name).Length==Bytes ? 0 : Bytes;
-        var tmp=new FileInfo(name+".part");
+        var tmp=new FileInfo(Guard.Local(name+".part"));
         return tmp.Exists && tmp.Length<=Bytes ? Bytes-tmp.Length : Bytes;
     }
     public async Task<bool> Valid(string path,CancellationToken ct)
@@ -43,7 +43,7 @@ record Asset(string Kind, string Name, long Bytes, string Digest, string Url)
         return Convert.ToHexString(hash.GetHashAndReset()).Equals(Digest,StringComparison.OrdinalIgnoreCase);
     }
     public async Task InstallLocal(string source,string folder,CancellationToken ct){
-        string dest=Target(folder),input=Path.Combine(source,Name);
+        string dest=Target(folder),input=Guard.Local(Path.Combine(source,Name));
         if(File.Exists(dest)){
             if(!await Valid(dest,ct))throw new IOException("已有文件未通过校验，未覆盖 "+Name);
             return;
@@ -65,7 +65,7 @@ record Asset(string Kind, string Name, long Bytes, string Digest, string Url)
     static readonly HttpClient Net=new(){Timeout=TimeSpan.FromMinutes(3)};
     public async Task Fetch(string folder,Action<long> add,CancellationToken ct,HttpClient? client=null)
     {
-        string path=Target(folder),partial=path+".part";
+        string path=Target(folder),partial=Guard.Local(path+".part");
         Directory.CreateDirectory(Path.GetDirectoryName(path)!);
         if(File.Exists(path)){
             if(!await Valid(path,ct)) throw new IOException($"已有 {Name} 校验失败。请移走该文件后重试，原文件已保留。");
@@ -131,12 +131,16 @@ sealed class Engine : IDisposable
         if(!Ready||InStudy||now-lastUse<TimeSpan.FromMinutes(minutes))return false;
         Stop();return true;
     }
-    public Task Route(Store db,string desired,Action<string> status,CancellationToken ct){
+    public Task Route(Store db,string desired,Action<string> status,CancellationToken ct,bool visual=false){
         ct.ThrowIfCancellationRequested();
         var selected=Choose(desired,Installed("gguf",db.Folder,db.Fast,db.Gpu),Installed("qwen",db.Folder,false,db.Gpu));
         var preference=LibraryMode.Load(db.ActiveId);
         if(preference.Choice=="off")throw new IOException("本库为无模型模式。请在轻量与隐私选择模型。");
         if(preference.Compact)selected=CompactName(preference.Choice);
+        else if(!visual){
+            if(Installed("q9",db.Folder,false,db.Gpu))selected=Medium;
+            else if(!Installed("gguf",db.Folder,db.Fast,db.Gpu)&&!Installed("qwen",db.Folder,false,db.Gpu)&&Installed("q4",db.Folder,false,db.Gpu))selected=Small;
+        }
         if(Ready && Active==selected)return Task.CompletedTask;
         return Start(db.Folder,db.Fast,db.Gpu,status,ct,selected);
     }

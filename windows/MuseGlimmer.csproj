@@ -8,6 +8,8 @@
     <Nullable>enable</Nullable>
     <ApplicationIcon>app.ico</ApplicationIcon>
     <Version>3.3.1</Version>
+    <FileVersion>3.3.1.2</FileVersion>
+    <InformationalVersion>3.3.1-r2</InformationalVersion>
     <AssemblyName>MuseGlimmer</AssemblyName>
     <Product>卷中灯 reflantern</Product>
     <AssemblyTitle>卷中灯 reflantern</AssemblyTitle>
@@ -23,5 +25,6 @@
     <PackageReference Include="PdfPig" Version="0.1.11" />
     <Resource Include="icon.png" />
     <EmbeddedResource Include="models.tsv" />
+    <EmbeddedResource Include="wps.json" LogicalName="Study.wps.json" />
   </ItemGroup>
 </Project>

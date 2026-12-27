@@ -49,8 +49,9 @@ static class GlimmerMcp {
     }
 
     // Deserialize the scope fields only, never materialize chat history.
-    internal record Scope(Guid ActiveId,string ActiveName,List<Root> Roots,List<string> Excluded);
+    internal record Scope(Guid ActiveId,string ActiveName,List<Root> Roots,List<string> Excluded,Dictionary<Guid,List<string>>? Blocked=null,Dictionary<Guid,List<string>>? PrivateFiles=null);
     internal static List<string> Hits(Scope scope,string query){
+        if(scope.PrivateFiles?.GetValueOrDefault(scope.ActiveId)?.Count>0)return [];
         string cache=scope.ActiveId==Guid.Empty?Path.Combine(Store.Home,"Index"):Path.Combine(Store.Home,"Libraries",scope.ActiveId.ToString("N"),"Index");
         var tokens=LocalSearch.Tokens(query).ToHashSet();
         var excluded=scope.Excluded.ToHashSet(StringComparer.OrdinalIgnoreCase);
@@ -75,7 +76,7 @@ static class GlimmerMcp {
             if(File.GetAttributes(row.key).HasFlag(FileAttributes.ReparsePoint))continue;
             using var data=File.OpenRead(row.key);
             var b=JsonSerializer.Deserialize<Book>(data);
-            if(b==null||b.Digest!=row.digest||excluded.Contains(b.File)||!scope.Roots.Any(r=>Library.Under(r.Path,b.File)))continue;
+            if(b==null||b.Digest!=row.digest||scope.PrivateFiles?.GetValueOrDefault(scope.ActiveId)?.Contains(b.File,StringComparer.OrdinalIgnoreCase)==true||scope.Blocked?.GetValueOrDefault(scope.ActiveId)?.Any(dir=>Guard.Inside(dir,b.File))==true||excluded.Contains(b.File)||!scope.Roots.Any(r=>Library.Under(r.Path,b.File)))continue;
             if(Path.GetFileNameWithoutExtension(row.key)!=Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(b.File.ToUpperInvariant()))))continue;
             var part=Library.Pieces(b).ElementAtOrDefault(row.pos);
             if(part==null)continue;
@@ -110,7 +111,11 @@ static class GlimmerMcp {
         bool Sharing(){
             var opts=LibraryMode.Load(scope.ActiveId);
             using var stream=File.OpenRead(file);
-            return opts.Policy=="cloud" && opts.Mcp && JsonSerializer.Deserialize<Scope>(stream)?.ActiveId==scope.ActiveId;
+            var fresh=JsonSerializer.Deserialize<Scope>(stream);
+            return opts.Policy=="cloud" && opts.Mcp && fresh!=null&&fresh.ActiveId==scope.ActiveId &&
+                fresh.Roots.SequenceEqual(scope.Roots)&&fresh.Excluded.SequenceEqual(scope.Excluded)&&
+                (fresh.Blocked?.GetValueOrDefault(scope.ActiveId)??[]).SequenceEqual(scope.Blocked?.GetValueOrDefault(scope.ActiveId)??[])&&
+                !(fresh.PrivateFiles?.GetValueOrDefault(scope.ActiveId)?.Count>0);
         }
         var rows=Hits(scope,input.Text);
         var view=new TextBox{IsReadOnly=true,Height=290,Text=rows.Count==0?"未找到匹配资料。":string.Join("\n\n",rows)};

@@ -24,7 +24,7 @@ public partial class Shell
         });
         try{
             await Task.Run(()=>lib.Refresh(roots,deep,ct,excluded,(i,n,f,p,m)=>
-                ((IProgress<(int,int,string,int,int)>)change).Report((i,n,f,p,m)),retry,(ready,pending)=>((IProgress<(Book[],string[])>)batches).Report((ready,pending)),only),ct);
+                ((IProgress<(int,int,string,int,int)>)change).Report((i,n,f,p,m)),retry,(ready,pending)=>((IProgress<(Book[],string[])>)batches).Report((ready,pending)),only,db.Omit()),ct);
         }finally{
             ended=true;SkipFile.Visibility=Visibility.Collapsed;Abort.Content="停止";
             Meter.IsIndeterminate=true;

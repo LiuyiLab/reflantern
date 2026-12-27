@@ -3,18 +3,14 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-    inputs:
-      prepare_draft:
-        description: "Stage Windows files for the joint v3.3.1 release"
-        required: false
-        type: boolean
-        default: false
 permissions:
-  contents: write
+  contents: read
 jobs:
   windows:
     runs-on: windows-2025
     timeout-minutes: 24
+    env:
+      REFLANTERN_TEST_DOCX: '1'
     defaults:
       run:
         working-directory: windows
@@ -36,6 +32,17 @@ jobs:
           python privacy_scan.py --history
           if ($LASTEXITCODE) { exit 1 }
           python privacy_scan.py
+      - name: Exercise research A, B and C and prepare synthetic Office round trips
+        working-directory: .
+        run: |
+          New-Item -ItemType Directory -Force windows/out/research
+          node tests/research-a.js
+          if ($LASTEXITCODE) { exit 1 }
+          node tests/research-b.js tests/research/B windows/out/research
+          if ($LASTEXITCODE) { exit 1 }
+          node tests/research-c.js tests/research/C windows/out/research
+          if ($LASTEXITCODE) { exit 1 }
+          python tests/windows-docx.py
       - name: Check Windows tools and pinned inference runtime
         run: ./test-runtime.ps1
       - name: Build offline Office reader
@@ -60,6 +67,22 @@ jobs:
           $p = Start-Process build\MuseGlimmer.exe -ArgumentList '--check' -PassThru -Wait
           Get-Content checks.txt
           exit $p.ExitCode
+      - name: Check native changes to DOCX order, claims, revisions and figure captions
+        working-directory: .
+        run: |
+          New-Item -ItemType Directory -Force windows/out/recheck | Out-Null
+          $env:READ_WORD = 'windows/out/research'
+          $env:READ_CAPTION = 'windows/out/research'
+          node tests/research-b.js tests/research/B windows/out/recheck
+          if ($LASTEXITCODE) { exit 1 }
+          node tests/research-c.js tests/research/C windows/out/recheck
+      - name: Verify WebView2 bridge before packaging
+        working-directory: windows/out
+        run: |
+          $p = Start-Process build\MuseGlimmer.exe -ArgumentList '--check-study' -PassThru -Wait
+          if (Test-Path study-error.txt) { Get-Content study-error.txt }
+          Get-Content checks.txt -Tail 3
+          if ($p.ExitCode) {throw 'WebView2 self-test failed'}
       - name: Render privacy-safe desktop previews
         working-directory: windows/out
         run: |
@@ -78,17 +101,9 @@ jobs:
           name: tested-windows
           path: windows/out/release/*
           retention-days: 3
-      - name: Save tested distribution as a draft
-        if: inputs.prepare_draft && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        shell: bash
-        run: |
-          set -eu
-          if gh release view v3.3.1 --json isDraft --jq .isDraft > "$RUNNER_TEMP/release-status"; then
-            test "$(cat "$RUNNER_TEMP/release-status")" = true
-            gh release upload v3.3.1 out/release/*.exe out/release/*.html --clobber
-            gh release edit v3.3.1 --draft --target "$GITHUB_SHA" --notes-file ../docs/release.md
-          else
-            gh release create v3.3.1 out/release/*.exe out/release/*.html --draft --target "$GITHUB_SHA" --title '卷中灯 reflantern 3.3.1 · macOS 和 Windows' --notes-file ../docs/release.md
-          fi
+      - uses: actions/upload-artifact@v6
+        with:
+          name: workspace-screens
+          path: windows/out/workspace-shots/*.png
+          if-no-files-found: error
+          retention-days: 3

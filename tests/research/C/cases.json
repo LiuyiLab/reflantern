@@ -1,0 +1,99 @@
+{
+  "C04": {
+    "action": "按数据版本计算入组和完整病例人数",
+    "expected": {
+      "D1": [
+        80,
+        80
+      ],
+      "D2": [
+        110,
+        104
+      ],
+      "D3": [
+        114,
+        107
+      ]
+    }
+  },
+  "C09": {
+    "action": "从 F3 回查依赖，不含自身",
+    "expected": {
+      "ancestors": [
+        "A02",
+        "D2",
+        "K3",
+        "P1",
+        "T2",
+        "Y2"
+      ]
+    }
+  },
+  "C11": {
+    "action": "反查外部文献 L1 对陈述的影响",
+    "expected": {
+      "review": [
+        "C4"
+      ]
+    }
+  },
+  "C13": {
+    "action": "仅登记 D3 为新版，原输入未声明有误",
+    "expected": {
+      "updates": [
+        "C2",
+        "C3",
+        "CAP3",
+        "F3"
+      ],
+      "invalid": [],
+      "input": "D2"
+    }
+  },
+  "C14": {
+    "action": "明确登记 D2 数据有误，列出全部下游",
+    "expected": {
+      "affected": [
+        "A02",
+        "C2",
+        "C3",
+        "CAP3",
+        "F3",
+        "T2",
+        "Y2"
+      ],
+      "unaffectedClaims": [
+        "C1",
+        "C4"
+      ]
+    }
+  },
+  "C15": {
+    "action": "仅登记复跑 A03、Y3，暂不迁移引用",
+    "expected": {
+      "figureResult": "Y2",
+      "figureN": 104,
+      "newN": 107,
+      "migrated": []
+    }
+  },
+  "C16": {
+    "action": "仅将 C2 的直接引用改到 Y3，尚未人工核对",
+    "expected": {
+      "newResult": "Y3",
+      "review": [
+        "C2"
+      ],
+      "figureResult": "Y2",
+      "previous": "Y2"
+    }
+  },
+  "C19": {
+    "action": "在一次多对象迁移保存时模拟写入失败",
+    "expected": {
+      "writes": 0,
+      "figureResult": "Y2",
+      "claimResult": "Y2"
+    }
+  }
+}

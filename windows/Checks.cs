@@ -141,6 +141,7 @@ static class Checks
         string temp=Path.Combine(Path.GetTempPath(),Guid.NewGuid().ToString("N"));
         Store.Home=temp;
         try{
+            await ParityChecks.Run(Assert);
             var db=Store.Load();
             db.Chats[0].Draft="abc";db.Save();
             Assert(Store.Load().Chats[0].Draft=="abc","save and reload");
