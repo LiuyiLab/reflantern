@@ -1,20 +1,19 @@
 <p align="center"><img src="windows/icon.png" width="100" alt="卷中灯 reflantern"></p>
 <h1 align="center">卷中灯 reflantern</h1>
 <p align="center">从一篇 PDF 找到证据，回到原文核对，再写进自己的稿子。</p>
-<p align="center"><a href="https://liuyilab.github.io/reflantern/">产品主页与演示</a> · <a href="https://github.com/LiuyiLab/reflantern/releases/tag/v3.3.1-r2">3.3.1 R2 发布说明</a> · <a href="https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-r2/SHA256SUMS">SHA-256 校验</a> · <a href="https://github.com/LiuyiLab/reflantern/issues">反馈问题</a></p>
+<p align="center"><a href="https://liuyilab.github.io/reflantern/">产品主页与演示</a> · <a href="PRIVACY.md">隐私说明</a></p>
 
-## 下载 · Mac 3.3.1 和 Windows 3.3.1 R2
+## 免费版准备中
 
-| 设备 | 安装包 | 使用指南 |
-| --- | --- | --- |
-| Apple 芯片 Mac，macOS 14+ | [下载 Mac 版 DMG](https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-r2/reflantern-3.3.1-arm64.dmg) | [安装与升级](macos/README.md) · [离线手册](https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-r2/reflantern-3.3.1-Guide.html) |
-| Windows 10 2004+，x64、AVX2、WebView2 | [下载 Windows R2 EXE](https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-r2/reflantern-3.3.1-r2-Windows-x64-Setup.exe) | [图文指南](windows/docs/guide.md) · [离线手册](https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-r2/reflantern-3.3.1-r2-Windows-Guide.html) |
+Mac 和 Windows 完整版下载入口已暂停。免费版计划保留文献库、Zotero、基础阅读、本地模型和基础问答。科研项目、综述与原始研究、论文写作、批量分析和多 API 自动切换计划归入 Pro。
+
+以下内容介绍此前发布的版本，已安装的客户端可继续使用。
 
 两个平台均支持本地检索、中文问答、文献图谱、Zotero 题录读取及批量改显示名。勾选文献后点「一键重命名」和「一键应用」。默认保留原件、附件路径及引用题名，可恢复默认显示。纯编号文件尝试从已索引文字提取题名，识别不清时跳过。**Zotero 链接附件请勿另选磁盘改名。**
 
 **两端共用研究工作区**　标注 PDF，建立科研项目，记录系统综述筛选和原始研究结果，在写作时追溯证据。可按任务配置多组 API。Windows R2 使用 Windows Search、DPAPI 和 WebView2，Mac 继续使用 Spotlight、钥匙串和 WebKit。
 
-从 Glimmer 升级前请备份数据和旧应用，退出后原位更新。继续使用已有模型、库和 [MCP 连接器](docs/mcp.md)。安装包不含模型。Mac 为本机临时签名，Windows 未做商业代码签名。请核验下载文件，遵守本机安全策略。[旧版本](docs/history.md) · [隐私说明](PRIVACY.md) · [从源码构建](docs/build.md)
+从 Glimmer 升级前请备份数据和旧应用，退出后原位更新。继续使用已有模型、库和 [MCP 连接器](docs/mcp.md)。安装包不含模型。Mac 为本机临时签名，Windows 未做商业代码签名。请核验下载文件，遵守本机安全策略。[隐私说明](PRIVACY.md) · [从源码构建](docs/build.md)
 
 ## 操作示例
 
@@ -234,6 +233,6 @@ Windows 需要 Microsoft Edge WebView2 运行时。
 
 ## 源码与维护
 
-[macOS 源码与指南](macos/) · [Windows 源码与指南](windows/) · [双平台构建](docs/build.md) · [发布前隐私检查](PRIVACY.md) · [历史版本与 Mac 历史安装包](docs/history.md)
+[macOS 源码与指南](macos/) · [Windows 源码与指南](windows/) · [双平台构建](docs/build.md) · [发布前隐私检查](PRIVACY.md)
 
 非官方客户端，采用 [MIT 许可](LICENSE)。[模型](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-GGUF)、[llama.cpp](https://github.com/ggml-org/llama.cpp) 和[其他依赖](windows/NOTICE.md)各自遵循上游许可。

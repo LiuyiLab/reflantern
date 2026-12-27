@@ -19,8 +19,8 @@
 <p align="center">在自己的电脑上读文档、看图片、跨资料提问，再点开原文核对。</p>
 <p align="center"><b>中文 3.3.1 R2</b>　·　Windows x64　·　图形化安装　·　本机推理</p>
 
-<p align="center"><a href="https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-r2/reflantern-3.3.1-r2-Windows-x64-Setup.exe"><b>下载 Windows 安装包 · EXE ↓</b></a></p>
-<p align="center"><a href="docs/guide.md">图文指南</a>　·　<a href="https://github.com/LiuyiLab/reflantern/releases/tag/v3.3.1-r2">发布说明与校验文件</a>　·　<a href="../macos/README.md">Mac 版</a></p>
+**免费版准备中。** 完整版下载入口已暂停。以下为历史版本使用说明。
+<p align="center"><a href="docs/guide.md">图文指南</a>　·　<a href="../macos/README.md">Mac 版</a></p>
 
 ![Windows 对话工作区](docs/home.png)
 
@@ -57,7 +57,7 @@
 
 ## 三步开始使用
 
-1. **安装客户端**　从[发布页](https://github.com/LiuyiLab/reflantern/releases/tag/v3.3.1-r2) 下载名称以 **Setup.exe** 结尾的安装包，双击后点「安装」。安装完成时勾选「查看离线图文指南」，点击「完成」。以后可从桌面打开。安装包未经商业代码签名，请核对来源并遵守设备安全策略。
+1. **安装客户端**　如已保留旧安装包，核对来源与摘要，双击后点「安装」。安装完成时勾选「查看离线图文指南」，点击「完成」。以后可从桌面打开。安装包未经商业代码签名，请核对来源并遵守设备安全策略。
 2. **准备模型**　打开「模型与环境」，选择 GGUF 4bit。阅读许可、勾选同意并点「开始下载」。可暂停续传。已有同版本 GGUF 时直接选择权重所在文件夹，由客户端补齐 Windows 组件。
 3. **开始对话**　校验完成后点「连接模型」。绿色提示出现后输入「请只回答数字，1 加 1 等于几？」并发送。模型加载和首次回答可能较慢。
 

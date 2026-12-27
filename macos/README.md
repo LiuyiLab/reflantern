@@ -5,8 +5,8 @@
 <p align="center">让知识库跟着文件夹更新，点击回答中的出处直达原文</p>
 <p align="center"><b>中文版 3.3.1</b> · Apple 芯片 · macOS 14+</p>
 
-<p align="center"><a href="https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1/reflantern-3.3.1-arm64.dmg"><b>卷中灯 Mac 3.3.1 · DMG ↓</b></a></p>
-<p align="center"><a href="https://github.com/LiuyiLab/reflantern/releases/tag/v3.3.1">版本说明</a> · <a href="docs/setup.md">安装排障</a> · <a href="https://github.com/LiuyiLab/reflantern/issues">反馈问题</a></p>
+**免费版准备中。** 完整版下载入口已暂停。以下为历史版本使用说明。
+[安装排障](docs/setup.md) · [产品主页](https://liuyilab.github.io/reflantern/)
 
 当前 Mac 开发版请使用本地验收包。参阅[开发、更新与交接](../HANDOFF.md)。
 
@@ -42,7 +42,7 @@
 
 卷中灯 reflantern for Mac 是一款非官方桌面客户端。它用 llama.cpp 在本机运行 **Muse Glimmer 1.5 30B** 或 **Qwen3.5-27B**，无需填写云端 API 密钥。**客户端默认从已同步的本地资料中检索**。可跨文档比较资料，再回到对应 PDF 页或文字段落。沿用已有 GGUF 模型，无需重新下载。
 
-[3.3.1 离线图文指南](https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1/reflantern-3.3.1-Guide.html) · 下载后用浏览器打开，图片已嵌入文件。
+[使用说明](docs/setup.md)
 
 > **下载前请确认**　DMG 包含客户端、安装工具和图文说明。只整理资料、检索和浏览图谱时无需下载模型。文字问答可选 4B 或 9B。建议 32 GB 内存针对 27B 和 30B 大模型。首次安装 Muse GGUF 标准版约需 17.4 GB，加速版约需 19.3 GB。建议准备 32 GB 以上统一内存，并留出 23 GB 磁盘空间。当前版本未经 Apple 公证。
 
