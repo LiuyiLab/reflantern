@@ -5,10 +5,10 @@
 <link rel="canonical" href="https://liuyilab.github.io/reflantern/">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#091326">
-<title>卷中灯 RefLantern Lite · Windows 免费试用 | 本地文献检索与阅读</title>
+<title>卷中灯 RefLantern Lite · Mac 与 Windows 免费试用 | 本地文献检索与阅读</title>
 <link rel="icon" type="image/png" href="icon.png">
-<meta property="og:title" content="卷中灯 RefLantern Lite · Windows 免费试用">
-<meta name="description" content="下载卷中灯 RefLantern Lite 3.3.1，免费试用 Windows x64 版。在电脑上检索 PDF 和 Office 文档，查看 Zotero 个人库，打开原文核对摘录。阅读无需模型，本机问答按需开启。">
+<meta property="og:title" content="卷中灯 RefLantern Lite · Mac 与 Windows 免费试用">
+<meta name="description" content="下载卷中灯 RefLantern Lite 3.3.1，免费试用 Apple 芯片 Mac 版和 Windows x64 版。在电脑上检索 PDF 和 Office 文档，查看 Zotero 个人库，打开原文核对摘录。阅读无需模型，本机问答按需开启。">
 <meta property="og:image" content="https://liuyilab.github.io/reflantern/lite-library.png">
 <style>
 *{box-sizing:border-box}
@@ -86,21 +86,37 @@ time{flex:none}
 .hero figure a{display:block}.hero figure a:focus-visible{outline-offset:4px}
 @media(max-width:950px){.hero{padding:28px 0;gap:24px}}
 @media(max-width:360px){.hero h1{font-size:31px}}
+.hero .preview{position:relative;min-width:0}.preview input{position:absolute;opacity:0;width:1px;height:1px}
+.preview .screens{aspect-ratio:1.45;display:grid;align-items:center}.preview img{height:auto}
+.preview figcaption{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 16px}
+.preview label{padding:8px 2px;cursor:pointer;border-bottom:2px solid transparent}
+.preview label:hover{color:#fff}
+#show-mac:checked~.screens .win-shot,#show-windows:checked~.screens .mac-shot{display:none}
+#show-mac:checked~figcaption label[for=show-mac],#show-windows:checked~figcaption label[for=show-windows]{color:var(--mint);border-bottom-color:currentColor}
+#show-mac:focus-visible~figcaption label[for=show-mac],#show-windows:focus-visible~figcaption label[for=show-windows]{outline:2px solid var(--mint);outline-offset:2px}
+@media(min-width:681px){.platforms a{flex:1;min-width:max-content;text-align:center}}
+@media(max-width:380px){.preview figcaption{font-size:12px;gap:8px}.more a{margin-right:12px}}
 </style>
 <main>
 <header><strong><img src="icon.png" alt="">卷中灯 reflantern</strong>
 <div><a href="/">全部作品</a>　<a href="#film">Mac 完整版演示</a>　<a href="https://github.com/LiuyiLab/reflantern">GitHub ↗</a></div></header>
 <div class="hero"><div>
-<small>WINDOWS x64　·　LITE 3.3.1</small>
+<small>MAC　/　WINDOWS　·　LITE 3.3.1　免费试用</small>
 <h1>读过的文献，<br>随时<em>回到原文。</em></h1>
 <p>把电脑里的 PDF 和 Office 文档放进知识库，按关键词找到原文。还可以只读查看 Zotero 个人库，用本地模型向文献提问。</p>
-<div class="platforms" id="editions"><a href="https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-lite.1/reflantern-3.3.1-Lite-Windows-x64-Setup.exe">免费下载 Windows Lite<span>3.3.1　·　x64 安装包　↓</span></a><a href="https://github.com/LiuyiLab/reflantern/blob/main/windows/README.md">第一次使用<span>安装、导入与本机问答　↗</span></a></div>
-<div class="more"><a href="https://github.com/LiuyiLab/reflantern/releases/tag/v3.3.1-lite.1">发布说明</a><a href="https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-lite.1/SHA256SUMS">SHA-256 校验</a><a href="https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-lite.1/reflantern-3.3.1-Lite-Windows-Guide.html">下载离线指南</a></div>
-<p class="install">支持 Windows 10 2004 及以上版本和 Windows 11，需 WebView2。安装包未经商业代码签名，请核验后安装。</p>
-</div><figure><a href="lite-library.png" aria-label="查看 Windows Lite 界面大图"><img src="lite-library.png" decoding="sync" alt="卷中灯 Windows Lite 个人知识库，展示导入文件夹、查找资料和打开原件"></a><figcaption>Windows Lite　·　个人知识库，使用合成资料演示</figcaption></figure></div>
+<div class="platforms" id="editions"><a href="https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-lite.2/reflantern-3.3.1-Lite-macOS-arm64.zip">下载 Mac Lite<span>Apple 芯片 · ZIP · 5.8 MiB ↓</span></a><a href="https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-lite.2/reflantern-3.3.1-Lite-Windows-x64-Setup.exe">下载 Windows Lite<span>x64 · EXE · 67.5 MiB ↓</span></a></div>
+<div class="more"><a href="https://github.com/LiuyiLab/reflantern/blob/main/macos/README.md">Mac 指南</a><a href="https://github.com/LiuyiLab/reflantern/blob/main/windows/README.md">Windows 指南</a><a href="https://github.com/LiuyiLab/reflantern/releases/tag/v3.3.1-lite.2">发布说明</a><a href="https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-lite.2/SHA256SUMS">SHA-256 校验</a></div>
+<p class="install">Mac 需 macOS 14 及以上，请先退出旧版。应用采用本机临时签名，未经 Apple 公证。<br>Windows 10 2004 及以上或 Windows 11 需 WebView2。安装包未经商业代码签名。请核对后安装。</p>
+</div><figure class="preview" aria-label="两个平台的 Lite 界面">
+<input type="radio" name="platform" id="show-mac" aria-label="查看 Mac 对话工作区" checked><input type="radio" name="platform" id="show-windows" aria-label="查看 Windows 个人知识库">
+<div class="screens">
+<a class="mac-shot" href="lite-mac.jpg" aria-label="查看 Mac Lite 界面大图"><img width="1720" height="1159" src="lite-mac.jpg" decoding="sync" alt="卷中灯 Mac Lite 对话工作区，可导入资料、查找资料和选择本地模型"></a>
+<a class="win-shot" href="lite-library.png" aria-label="查看 Windows Lite 界面大图"><img width="1375" height="950" src="lite-library.png" decoding="sync" alt="卷中灯 Windows Lite 个人知识库，展示导入文件夹、查找资料和打开原件"></a>
+</div>
+<figcaption><label for="show-mac">Mac · 对话工作区</label><label for="show-windows">Windows · 个人知识库</label></figcaption></figure></div>
 <div class="features">
 <div><h3>先读一篇 PDF</h3><p>无需注册或激活。导入文件夹后即可搜索、阅读、做笔记。Lite 单独保存记录，不会自动导入旧库。</p></div>
-<div><h3>按需开启本机问答</h3><p>阅读和检索无需模型。要向资料提问，可另行下载或导入模型与引擎，处理器需支持 AVX2。</p></div>
+<div><h3>按需开启本机问答</h3><p>阅读和检索无需模型。要向资料提问，可另行下载或导入模型与引擎，Windows 本机推理需支持 AVX2。</p></div>
 <div><h3>试用范围</h3><p>Lite 不含 Pro 科研项目、综述、论文写作、WPS 联动、批量全文分析或外部模型 API。完整版下载仍暂停。</p></div>
 </div>
 <div class="eyebrow">Mac 3.3.1 完整版演示　/　非 Lite 功能　·　02:12</div>
@@ -114,7 +130,7 @@ time{flex:none}
 </div>
 <p id="reader" aria-hidden="true"></p>
 <div class="links"><span>02:12　·　中文解说及字幕<select id="quality" aria-label="播放清晰度"><option value="reflantern-review-720.mp4">流畅 720p</option><option value="reflantern-review.mp4">高清 1080p</option></select></span><div><a href="reflantern-review.mp4?case=42" download="reflantern-review.mp4">下载 1080p MP4</a><a href="reflantern-review.zh-Hans.srt" download>下载中文字幕</a></div></div>
-<p id="film-note">本片使用 Mac 3.3.1 完整版。Windows Lite 不含片中的科研工作区。<a href="#editions">查看 Lite 试用范围</a><br><a href="reflantern.mp4?voice=2">另看功能总览 · 01:40</a>　文献库、精读、绘图与图注复核</p></div>
+<p id="film-note">本片使用 Mac 3.3.1 完整版。两个平台的 Lite 均不含片中的科研工作区。<a href="#editions">查看 Lite 试用范围</a><br><a href="reflantern.mp4?voice=2">另看功能总览 · 01:40</a>　文献库、精读、绘图与图注复核</p></div>
 <nav aria-label="选择章节播放">
 <button type="button" data-time="0"><time>00:00</time>审稿人追问</button>
 <button type="button" data-time="13.4"><time>00:13</time>筛选文献</button>
