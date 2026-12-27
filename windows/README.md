@@ -1,36 +1,47 @@
-[← 返回项目首页](../README.md)　·　[Mac Lite 指南](../macos/README.md)　·　[下载离线指南](https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-lite.2/reflantern-3.3.1-Lite-Windows-Guide.html)
+[← 返回项目首页](../README.md)　·　[Mac Lite 指南](../macos/README.md)　·　[下载离线指南](https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-lite.3/Windows-Lite-Guide.html)
 
-# 卷中灯 RefLantern Lite 3.3.1 · Windows
+# 卷中灯 RefLantern Lite 3.3.1 R3 · Windows
 
-**[下载 Windows x64 安装包（EXE）](https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-lite.2/reflantern-3.3.1-Lite-Windows-x64-Setup.exe)**　·　[发布说明](https://github.com/LiuyiLab/reflantern/releases/tag/v3.3.1-lite.2)　·　[SHA-256 校验文件](https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-lite.2/SHA256SUMS)
+**[下载 Windows Lite R3（EXE，67.5 MiB）](https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-lite.3/reflantern-3.3.1-Lite-R3-Windows-x64-Setup.exe)**　·　[发布说明](https://github.com/LiuyiLab/reflantern/releases/tag/v3.3.1-lite.3)　·　[SHA-256 校验文件](https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-lite.3/SHA256SUMS)
 
-在电脑上检索 PDF 和 Office 文档，查看 Zotero 个人库，打开原文核对摘录。免费试用，无需注册、激活或填写 API 密钥。
+适用于 **Windows 10 2004 及以上的 x64 系统，或支持 x64 仿真的 Windows 11 ARM64**，包括支持运行 x64 应用的 Windows 11 ARM64 虚拟机。文献库需要 Microsoft Edge WebView2。无需注册、激活或填写 API 密钥。
 
-- **先试检索和阅读。** 在「个人知识库」导入一个文件夹，等索引完成后，打开「文献库 · Zotero」搜索关键词。可以查看单篇正文、阅读 PDF 并记笔记。以上操作无需模型。
-- **只读访问 Zotero。** 在本机启动 Zotero 并允许本机 API 访问，即可查看个人库题录与已索引的文本。Lite 不移动附件，不写回分类。
-- **按需开启本机问答。** 从「本地模型」下载或导入所需组件，再回到「对话工作区」。安装包不含大模型权重。下载组件需要联网，本机推理需要支持 AVX2 的处理器。
+## 安装或升级
 
-Lite 不含 Pro 的科研项目、系统综述与原始研究工作区、论文写作、WPS 联动、批量全文分析和外部模型 API。
-
-**安装条件**　Windows 10 2004 及以上版本或 Windows 11，均需 x64 系统。文献库界面需要 Microsoft Edge WebView2。安装包未做商业代码签名，请核对 SHA-256 并遵循设备安全策略。
-
-**与已有版本共存**　Lite 独立安装，首次打开是空库。旧版数据和设置不会自动导入。卸载保留本地记录、资料和另行下载的模型。
-
-## 如何核对安装包
-
-在下载文件夹打开 PowerShell，运行下面的命令。将结果与 [SHA256SUMS](https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-lite.2/SHA256SUMS) 中同名 EXE 对应的 64 位十六进制值逐位比较。若不一致，请停止安装。
+1. 更新前请先备份重要记录并退出旧版。在下载文件夹打开 PowerShell，运行下面的命令。将结果与 [SHA256SUMS](https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-lite.3/SHA256SUMS) 中同名 EXE 的 SHA-256 逐位比较。若不一致，请停止安装。
+2. 运行 R3 安装器。安装包未做商业代码签名，请遵循设备和所在单位的安全要求。旧安装器如提示系统版本不受支持，请核对下载文件名是否含 R3，并确认 Windows 版本和 x64 应用支持情况。
 
 ```powershell
-Get-FileHash -Algorithm SHA256 .\reflantern-3.3.1-Lite-Windows-x64-Setup.exe
+Get-FileHash -Algorithm SHA256 .\reflantern-3.3.1-Lite-R3-Windows-x64-Setup.exe
 ```
+
+## 在研究首页阅读
+
+点「添加文件夹」导入资料。先选分类，再点题名，在右侧查看原文。可收藏文献、查看阅读历史，或进入 PDF 阅读器做批注。可在「个人知识库」管理文件夹和同步。
+
+先启动本机 Zotero 并允许本机 API 访问。在「研究首页」切换到「Zotero」页签，查看个人库题录和已索引文本。可跳回原条目，Lite 不移动附件或写回分类。
+
+## 使用手动语料库
+
+1. 阅读时选中所需段落并复制，点「手动摘录」，把文字粘贴到空白编辑框，核对出处后保存。也可以直接在「语料库」新建一条摘录。
+2. 可以按文字或出处查找、编辑、逐条删除。写作时点「复制原文」，再手动粘贴到目标文档。每次只复制这一条正文，不附带出处。
+3. 摘录保存在当前知识库。与本机文献关联的条目会随私密来源隐藏，独立手填的条目需自行管理。Lite 不会自动读取剪贴板、提取段落、生成引文或写入文档。
+
+[查看语料库截图](https://liuyilab.github.io/reflantern/lite-r3-corpus.png) · [查看对话工作区](https://liuyilab.github.io/reflantern/lite-r3-win-chat.png)
+
+## 在本机提问
+
+检索、阅读和摘录无需模型。需要问答时，在「本地模型」下载或导入模型与引擎，保存选择后回到「对话工作区」。安装包不含模型权重，下载组件需要联网。**本机推理需要 AVX2。** 虚拟机可运行安装器并不保证能运行本地模型。
+
+Lite 不含 Pro 科研项目、系统综述与原始研究工作区、论文写作、WPS 联动、批量全文分析和外部模型 API。
 
 ## 数据与卸载
 
-程序默认安装在 `%LOCALAPPDATA%\Programs\RefLantern-Lite`，快捷方式为「卷中灯 reflantern Lite」。本地索引、摘录及对话保存在 `%LOCALAPPDATA%\MuseGlimmerLite` 下，没有额外加密。请只导入有权处理的资料。共享电脑可先使用示例文件。
+程序默认安装在 `%LOCALAPPDATA%\Programs\RefLantern-Lite`。本地索引、摘录及对话保存在 `%LOCALAPPDATA%\MuseGlimmerLite` 下，没有额外加密。首次使用 Lite 时为独立空库，不自动导入完整版资料。请只导入有权处理的资料。
 
-可从 Windows 设置中的应用列表卸载 Lite。需要清理模型时，请先检查模型路径，避免移除其他版本仍使用的文件。
+在 Windows 设置中的应用列表卸载 Lite 后，本地记录、原件和另行下载的模型会保留。请勿移除其他程序仍在使用的模型文件。
 
-本次在 Windows Server 2025 自动化环境中验证安装、界面、文件读取、小型 GGUF 推理和卸载。Windows 10/11 实体电脑、不同显卡和大模型仍需更多兼容性反馈。[反馈问题](https://github.com/LiuyiLab/reflantern/issues)时请隐去个人信息、文件路径和文献内容。
+本次在 Windows 11 Pro ARM64 虚拟机以合成文档验证了界面、阅读和语料库操作。[反馈问题](https://github.com/LiuyiLab/reflantern/issues)时请隐去个人信息、文件路径和文献内容。
 
 <details>
 <summary>已安装旧版？展开 Windows 3.3.1 R2 完整版说明（下载暂停）</summary>

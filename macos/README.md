@@ -1,27 +1,35 @@
-[← 返回项目首页](../README.md)　·　[Windows Lite 指南](../windows/README.md)　·　[下载 Mac 离线指南](https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-lite.2/reflantern-3.3.1-Lite-macOS-Guide.html)
+[← 返回项目首页](../README.md)　·　[Windows Lite 指南](../windows/README.md)　·　[下载离线指南](https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-lite.3/Mac-Lite-Guide.html)
 
-# 卷中灯 RefLantern Lite 3.3.1 · Mac
+# 卷中灯 RefLantern Lite 3.3.1 R3 · Mac
 
-**[下载 Mac Lite（ZIP，5.8 MiB）](https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-lite.2/reflantern-3.3.1-Lite-macOS-arm64.zip)**　·　[发布说明](https://github.com/LiuyiLab/reflantern/releases/tag/v3.3.1-lite.2)　·　[SHA-256 校验文件](https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-lite.2/SHA256SUMS)
+**[下载 Mac Lite R3（ZIP，5.9 MiB）](https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-lite.3/reflantern-3.3.1-Lite-R3-macOS-arm64.zip)**　·　[发布说明](https://github.com/LiuyiLab/reflantern/releases/tag/v3.3.1-lite.3)　·　[SHA-256 校验文件](https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-lite.3/SHA256SUMS)
 
-适用于搭载 **Apple 芯片** 的 Mac，需 macOS 14 或更新版本。不支持 Intel Mac。无需注册或激活。安装包采用本机临时签名，未经 Apple 公证。请遵守系统与所在单位的安全要求。
+适用于 **Apple 芯片 Mac，macOS 14 或更高版本**，不支持 Intel Mac。免费试用，无需注册或激活。应用采用本机临时签名，未经 Apple 公证。请遵守系统与所在单位的安全要求。
 
-## 从一篇文献开始
+## 安装或升级
 
-1. 下载 ZIP，在终端进入下载文件夹，运行下面的命令。与校验文件中同名 ZIP 的 SHA-256 逐位比对。若不同，请停止安装。
-2. **先退出其他版本的卷中灯或 Glimmer。** 解压 ZIP，将「卷中灯 reflantern Lite.app」拖到「应用程序」。Lite 沿用 Mac 应用标识，请勿同时启动两个版本。
-3. 打开应用，点「添加文献」或「导入文件夹」。也可以关闭引导，在「个人知识库」粘贴文本、分类、暂停或恢复文件夹同步。
-4. 到「文献库」搜索关键词，点结果查看原文。单篇 PDF 可点「打开 PDF 阅读器」，按页批注并记录笔记。扫描件可能没有可供检索的文字。
+1. 在终端进入下载文件夹，运行下方命令，与校验清单中同名 ZIP 的 SHA-256 逐位比对。若不一致，请停止安装。
+2. 备份重要记录并退出其他版本的卷中灯或 Glimmer。解压后将「卷中灯 reflantern Lite.app」拖入「应用程序」。Lite 沿用 Mac 应用标识，请勿同时启动两个版本。
 
 ```sh
-shasum -a 256 reflantern-3.3.1-Lite-macOS-arm64.zip
+shasum -a 256 reflantern-3.3.1-Lite-R3-macOS-arm64.zip
 ```
 
-[查看 Mac 对话工作区截图](https://liuyilab.github.io/reflantern/lite-mac.jpg)　·　[双平台界面预览](https://liuyilab.github.io/reflantern/#editions)
+## 在研究首页阅读
+
+首次启动可按引导导入文献，也可以从「研究首页」点「添加资料」或「导入文件夹」。在「个人知识库」可以粘贴文本、分类、暂停或恢复文件夹同步。
+
+选择分类，点击题名，在右侧预览原文。可收藏文献、查看阅读历史，或进入 PDF 阅读器按页批注并记录笔记。扫描件未必有可检索文字。[查看三栏阅读截图](https://liuyilab.github.io/reflantern/lite-r3-mac-reading.png)
+
+## 使用手动语料库
+
+1. 阅读时选中所需段落并复制，点「手动摘录」，把文字粘贴到空白编辑框，核对出处后保存。也可以直接在「语料库」新建一条摘录。
+2. 可以按文字或出处查找、编辑、逐条删除。写作时点「复制原文」，再手动粘贴到目标文档。每次只复制这一条正文，不附带出处。
+3. 摘录保存在当前知识库。与本机文献关联的条目会随私密来源隐藏，独立手填的条目需自行管理。Lite 不会自动读取剪贴板、提取段落、生成引文或写入文档。
 
 ## 只读查看 Zotero
 
-在本机启动 Zotero 并允许本机 API 访问。点击「Zotero」查看个人库题录及已有的索引文本。可跳转到原条目。Lite 不写回分类或移动附件。
+先启动本机 Zotero 并允许本机 API 访问。在「研究首页」切换到「Zotero」页签，查看个人库题录和已索引文本。可跳回原条目，Lite 不移动附件或写回分类。
 
 ## 在本机提问
 
@@ -33,7 +41,7 @@ Lite 不含 Pro 科研项目、系统综述与原始研究工作区、论文写�
 
 ## 数据与卸载
 
-首次打开是独立空库，原库不会自动导入。本地记录在 `~/Library/Application Support/RefLantern Lite`，默认模型目录为 `~/Models/RefLantern-Lite`。私密沙盒用于隔离已登记的私密文档，不改变原件的加密或同步设置。请只导入有权处理的资料。
+首次使用 Lite 是独立空库，完整版资料不会自动导入。本地记录在 `~/Library/Application Support/RefLantern Lite`，默认模型目录为 `~/Models/RefLantern-Lite`。私密沙盒用于隔离已登记的私密文档，不改变原件的加密或同步设置。请只导入有权处理的资料。
 
 退出 Lite，移除 Lite 应用即可卸载。资料、记录和另行下载的模型会保留。请勿移除其他版本仍在使用的模型。
 
