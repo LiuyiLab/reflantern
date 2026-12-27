@@ -2,6 +2,7 @@
 <h1 align="center">卷中灯 RefLantern Lite</h1>
 <p align="center">在本机查找文献、阅读原文，向自己的资料提问。</p>
 <p align="center"><a href="https://liuyilab.github.io/reflantern/">产品主页与双平台截图</a> · <a href="https://github.com/LiuyiLab/reflantern/releases/tag/v3.3.1-lite.2">发布说明</a> · <a href="https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-lite.2/SHA256SUMS">SHA-256 校验文件</a></p>
+<p align="center">我是卷中灯 reflantern 的开发者 Ethan。我已入驻<a href="https://afdian.com/a/reflantern">爱发电</a>，将在那里分享开发进展和使用方法。</p>
 
 ## 免费试用版 · 3.3.1 Lite
 
