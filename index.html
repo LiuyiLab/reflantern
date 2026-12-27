@@ -5,11 +5,11 @@
 <link rel="canonical" href="https://liuyilab.github.io/reflantern/">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#091326">
-<title>卷中灯 RefLantern Lite · Mac 与 Windows 免费试用 | 本地文献检索与阅读</title>
+<title>卷中灯 RefLantern Lite 3.3.1 R3 · Mac 与 Windows 免费试用 | 本地文献检索与阅读</title>
 <link rel="icon" type="image/png" href="icon.png">
-<meta property="og:title" content="卷中灯 RefLantern Lite · Mac 与 Windows 免费试用">
-<meta name="description" content="下载卷中灯 RefLantern Lite 3.3.1，免费试用 Apple 芯片 Mac 版和 Windows x64 版。在电脑上检索 PDF 和 Office 文档，查看 Zotero 个人库，打开原文核对摘录。阅读无需模型，本机问答按需开启。">
-<meta property="og:image" content="https://liuyilab.github.io/reflantern/lite-library.png">
+<meta property="og:title" content="卷中灯 RefLantern Lite 3.3.1 R3 · Mac 与 Windows 免费试用">
+<meta name="description" content="下载卷中灯 RefLantern Lite 3.3.1 R3。Mac 和 Windows 共用三栏阅读布局，可检索文献、收藏、回看历史，手动保存摘录并逐条复制。支持只读查看 Zotero 个人库和本机问答。">
+<meta property="og:image" content="https://liuyilab.github.io/reflantern/lite-r3-win-chat.png">
 <style>
 *{box-sizing:border-box}
 :root{color-scheme:dark;--mint:#7efada;--pale:#bbcee6}
@@ -87,13 +87,17 @@ time{flex:none}
 @media(max-width:950px){.hero{padding:28px 0;gap:24px}}
 @media(max-width:360px){.hero h1{font-size:31px}}
 .hero .preview{position:relative;min-width:0}.preview input{position:absolute;opacity:0;width:1px;height:1px}
-.preview .screens{aspect-ratio:1.45;display:grid;align-items:center}.preview img{height:auto}
+.preview .screens{aspect-ratio:1.34;display:grid;align-items:center;justify-items:center}
+.hero .screens a{display:none;width:100%}
+.hero .screens a.mac-shot,.hero .screens a.corpus-shot{width:89%}
+.preview img{height:auto}
 .preview figcaption{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 16px}
 .preview label{padding:8px 2px;cursor:pointer;border-bottom:2px solid transparent}
 .preview label:hover{color:#fff}
-#show-mac:checked~.screens .win-shot,#show-windows:checked~.screens .mac-shot{display:none}
-#show-mac:checked~figcaption label[for=show-mac],#show-windows:checked~figcaption label[for=show-windows]{color:var(--mint);border-bottom-color:currentColor}
-#show-mac:focus-visible~figcaption label[for=show-mac],#show-windows:focus-visible~figcaption label[for=show-windows]{outline:2px solid var(--mint);outline-offset:2px}
+#show-mac:checked~.screens .mac-shot,#show-windows:checked~.screens .win-shot,#show-corpus:checked~.screens .corpus-shot{display:block}
+#show-mac:checked~figcaption label[for=show-mac],#show-windows:checked~figcaption label[for=show-windows],#show-corpus:checked~figcaption label[for=show-corpus]{color:var(--mint);border-bottom-color:currentColor}
+#show-mac:focus-visible~figcaption label[for=show-mac],#show-windows:focus-visible~figcaption label[for=show-windows],#show-corpus:focus-visible~figcaption label[for=show-corpus]{outline:2px solid var(--mint);outline-offset:2px}
+@media(min-width:951px) and (max-width:1130px){.hero{gap:24px}.platforms a{padding:12px 10px}.preview figcaption{gap:4px 10px}}
 @media(min-width:681px){.platforms a{flex:1;min-width:max-content;text-align:center}}
 @media(max-width:380px){.preview figcaption{font-size:12px;gap:8px}.more a{margin-right:12px}}
 </style>
@@ -101,24 +105,26 @@ time{flex:none}
 <header><strong><img src="icon.png" alt="">卷中灯 reflantern</strong>
 <div><a href="/">全部作品</a>　<a href="#film">Mac 完整版演示</a>　<a href="https://github.com/LiuyiLab/reflantern">GitHub ↗</a></div></header>
 <div class="hero"><div>
-<small>MAC　/　WINDOWS　·　LITE 3.3.1　免费试用</small>
+<small>MAC　/　WINDOWS　·　LITE 3.3.1 R3</small>
 <h1>读过的文献，<br>随时<em>回到原文。</em></h1>
-<p>把电脑里的 PDF 和 Office 文档放进知识库，按关键词找到原文。还可以只读查看 Zotero 个人库，用本地模型向文献提问。</p>
-<div class="platforms" id="editions"><a href="https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-lite.2/reflantern-3.3.1-Lite-macOS-arm64.zip">下载 Mac Lite<span>Apple 芯片 · ZIP · 5.8 MiB ↓</span></a><a href="https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-lite.2/reflantern-3.3.1-Lite-Windows-x64-Setup.exe">下载 Windows Lite<span>x64 · EXE · 67.5 MiB ↓</span></a></div>
-<div class="more"><a href="https://github.com/LiuyiLab/reflantern/blob/main/macos/README.md">Mac 指南</a><a href="https://github.com/LiuyiLab/reflantern/blob/main/windows/README.md">Windows 指南</a><a href="https://github.com/LiuyiLab/reflantern/releases/tag/v3.3.1-lite.2">发布说明</a><a href="https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-lite.2/SHA256SUMS">SHA-256 校验</a></div>
-<p class="install">Mac 需 macOS 14 及以上，请先退出旧版。应用采用本机临时签名，未经 Apple 公证。<br>Windows 10 2004 及以上或 Windows 11 需 WebView2。安装包未经商业代码签名。请核对后安装。</p>
-</div><figure class="preview" aria-label="两个平台的 Lite 界面">
-<input type="radio" name="platform" id="show-mac" aria-label="查看 Mac 对话工作区" checked><input type="radio" name="platform" id="show-windows" aria-label="查看 Windows 个人知识库">
+<p>在研究首页查找 PDF 和 Office 文档，按分类、题名和原文三栏阅读。把有用的段落手动存入语料库，写作时逐条复制。Mac 和 Windows 均已更新，免费试用，无需注册。</p>
+<div class="platforms" id="editions"><a href="https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-lite.3/reflantern-3.3.1-Lite-R3-macOS-arm64.zip">下载 Mac Lite R3<span>Apple 芯片 · ZIP · 5.9 MiB ↓</span></a><a href="https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-lite.3/reflantern-3.3.1-Lite-R3-Windows-x64-Setup.exe">下载 Windows Lite R3<span>x64 · EXE · 67.5 MiB ↓</span></a></div>
+<div class="more"><a href="https://github.com/LiuyiLab/reflantern/blob/main/macos/README.md">Mac 指南</a><a href="https://github.com/LiuyiLab/reflantern/blob/main/windows/README.md">Windows 指南</a><a href="https://github.com/LiuyiLab/reflantern/releases/tag/v3.3.1-lite.3">发布说明</a><a href="https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-lite.3/SHA256SUMS">SHA-256 校验</a></div>
+<p class="install">更新前请备份重要记录并退出旧版。Mac 需 macOS 14 或更高版本，应用采用临时签名，未经 Apple 公证。<br>支持 Windows 10 2004 及以上的 x64 系统，以及支持 x64 仿真的 Windows 11 ARM64。需要 WebView2，安装包未做商业签名。</p>
+</div><figure class="preview" aria-label="Lite R3 合成资料界面预览">
+<input type="radio" name="platform" id="show-mac" aria-label="查看Mac · 三栏阅读" checked><input type="radio" name="platform" id="show-windows" aria-label="查看Windows · 对话"><input type="radio" name="platform" id="show-corpus" aria-label="查看手动语料库">
 <div class="screens">
-<a class="mac-shot" href="lite-mac.jpg" aria-label="查看 Mac Lite 界面大图"><img width="1720" height="1159" src="lite-mac.jpg" decoding="sync" alt="卷中灯 Mac Lite 对话工作区，可导入资料、查找资料和选择本地模型"></a>
-<a class="win-shot" href="lite-library.png" aria-label="查看 Windows Lite 界面大图"><img width="1375" height="950" src="lite-library.png" decoding="sync" alt="卷中灯 Windows Lite 个人知识库，展示导入文件夹、查找资料和打开原件"></a>
+<a class="mac-shot" href="lite-r3-mac-reading.png" aria-label="查看Mac · 三栏阅读大图"><img width="1964" height="1644" src="lite-r3-mac-reading.png" decoding="sync" alt="Mac 研究首页，左边选分类，中间选题名，右边预览原文"></a>
+<a class="win-shot" href="lite-r3-win-chat.png" aria-label="查看Windows · 对话大图"><img width="1375" height="950" src="lite-r3-win-chat.png" decoding="sync" alt="Windows 新对话工作区，输入框下方提供四个常用入口"></a>
+<a class="corpus-shot" href="lite-r3-corpus.png" aria-label="查看手动语料库大图"><img width="1218" height="979" src="lite-r3-corpus.png" decoding="sync" alt="语料库中的摘录、出处、复制原文、编辑和删除按钮"></a>
 </div>
-<figcaption><label for="show-mac">Mac · 对话工作区</label><label for="show-windows">Windows · 个人知识库</label></figcaption></figure></div>
+<figcaption><label for="show-mac">Mac · 三栏阅读</label><label for="show-windows">Windows · 对话</label><label for="show-corpus">手动语料库</label></figcaption></figure></div>
 <div class="features">
-<div><h3>先读一篇 PDF</h3><p>无需注册或激活。导入文件夹后即可搜索、阅读、做笔记。Lite 单独保存记录，不会自动导入旧库。</p></div>
-<div><h3>按需开启本机问答</h3><p>阅读和检索无需模型。要向资料提问，可另行下载或导入模型与引擎，Windows 本机推理需支持 AVX2。</p></div>
-<div><h3>试用范围</h3><p>Lite 不含 Pro 科研项目、综述、论文写作、WPS 联动、批量全文分析或外部模型 API。完整版下载仍暂停。</p></div>
+<div><h3>打开原文</h3><p>从「研究首页」导入文件夹，按题名阅读和批注。侧栏可以查看收藏夹和阅读历史。Zotero 个人库入口在研究首页内，仅供只读查看。</p></div>
+<div><h3>保存一条摘录</h3><p>复制一段原文，点「手动摘录」，粘贴并保存出处。需要时点「复制原文」，再粘贴到文档。每次只复制一条，不自动插入文档或生成引文。</p></div>
+<div><h3>按需开启问答</h3><p>检索、阅读和摘录无需模型。在「本地模型」另行下载或导入组件，就能向资料提问。Windows 本机推理需要 AVX2 支持。</p></div>
 </div>
+<p>Lite 独立保存记录，不自动导入完整版资料。Lite 不含 Pro 科研项目、论文写作、系统综述、WPS 联动、批量全文分析和外部模型 API。完整版下载仍暂停。</p>
 <div class="eyebrow">Mac 3.3.1 完整版演示　/　非 Lite 功能　·　02:12</div>
 <h2>“多走了 42 米”，跟谁比？</h2>
 <p>审稿人追问了一句话。一篇综述、四份报告，究竟有几项独立试验？跟着卷中灯查到原表，再看看那句“效果持续半年”还能不能写。</p>
