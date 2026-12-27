@@ -1,11 +1,45 @@
-[← 返回双平台首页](../README.md)　·　[Windows 图文指南](../windows/docs/guide.md)
+[← 返回项目首页](../README.md)　·　[Windows Lite 指南](../windows/README.md)　·　[下载 Mac 离线指南](https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-lite.2/reflantern-3.3.1-Lite-macOS-Guide.html)
 
-<p align="center"><img src="docs/images/icon.png" width="96" alt="卷中灯 reflantern 应用图标"></p>
-<h1 align="center">卷中灯 reflantern for Mac</h1>
-<p align="center">让知识库跟着文件夹更新，点击回答中的出处直达原文</p>
-<p align="center"><b>中文版 3.3.1</b> · Apple 芯片 · macOS 14+</p>
+# 卷中灯 RefLantern Lite 3.3.1 · Mac
 
-**免费版准备中。** 完整版下载入口已暂停。以下为历史版本使用说明。
+**[下载 Mac Lite（ZIP，5.8 MiB）](https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-lite.2/reflantern-3.3.1-Lite-macOS-arm64.zip)**　·　[发布说明](https://github.com/LiuyiLab/reflantern/releases/tag/v3.3.1-lite.2)　·　[SHA-256 校验文件](https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-lite.2/SHA256SUMS)
+
+适用于搭载 **Apple 芯片** 的 Mac，需 macOS 14 或更新版本。不支持 Intel Mac。无需注册或激活。安装包采用本机临时签名，未经 Apple 公证。请遵守系统与所在单位的安全要求。
+
+## 从一篇文献开始
+
+1. 下载 ZIP，在终端进入下载文件夹，运行下面的命令。与校验文件中同名 ZIP 的 SHA-256 逐位比对。若不同，请停止安装。
+2. **先退出其他版本的卷中灯或 Glimmer。** 解压 ZIP，将「卷中灯 reflantern Lite.app」拖到「应用程序」。Lite 沿用 Mac 应用标识，请勿同时启动两个版本。
+3. 打开应用，点「添加文献」或「导入文件夹」。也可以关闭引导，在「个人知识库」粘贴文本、分类、暂停或恢复文件夹同步。
+4. 到「文献库」搜索关键词，点结果查看原文。单篇 PDF 可点「打开 PDF 阅读器」，按页批注并记录笔记。扫描件可能没有可供检索的文字。
+
+```sh
+shasum -a 256 reflantern-3.3.1-Lite-macOS-arm64.zip
+```
+
+[查看 Mac 对话工作区截图](https://liuyilab.github.io/reflantern/lite-mac.jpg)　·　[双平台界面预览](https://liuyilab.github.io/reflantern/#editions)
+
+## 只读查看 Zotero
+
+在本机启动 Zotero 并允许本机 API 访问。点击「Zotero」查看个人库题录及已有的索引文本。可跳转到原条目。Lite 不写回分类或移动附件。
+
+## 在本机提问
+
+阅读和检索无需模型。安装包不含大模型权重。要体验本机问答，请打开「本地模型」，选择保存位置，按需下载或从文件夹安装模型与引擎。下载组件需要联网，请先查看资源大小及模型许可。
+
+保存模型选择后，在「对话工作区」发送问题。可仅查知识库、普通对话或混合检索。点开引用核对原文。在侧栏可新建对话、重命名或移除历史记录。用「资源监控」查看运行情况，不再问答时可点「释放模型」。
+
+Lite 不含 Pro 科研项目、系统综述与原始研究工作区、论文写作、WPS 联动、批量全文分析或外部模型 API。
+
+## 数据与卸载
+
+首次打开是独立空库，原库不会自动导入。本地记录在 `~/Library/Application Support/RefLantern Lite`，默认模型目录为 `~/Models/RefLantern-Lite`。私密沙盒用于隔离已登记的私密文档，不改变原件的加密或同步设置。请只导入有权处理的资料。
+
+退出 Lite，移除 Lite 应用即可卸载。资料、记录和另行下载的模型会保留。请勿移除其他版本仍在使用的模型。
+
+<details>
+<summary>旧版 Mac 完整版资料（下载已暂停，目录和功能与 Lite 不同）</summary>
+
 [安装排障](docs/setup.md) · [产品主页](https://liuyilab.github.io/reflantern/)
 
 当前 Mac 开发版请使用本地验收包。参阅[开发、更新与交接](../HANDOFF.md)。
@@ -389,3 +423,5 @@ PDF 优先读取文字层，整页没有可读文字时才会尝试中英文 OCR
 [开发者编译与测试说明](docs/build.md)
 
 客户端采用 [MIT 许可](../LICENSE)。项目与模型和引擎提供方无官方关联。模型及 [llama.cpp b13526](https://github.com/ggml-org/llama.cpp/releases/tag/b13526) 分别适用各自的许可和使用条款。
+
+</details>

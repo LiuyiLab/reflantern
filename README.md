@@ -1,25 +1,32 @@
 <p align="center"><img src="windows/icon.png" width="100" alt="卷中灯 reflantern"></p>
 <h1 align="center">卷中灯 RefLantern Lite</h1>
 <p align="center">在本机查找文献、阅读原文，向自己的资料提问。</p>
-<p align="center"><a href="https://liuyilab.github.io/reflantern/">产品主页</a> · <a href="windows/README.md">Windows 使用指南</a> · <a href="https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-lite.1/reflantern-3.3.1-Lite-Windows-Guide.html">下载离线指南</a></p>
+<p align="center"><a href="https://liuyilab.github.io/reflantern/">产品主页与双平台截图</a> · <a href="https://github.com/LiuyiLab/reflantern/releases/tag/v3.3.1-lite.2">发布说明</a> · <a href="https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-lite.2/SHA256SUMS">SHA-256 校验文件</a></p>
 
-## Windows 免费试用版 · 3.3.1 Lite
+## 免费试用版 · 3.3.1 Lite
 
-**[下载 Windows x64 安装包（EXE）](https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-lite.1/reflantern-3.3.1-Lite-Windows-x64-Setup.exe)**　·　[发布说明](https://github.com/LiuyiLab/reflantern/releases/tag/v3.3.1-lite.1)　·　[SHA-256 校验文件](https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-lite.1/SHA256SUMS)
+| 安装包 | 系统要求 | 使用指南 |
+| --- | --- | --- |
+| **[下载 Mac Lite（ZIP）](https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-lite.2/reflantern-3.3.1-Lite-macOS-arm64.zip)** | Apple 芯片，macOS 14 或更新版本 | [在线](macos/README.md) · [离线](https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-lite.2/reflantern-3.3.1-Lite-macOS-Guide.html) |
+| **[下载 Windows Lite（EXE）](https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-lite.2/reflantern-3.3.1-Lite-Windows-x64-Setup.exe)** | x64，Windows 10 2004 及以上或 Windows 11，需 WebView2 | [在线](windows/README.md) · [离线](https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-lite.2/reflantern-3.3.1-Lite-Windows-Guide.html) |
+
+本次新增 Mac 版。已安装 Windows Lite 3.3.1 的用户无需重装。
 
 在电脑上检索 PDF 和 Office 文档，查看 Zotero 个人库，打开原文核对摘录。免费试用，无需注册、激活或填写 API 密钥。
 
-- **先试检索和阅读。** 在「个人知识库」导入一个文件夹，等索引完成后，打开「文献库 · Zotero」搜索关键词。可以查看单篇正文、阅读 PDF 并记笔记。以上操作无需模型。
+- **先试检索和阅读。** 在「个人知识库」导入一个文件夹，等索引完成后，打开「文献库」或「文献库 · Zotero」搜索关键词。可以查看单篇正文、阅读 PDF 并记笔记。以上操作无需模型。
 - **只读访问 Zotero。** 在本机启动 Zotero 并允许本机 API 访问，即可查看个人库题录与已索引的文本。Lite 不移动附件，不写回分类。
-- **按需开启本机问答。** 从「本地模型」下载或导入所需组件，再回到「对话工作区」。安装包不含大模型权重。下载组件需要联网，本机推理需要支持 AVX2 的处理器。
+- **按需开启本机问答。** 从「本地模型」下载或导入所需组件，再回到「对话工作区」。安装包不含大模型权重。下载组件需要联网，Windows 本机推理需要支持 AVX2 的处理器。
 
 Lite 不含 Pro 的科研项目、系统综述与原始研究工作区、论文写作、WPS 联动、批量全文分析和外部模型 API。
 
-**安装条件**　Windows 10 2004 及以上版本或 Windows 11，均需 x64 系统。文献库界面需要 Microsoft Edge WebView2。安装包未做商业代码签名，请核对 SHA-256 并遵循设备安全策略。
+## 安装提示
 
-**与已有版本共存**　Lite 独立安装，首次打开是空库。旧版数据和设置不会自动导入。卸载保留本地记录、资料和另行下载的模型。
+- **Mac** 请先退出旧版，解压 ZIP 后将「卷中灯 reflantern Lite」拖入「应用程序」。应用使用本机临时签名，未经 Apple 公证，不支持 Intel Mac。
+- **Windows** 下载后运行 EXE。安装包未做商业代码签名。两端请先核对 SHA-256，按系统和所在单位的安全要求安装。
+- **原有资料** Lite 单独保存本地记录，首次打开是空库，不会自动导入旧库。卸载后保留本地记录、资料和另行下载的模型。
 
-本次仅提供 Windows x64 版。Mac 和 Windows 完整版下载入口仍暂停。下方演示及仓库中的历史源码用于说明旧版功能，Lite 的功能范围以本页上方说明和[使用指南](windows/README.md)为准。
+完整版下载入口仍暂停。下方演示和仓库中的历史源码说明旧版功能。Lite 的功能范围请参阅上面的使用指南。
 
 <details>
 <summary>查看旧版 Mac 和 Windows 的使用说明、历史演示与构建资料</summary>

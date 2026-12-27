@@ -1,8 +1,8 @@
-[← 返回项目首页](../README.md)　·　[下载离线指南](https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-lite.1/reflantern-3.3.1-Lite-Windows-Guide.html)
+[← 返回项目首页](../README.md)　·　[Mac Lite 指南](../macos/README.md)　·　[下载离线指南](https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-lite.2/reflantern-3.3.1-Lite-Windows-Guide.html)
 
 # 卷中灯 RefLantern Lite 3.3.1 · Windows
 
-**[下载 Windows x64 安装包（EXE）](https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-lite.1/reflantern-3.3.1-Lite-Windows-x64-Setup.exe)**　·　[发布说明](https://github.com/LiuyiLab/reflantern/releases/tag/v3.3.1-lite.1)　·　[SHA-256 校验文件](https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-lite.1/SHA256SUMS)
+**[下载 Windows x64 安装包（EXE）](https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-lite.2/reflantern-3.3.1-Lite-Windows-x64-Setup.exe)**　·　[发布说明](https://github.com/LiuyiLab/reflantern/releases/tag/v3.3.1-lite.2)　·　[SHA-256 校验文件](https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-lite.2/SHA256SUMS)
 
 在电脑上检索 PDF 和 Office 文档，查看 Zotero 个人库，打开原文核对摘录。免费试用，无需注册、激活或填写 API 密钥。
 
@@ -18,7 +18,7 @@ Lite 不含 Pro 的科研项目、系统综述与原始研究工作区、论文�
 
 ## 如何核对安装包
 
-在下载文件夹打开 PowerShell，运行下面的命令。将结果与 [SHA256SUMS](https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-lite.1/SHA256SUMS) 中同名 EXE 对应的 64 位十六进制值逐位比较。若不一致，请停止安装。
+在下载文件夹打开 PowerShell，运行下面的命令。将结果与 [SHA256SUMS](https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-lite.2/SHA256SUMS) 中同名 EXE 对应的 64 位十六进制值逐位比较。若不一致，请停止安装。
 
 ```powershell
 Get-FileHash -Algorithm SHA256 .\reflantern-3.3.1-Lite-Windows-x64-Setup.exe
