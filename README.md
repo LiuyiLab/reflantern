@@ -1,7 +1,7 @@
 <p align="center"><img src="windows/icon.png" width="100" alt="卷中灯 reflantern"></p>
 <h1 align="center">卷中灯 reflantern</h1>
 <p align="center">从一篇 PDF 找到证据，回到原文核对，再写进自己的稿子。</p>
-<p align="center"><a href="https://liuyilab.github.io/reflantern/">产品主页</a> · <a href="https://liuyilab.github.io/reflantern/#film">观看科研演示 · 01:40</a> · <a href="PRIVACY.md">隐私说明</a></p>
+<p align="center"><a href="https://liuyilab.github.io/reflantern/">产品主页</a> · <a href="https://liuyilab.github.io/reflantern/#film">观看科研演示 · 02:12</a> · <a href="PRIVACY.md">隐私说明</a></p>
 
 ## 免费版准备中
 
@@ -15,17 +15,17 @@ Mac 和 Windows 完整版下载入口已暂停。免费版计划保留文献库�
 
 从 Glimmer 升级前请备份数据和旧应用，退出后原位更新。继续使用已有模型、库和 [MCP 连接器](docs/mcp.md)。安装包不含模型。Mac 为本机临时签名，Windows 未做商业代码签名。请核验下载文件，遵守本机安全策略。[隐私说明](PRIVACY.md) · [从源码构建](docs/build.md)
 
-## 100 秒看卷中灯 reflantern
+## 这 42 米，跟谁比？
 
-图注写着 107 人，分析记录却是 104 人。交稿前，怎么查清这三个人的差距？
+“居家训练让患者多走了 42 米，效果持续半年。” 审稿人追问后，这句话还能保留多少？
 
-[![播放卷中灯 reflantern 科研演示，107 人，还是 104 人？](https://liuyilab.github.io/reflantern/reflantern-cover.jpg)](https://liuyilab.github.io/reflantern/#film)
+[![播放卷中灯 reflantern 科研实操，审稿人追问比较对象](https://liuyilab.github.io/reflantern/reflantern-review-cover.jpg)](https://liuyilab.github.io/reflantern/#film)
 
-**[▶ 在线播放 · 01:40](https://liuyilab.github.io/reflantern/#film)**　·　[直接看图注复核](https://liuyilab.github.io/reflantern/?t=70.4#film)　·　[高清 MP4](https://liuyilab.github.io/reflantern/reflantern.mp4)　·　[中文字幕](https://liuyilab.github.io/reflantern/reflantern.zh-Hans.srt)
+**[▶ 在线播放 · 02:12](https://liuyilab.github.io/reflantern/#film)**　·　[从研究分组看起](https://liuyilab.github.io/reflantern/?t=35.6#film)　·　[直接看改稿溯源](https://liuyilab.github.io/reflantern/?t=103.2#film)　·　[高清 MP4](https://liuyilab.github.io/reflantern/reflantern-review.mp4)　·　[中文字幕](https://liuyilab.github.io/reflantern/reflantern-review.zh-Hans.srt)
 
-从整理文献、浏览关联图，到精读原文、绘制研究设计图、比较证据和逐句绑定依据。最后，点开已改动的图注，沿图表追到分析记录，核对后手动改回正确人数。
+从四篇报告中排除结局不符的文献，核对同一批人的重复报告，再从原表区分组内变化和组间差值。改写结论后，点开这句话，沿项目图谱核对两项试验的原句。
 
-演示使用 Mac 3.3.1 完整版的文献研究界面，文献与研究数据均为虚构。播放页提供 9 个章节和完整文字稿。
+演示使用 Mac 3.3.1 完整版，文献与数据均为虚构。森林图为视频图解，合并数值在软件外复算。另可观看[文献管理、精读和科研绘图等功能总览 · 01:40](https://liuyilab.github.io/reflantern/reflantern.mp4?voice=2)。
 
 ## 操作示例
 

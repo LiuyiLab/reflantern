@@ -26,17 +26,17 @@
 
 先核对原分类和目标，再勾选本页条目，每页最多 20 篇。默认追加。选择「覆盖原分类」只保留目标分类，不删除分类目录。点「写回 Zotero」并确认，建议在 Zotero 11 只授权一次。启用 Zotero 同步后，改动可能同步到其他设备。仅在本机保存分类变更备份，使用「撤销上次写入」可恢复最近一次已确认写入的归属。条目版本变化时请先刷新核对。
 
-## 100 秒看卷中灯 reflantern
+## 这 42 米，跟谁比？
 
-图注写着 107 人，分析记录却是 104 人。交稿前，怎么查清这三个人的差距？
+“居家训练让患者多走了 42 米，效果持续半年。” 审稿人追问后，这句话还能保留多少？
 
-[![播放卷中灯 reflantern 科研演示，107 人，还是 104 人？](https://liuyilab.github.io/reflantern/reflantern-cover.jpg)](https://liuyilab.github.io/reflantern/#film)
+[![播放卷中灯 reflantern 科研实操，审稿人追问比较对象](https://liuyilab.github.io/reflantern/reflantern-review-cover.jpg)](https://liuyilab.github.io/reflantern/#film)
 
-**[▶ 在线播放 · 01:40](https://liuyilab.github.io/reflantern/#film)**　·　[直接看图注复核](https://liuyilab.github.io/reflantern/?t=70.4#film)　·　[高清 MP4](https://liuyilab.github.io/reflantern/reflantern.mp4)　·　[中文字幕](https://liuyilab.github.io/reflantern/reflantern.zh-Hans.srt)
+**[▶ 在线播放 · 02:12](https://liuyilab.github.io/reflantern/#film)**　·　[从研究分组看起](https://liuyilab.github.io/reflantern/?t=35.6#film)　·　[直接看改稿溯源](https://liuyilab.github.io/reflantern/?t=103.2#film)　·　[高清 MP4](https://liuyilab.github.io/reflantern/reflantern-review.mp4)　·　[中文字幕](https://liuyilab.github.io/reflantern/reflantern-review.zh-Hans.srt)
 
-从整理文献、浏览关联图，到精读原文、绘制研究设计图、比较证据和逐句绑定依据。最后，点开已改动的图注，沿图表追到分析记录，核对后手动改回正确人数。
+从四篇报告中排除结局不符的文献，核对同一批人的重复报告，再从原表区分组内变化和组间差值。改写结论后，点开这句话，沿项目图谱核对两项试验的原句。
 
-演示使用 Mac 3.3.1 完整版的文献研究界面，文献与研究数据均为虚构。播放页提供 9 个章节和完整文字稿。
+演示使用 Mac 3.3.1 完整版，文献与数据均为虚构。森林图为视频图解，合并数值在软件外复算。另可观看[文献管理、精读和科研绘图等功能总览 · 01:40](https://liuyilab.github.io/reflantern/reflantern.mp4?voice=2)。
 
 ## 客户端概览
 
