@@ -1,0 +1,53 @@
+name: Transfer verified Windows 3.3.1 files to the joint draft
+on:
+  push:
+    branches: [stage/windows-331-52041220773]
+permissions:
+  actions: read
+  contents: write
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - name: Verify the immutable build, artifact bytes, contents and release identity
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: python
+        run: |
+          import subprocess as sp, hashlib, json, zipfile
+          from pathlib import Path
+          import os
+          repo=os.environ['GITHUB_REPOSITORY']
+          assert os.environ['GITHUB_REPOSITORY_ID']=='1504210043'
+          artifact_path='actions/artifacts/'+str(17_948_184_493)
+          sha='17cecca4494799788bebe1e653d8930755c75b25'
+          prefix='repos/'+repo+'/'
+          def api(path):
+              return json.loads(sp.check_output(['gh','api',prefix+path]))
+          def draft():
+              r=api('releases/499079816')
+              assert r['draft'] and r['tag_name']=='v3.3.1' and r['target_commitish']==sha
+              return {x['name']:x for x in r['assets']}
+          run=api('actions/runs/52041220773')
+          assert run['head_sha']==sha and run['conclusion']=='success' and run['path']=='.github/workflows/windows.yml'
+          artifact=api(artifact_path)
+          assert artifact['workflow_run']['id']==run['id'] and artifact['name']=='tested-windows'
+          names={'reflantern-3.3.1-Windows-Guide.html','reflantern-3.3.1-Windows-x64-Setup.exe'}
+          with open('windows.zip','wb') as f:
+              sp.run(['gh','api',prefix+artifact_path+'/zip'],stdout=f,check=True)
+          assert hashlib.sha256(Path('windows.zip').read_bytes()).hexdigest()=='fe2db7985220e9ff47f6ef869d93216e9c66b7c09f4286034ef4d17ca8626a19'
+          with zipfile.ZipFile('windows.zip') as z:
+              assert len(z.namelist())==3 and set(z.namelist())==names|{'SHA256SUMS'}
+              sums={row[66:]:row[:64] for row in z.read('SHA256SUMS').decode('ascii').splitlines()}
+              assert set(sums)==names
+              for n in names:
+                  b=z.read(n)
+                  assert hashlib.sha256(b).hexdigest()==sums[n]
+                  Path(n).write_bytes(b)
+          for n in sorted(names):
+              if n not in draft():
+                  sp.run(['gh','release','upload','v3.3.1',n,'-R',repo],check=True)
+              x=draft()[n]
+              assert x['state']=='uploaded' and x['digest']=='sha256:'+sums[n] and x['size']==Path(n).stat().st_size
+              print('Verified',n,x['size'],x['digest'])
