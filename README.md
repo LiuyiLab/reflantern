@@ -1,29 +1,32 @@
-# 卷中灯 RefLantern Lite 3.3.1 · Mac 与 Windows 免费试用
+# 卷中灯 RefLantern Lite 3.3.1 R3
 
-这次新增 Mac 版，Windows 安装包沿用上一版，已装 Windows Lite 3.3.1 的用户无需重装。两端均无需注册或激活。
+Mac 和 Windows 这次都更新了。两个平台采用相同的侧栏和三栏阅读布局，新增手动语料库。已安装旧版 Lite 的用户也请下载对应的 **R3** 安装包。免费试用，无需注册或激活。
 
-| 选择系统 | 安装文件 | 使用指南 |
+| 平台 | 安装包 | 使用指南 |
 | --- | --- | --- |
-| Mac · Apple 芯片，macOS 14 及以上 | **[下载 Mac Lite（ZIP，5.8 MiB）](https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-lite.2/reflantern-3.3.1-Lite-macOS-arm64.zip)** | [在线](https://github.com/LiuyiLab/reflantern/blob/main/macos/README.md) · [离线](https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-lite.2/reflantern-3.3.1-Lite-macOS-Guide.html) |
-| Windows 10 2004 及以上或 Windows 11 · x64 | **[下载 Windows Lite（EXE，67.5 MiB）](https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-lite.2/reflantern-3.3.1-Lite-Windows-x64-Setup.exe)** | [在线](https://github.com/LiuyiLab/reflantern/blob/main/windows/README.md) · [离线](https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-lite.2/reflantern-3.3.1-Lite-Windows-Guide.html) |
+| Apple 芯片 Mac · macOS 14 或更高版本 | **[下载 Mac Lite R3（ZIP，5.9 MiB）](https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-lite.3/reflantern-3.3.1-Lite-R3-macOS-arm64.zip)** | [在线](https://github.com/LiuyiLab/reflantern/blob/main/macos/README.md) · [离线](https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-lite.3/Mac-Lite-Guide.html) |
+| Windows x64 · Windows 10 2004 及以上，或支持 x64 仿真的 Windows 11 ARM64 | **[下载 Windows Lite R3（EXE，67.5 MiB）](https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-lite.3/reflantern-3.3.1-Lite-R3-Windows-x64-Setup.exe)** | [在线](https://github.com/LiuyiLab/reflantern/blob/main/windows/README.md) · [离线](https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-lite.3/Windows-Lite-Guide.html) |
 
-**第一次使用**
+[查看界面与使用说明](https://liuyilab.github.io/reflantern/#editions) · [下载 SHA-256 校验清单](https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-lite.3/SHA256SUMS)
 
-1. Mac 用户请先退出其他版本，解压 ZIP，将「卷中灯 reflantern Lite」拖入「应用程序」。不支持 Intel Mac。Windows 用户请运行 EXE，文献库界面需要 Microsoft Edge WebView2。
-2. 在「个人知识库」导入一个文件夹，检索 PDF 或 Office 文档，阅读单篇原文、记录笔记。无需安装模型。在本机打开 Zotero 并允许本机 API 访问后，可只读查看个人库题录和已索引文本。
-3. 如需本机问答，请在「本地模型」另行下载或导入模型和引擎。安装包不含大模型权重。下载组件需要联网，Windows 本机推理需支持 AVX2。
+## 从找到原文到保存摘录
 
-两端的 Lite 版都使用独立的本地记录，首次启动是空库。卸载后保留资料、记录和另行下载的模型。请只导入有权处理的文档。
+1. 在「研究首页」导入本机资料，按分类和题名找到文献，在右侧阅读原文。侧栏可以查看收藏夹和阅读历史。Zotero 入口已移到研究首页内，按需只读查看个人库。
+2. 选中文字并复制，点「手动摘录」，在空白正文框粘贴、核对出处并保存。在「语料库」可以按内容或出处查找、编辑、删除摘录。
+3. 使用时点所需条目的「复制原文」，再手动粘贴到目标文档。每次只复制一条正文，不附带出处。Lite 不自动提取文字、生成引文或写入文档。
 
-Lite 不含 Pro 科研项目、系统综述与原始研究工作区、论文写作、WPS 联动、批量全文分析或外部模型 API。
+检索、PDF 阅读和手动摘录无需模型。需要问答时，在「本地模型」另行下载或导入模型与引擎，然后打开「对话工作区」。安装包不含模型权重。Lite 不含 Pro 科研项目、论文写作、系统综述、WPS 联动、批量全文分析和外部模型 API。
 
-**安装前请核对 [SHA-256 校验清单](https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-lite.2/SHA256SUMS)**
+## 安装与升级
 
-Mac 应用采用本机临时签名，未经 Apple 公证。Windows 安装包未做商业代码签名。请遵循系统和所在单位的软件安装要求。
+- 更新前请先备份重要记录并退出旧版。Lite 独立保存本地数据，首次使用不会自动导入完整版资料。
+- Mac 请解压 ZIP，将「卷中灯 reflantern Lite.app」拖入「应用程序」。仅支持 Apple 芯片。应用使用本机临时签名，未经 Apple 公证。
+- Windows 请运行 EXE。此版安装器支持可运行 x64 应用的 Windows 11 ARM64 虚拟机。文献库需要 Microsoft Edge WebView2，模型推理还需要 AVX2 支持。安装包未做商业代码签名。
+- 请核对文件名和 SHA-256，按设备与所在单位的安全要求安装。GitHub 自动生成的 Source code 压缩包只含发布说明、指南、许可和校验清单，安装请使用上表的 ZIP 或 EXE。
 
-- Mac ZIP　`3481e739c57b4b206b2e57fa1098b26723480fe505b2c0219ed7cbb482f25860`
-- Windows EXE　`a246db5c4d583925ecf03312bcdb4df60acc2f179fc8300716975f8b18e778c3`
+| 安装包 | SHA-256 |
+| --- | --- |
+| Mac ZIP | `1c3617c5887e3556e05458d0fd0b21bfc4fe8088a6a880b78790dcac0dd341e1` |
+| Windows EXE | `e38ace902b1e5c4ff60decefe5b973b48084d3145be36bcb5b68a86fcc268393` |
 
-Mac 版已用合成资料验证界面操作、检索阅读、数据隔离和模型管理。问答使用本机模拟服务。Windows 版此前已在 Windows Server 2025 自动化环境验证安装、界面、文档处理、小型 GGUF 本机推理和卸载。大模型、真实 Zotero 库及 Windows 10/11 实机兼容性尚未全面验证。
-
-GitHub 自动生成的 Source code 压缩包仅收录本次发布说明、指南、许可与校验清单。安装请使用上表中的 ZIP 或 EXE。
+本版使用合成资料验证了 Mac 和 Windows 11 ARM64 虚拟机的阅读、手动摘录和界面操作。Windows 测试中曾出现一次 WebView2 启动超时，使用安装包还原文件连续复测四次通过。尚未覆盖所有 Windows 实机、升级安装环境和大模型配置。[反馈使用问题](https://github.com/LiuyiLab/reflantern/issues)时请隐去文件路径、个人信息和文献内容。
