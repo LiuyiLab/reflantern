@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" href="icon.png">
 <meta property="og:title" content="卷中灯 reflantern · 从文献找到原始证据">
 <meta name="description" content="卷中灯 reflantern 免费版准备中，在 Mac 或 Windows 本地管理文献、检索资料、核对引用。支持 Zotero 和批量改显示名，保留 PDF 原件。">
-<meta property="og:image" content="https://liuyilab.github.io/reflantern/reflantern-cover.jpg">
+<meta property="og:image" content="https://liuyilab.github.io/reflantern/reflantern-review-cover.jpg">
 <style>
 *{box-sizing:border-box}
 :root{color-scheme:dark;--mint:#7efada;--pale:#bbcee6}
@@ -26,7 +26,7 @@ section{display:grid;grid-template-columns:minmax(0,1fr) minmax(288px,23%);gap:2
 .player{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:16px;background:#050d1a;box-shadow:0 12px 42px #02081380}
 video{display:block;width:100%;height:100%;object-fit:contain}
 button{border:0;color:inherit;background:none;font:inherit;text-align:left;cursor:pointer}
-#start{display:none;position:absolute;inset:0;padding:0;width:100%;height:100%;background:#0b1533 url("reflantern-preview.webp") center/cover no-repeat}
+#start{display:none;position:absolute;inset:0;padding:0;width:100%;height:100%;background:#0b1533 url("reflantern-review-preview.webp") center/cover no-repeat}
 #start.active{display:block}
 button:focus-visible,a:focus-visible{outline:3px solid var(--mint);outline-offset:-3px}
 nav{padding:3px 0;display:grid;gap:3px}
@@ -83,7 +83,7 @@ time{flex:none}
 </style>
 <main>
 <header><strong><img src="icon.png" alt="">卷中灯 reflantern</strong>
-<div><a href="/">全部作品</a>　<a href="#film">观看新片 · 01:40</a>　<a href="https://github.com/LiuyiLab/reflantern">GitHub ↗</a></div></header>
+<div><a href="/">全部作品</a>　<a href="#film">观看新片 · 02:12</a>　<a href="https://github.com/LiuyiLab/reflantern">GitHub ↗</a></div></header>
 <div class="hero"><div>
 <small>macOS　·　Windows</small>
 <h1>读过的文献，<br>随时<em>回到原文。</em></h1>
@@ -96,51 +96,47 @@ time{flex:none}
 <div><h3>免费版 · 本地阅读</h3><p>计划保留文献库、Zotero、基础阅读、本地模型和基础问答。检索和整理无需下载模型。</p></div>
 <div><h3>Pro · 科研与写作</h3><p>计划提供科研项目、系统综述、原始研究溯源、论文写作、批量分析和多 API 自动切换。</p></div>
 </div>
-<div class="eyebrow">卷中灯 reflantern　/　科研实操　·　01:40</div>
-<h2>图注写着 107 人，分析记录却是 104 人。</h2>
-<p>交稿前，怎样查清这三个人的差距？跟着一项虚构的步态训练研究，整理文献、回看原句、比较证据，再从图注一路查到随访记录。</p>
+<div class="eyebrow">卷中灯 reflantern　/　审稿实操　·　02:12</div>
+<h2>“多走了 42 米”，跟谁比？</h2>
+<p>审稿人追问了一句话。一篇综述、四份报告，究竟有几项独立试验？跟着卷中灯查到原表，再看看那句“效果持续半年”还能不能写。</p>
 <section aria-label="视频与章节">
 <div><div class="player">
-<video id="film" controls playsinline preload="metadata" poster="reflantern-preview.webp" src="reflantern-720.mp4?voice=2" aria-label="卷中灯 reflantern 科研工作区演示，普通话解说，画面内含中文字幕" aria-describedby="film-note">
-<a href="reflantern.mp4?voice=2">下载演示视频</a></video>
+<video id="film" controls playsinline preload="metadata" poster="reflantern-review-preview.webp" src="reflantern-review-720.mp4?case=42" aria-label="卷中灯 reflantern 科研实操，跟随审稿意见核对步行距离，普通话解说，画面内含中文字幕" aria-describedby="film-note">
+<a href="reflantern-review.mp4?case=42">下载演示视频</a></video>
 <button id="start" type="button" aria-label="播放卷中灯 reflantern 科研演示"></button>
 </div>
 <p id="reader" aria-hidden="true"></p>
-<div class="links"><span>01:40　·　中文解说及字幕<select id="quality" aria-label="播放清晰度"><option value="reflantern-720.mp4">流畅 720p</option><option value="reflantern.mp4">高清 1080p</option></select></span><div><a href="reflantern.mp4?voice=2" download="reflantern.mp4">下载 1080p MP4</a><a href="reflantern.zh-Hans.srt" download>下载中文字幕</a></div></div>
-<p id="film-note">本片展示 Mac 3.3.1 完整版。免费版与 Pro 的功能规划请看<a href="#editions">版本说明</a>。</p></div>
+<div class="links"><span>02:12　·　中文解说及字幕<select id="quality" aria-label="播放清晰度"><option value="reflantern-review-720.mp4">流畅 720p</option><option value="reflantern-review.mp4">高清 1080p</option></select></span><div><a href="reflantern-review.mp4?case=42" download="reflantern-review.mp4">下载 1080p MP4</a><a href="reflantern-review.zh-Hans.srt" download>下载中文字幕</a></div></div>
+<p id="film-note">本片展示 Mac 3.3.1 完整版。免费版与 Pro 的功能规划请看<a href="#editions">版本说明</a>。<br><a href="reflantern.mp4?voice=2">另看功能总览 · 01:40</a>　文献库、精读、绘图与图注复核</p></div>
 <nav aria-label="选择章节播放">
-<button type="button" data-time="0"><time>00:00</time>三个人的差距</button>
-<button type="button" data-time="8"><time>00:08</time>从文件名到文献库</button>
-<button type="button" data-time="20.6"><time>00:20</time>主题、时间与关联</button>
-<button type="button" data-time="34.6"><time>00:34</time>精读与原句回查</button>
-<button type="button" data-time="47.7"><time>00:47</time>科研绘图工作室</button>
-<button type="button" data-time="52.6"><time>00:52</time>综述筛选与证据矩阵</button>
-<button type="button" data-time="65.5"><time>01:05</time>逐句绑定依据</button>
-<button type="button" data-time="70.4"><time>01:10</time>图注与分析记录</button>
-<button type="button" data-time="89.2"><time>01:29</time>本机与授权</button>
+<button type="button" data-time="0"><time>00:00</time>审稿人追问</button>
+<button type="button" data-time="13.4"><time>00:13</time>筛选文献</button>
+<button type="button" data-time="35.6"><time>00:35</time>识别重复人群</button>
+<button type="button" data-time="51.6"><time>00:51</time>核对原始表格</button>
+<button type="button" data-time="72.2"><time>01:12</time>解读两项试验</button>
+<button type="button" data-time="94.8"><time>01:34</time>回查半年随访</button>
+<button type="button" data-time="103.2"><time>01:43</time>改稿与溯源</button>
 </nav></section>
 <details id="transcript"><summary>阅读分章文字稿</summary>
-<p><button class="jump" type="button" data-time="0" aria-label="从 00:00 播放三个人的差距">00:00</button><b>三个人的差距</b>　图注写着 107 人，分析记录却是 104 人。差了三个人，交稿前怎么查？</p>
-<p><button class="jump" type="button" data-time="8" aria-label="从 00:08 播放从文件名到文献库">00:08</button><b>从文件名到文献库</b>　用卷中灯，我们从一篇论文开始。文件名再乱，也能先预览，再按年份和题名整理。改的是库里的显示名，原文件留在原处。</p>
-<p><button class="jump" type="button" data-time="20.6" aria-label="从 00:20 播放主题、时间与关联">00:20</button><b>主题、时间与关联</b>　换到主题图，看看这些文献聚成了哪几组。沿着时间轴，看看这个方向近几年有哪些新研究。选中一篇文章，相关的文献就围了过来。</p>
-<p><button class="jump" type="button" data-time="34.6" aria-label="从 00:34 播放精读与原句回查">00:34</button><b>精读与原句回查</b>　选这篇步态训练研究，先读主要结果。点一下段号，回到原文，核对这句话的上下文。这句话很关键。点加入语料，写稿时再用。</p>
-<p><button class="jump" type="button" data-time="47.7" aria-label="从 00:47 播放科研绘图工作室">00:47</button><b>科研绘图工作室</b>　打开科研绘图工作室，把研究设计画成一张图。</p>
-<p><button class="jump" type="button" data-time="52.6" aria-label="从 00:52 播放综述筛选与证据矩阵">00:52</button><b>综述筛选与证据矩阵</b>　做综述时，先把研究问题拆成几个关键词。从初筛到读完全文，逐篇记录取舍。在证据矩阵里，把纳入的研究放在一起比较。</p>
-<p><button class="jump" type="button" data-time="65.5" aria-label="从 01:05 播放逐句绑定依据">01:05</button><b>逐句绑定依据</b>　写下一个判断，选中这句话，绑定支持它的证据。</p>
-<p><button class="jump" type="button" data-time="70.4" aria-label="从 01:10 播放图注与分析记录">01:10</button><b>图注与分析记录</b>　再看这条图注，人数是从哪儿来的？点开已绑定的图注，沿着图表，追到分析记录。最初 120 人，排除 10 人，另有 6 人缺少随访。核对清楚了。最终纳入分析的，是 104 人。</p>
-<p><button class="jump" type="button" data-time="89.2" aria-label="从 01:29 播放本机与授权">01:29</button><b>本机与授权</b>　整理和检索可以留在本机，联网服务由你授权。卷中灯，让写下的每句话，都能找到来处。</p>
+<p><button class="jump" type="button" data-time="0" aria-label="从 00:00 播放审稿人追问">00:00</button><b>审稿人追问</b>　“居家训练让患者多走了 42 米，效果持续半年。”稿子刚交出去，审稿人就问了一句。这 42 米，是跟谁比的？</p>
+<p><button class="jump" type="button" data-time="13.4" aria-label="从 00:13 播放筛选文献">00:13</button><b>筛选文献</b>　打开卷中灯，看看当时选了哪几篇论文。我们要看的是，12 周后，两组的六分钟步行距离各改善了多少。四篇报告里，有一篇记录的是每天走了多少步。步数不能当成距离。把排除的理由记下来。</p>
+<p><button class="jump" type="button" data-time="35.6" aria-label="从 00:35 播放识别重复人群">00:35</button><b>识别重复人群</b>　还剩三篇。可这两篇，怎么连招募时间都一样？再看注册号。原来，随访的还是同一批人。把两篇归到同一项试验里，保留各自的结果。</p>
+<p><button class="jump" type="button" data-time="51.6" aria-label="从 00:51 播放核对原始表格">00:51</button><b>核对原始表格</b>　现在，回到第一项试验的表二。训练组比自己多走了 42 米。对照组呢？也多走了 31 米。算下来，两组相差 11 米。把这个差值，连同置信区间和原文页码，一起存下来。</p>
+<p><button class="jump" type="button" data-time="72.2" aria-label="从 01:12 播放解读两项试验">01:12</button><b>解读两项试验</b>　看这条横线。它跨过了零，差异还不确定。另一项试验，也测了 12 周，两组相差 21 米。假设两项试验的真实效应相同，我们在软件外复算。合起来，训练组比对照组平均多改善了 16 米。</p>
+<p><button class="jump" type="button" data-time="94.8" aria-label="从 01:34 播放回查半年随访">01:34</button><b>回查半年随访</b>　那，半年后呢？随访报告只追踪了训练组，没法再比较两组。</p>
+<p><button class="jump" type="button" data-time="103.2" aria-label="从 01:43 播放改稿与溯源">01:43</button><b>改稿与溯源</b>　所以，删掉“持续半年”，把比较对象和时间写清楚。选中修改后的结论，绑定这次合并的依据。点开这句话，就能沿着项目图谱，查回两项试验的原文。现在，我们可以回答审稿人了。卷中灯，让写下的每句话，都能找到来处。</p>
 </details>
-<footer>演示使用卷中灯 reflantern Mac 3.3.1 的文献研究界面，在隔离环境中加载虚构文献与模拟项目。操作片段与界面关键帧经过剪辑，叠加了指针、局部放大与字幕。<br>
-片中模拟改稿回读。软件提示已绑定的文字发生变化，作者沿记录核对人数后手动修订图注。文献、人数和结果仅为操作示例。<br>
-普通话旁白由本机 Kokoro 合成，配乐由 Sound 生成。<a href="https://github.com/LiuyiLab/reflantern">查看项目说明 ↗</a></footer>
+<footer>画面取自卷中灯 reflantern Mac 3.3.1 的科研界面，以隔离环境中的虚构文献演示筛选、分组、记录结果和逐句溯源。操作画面经过剪辑、放大和指针标注。<br>
+案例及研究数据均为虚构。森林图和步行标尺是本片图解，合并数值按共同效应模型在软件外复算。<br>
+普通话旁白由本机 Kokoro 合成，原创配乐由 Sound 生成。<a href="https://github.com/LiuyiLab/reflantern">查看项目说明 ↗</a></footer>
 </main>
 <script>
 const player=document.getElementById('film'),start=document.getElementById('start'),buttons=[...document.querySelectorAll('nav button')];
 const quality=document.getElementById('quality');
 const request=Number(new URLSearchParams(location.search).get('t'));
-let resume=Number.isFinite(request)&&request>0&&request<100 ? request : 0;
+let resume=Number.isFinite(request)&&request>0&&request<132 ? request : 0;
 start.classList.add('active');
-const captions=[[0,"图注写着 107 人，分析记录却是 104 人。"],[5.0,"差了三个人，交稿前怎么查？"],[8,"用卷中灯，我们从一篇论文开始。"],[11.5,"文件名再乱，也能先预览，再按年份和题名整理。"],[16.4,"改的是库里的显示名，原文件留在原处。"],[20.6,"换到主题图，看看这些文献聚成了哪几组。"],[25,"沿着时间轴，看看这个方向近几年有哪些新研究。"],[30,"选中一篇文章，相关的文献就围了过来。"],[34.6,"选这篇步态训练研究，先读主要结果。"],[38.5,"点一下段号，回到原文，核对这句话的上下文。"],[43.1,"这句话很关键。点加入语料，写稿时再用。"],[47.7,"打开科研绘图工作室，把研究设计画成一张图。"],[52.6,"做综述时，先把研究问题拆成几个关键词。"],[57.1,"从初筛到读完全文，逐篇记录取舍。"],[60.9,"在证据矩阵里，把纳入的研究放在一起比较。"],[65.5,"写下一个判断，选中这句话，绑定支持它的证据。"],[70.4,"再看这条图注，人数是从哪儿来的？"],[75,"点开已绑定的图注，沿着图表，追到分析记录。"],[79.6,"最初 120 人，排除 10 人，另有 6 人缺少随访。"],[84.6,"核对清楚了。最终纳入分析的，是 104 人。"],[89.2,"整理和检索可以留在本机，联网服务由你授权。"],[94.3,"卷中灯，让写下的每句话，都能找到来处。"]];
+const captions=[[0.0, "“居家训练让患者多走了 42 米，效果持续半年。”"], [5.6, "稿子刚交出去，审稿人就问了一句。"], [10.0, "这 42 米，是跟谁比的？"], [13.4, "打开卷中灯，看看当时选了哪几篇论文。"], [18.3, "我们要看的是，12 周后，两组的六分钟步行距离各改善了多少。"], [25.1, "四篇报告里，有一篇记录的是每天走了多少步。"], [30.4, "步数不能当成距离。把排除的理由记下来。"], [35.6, "还剩三篇。可这两篇，怎么连招募时间都一样？"], [41.0, "再看注册号。原来，随访的还是同一批人。"], [46.2, "把两篇归到同一项试验里，保留各自的结果。"], [51.6, "现在，回到第一项试验的表二。"], [55.6, "训练组比自己多走了 42 米。对照组呢？"], [60.6, "也多走了 31 米。算下来，两组相差 11 米。"], [66.0, "把这个差值，连同置信区间和原文页码，一起存下来。"], [72.2, "看这条横线。它跨过了零，差异还不确定。"], [77.4, "另一项试验，也测了 12 周，两组相差 21 米。"], [83.8, "假设两项试验的真实效应相同，我们在软件外复算。"], [89.8, "合起来，训练组比对照组平均多改善了 16 米。"], [94.8, "那，半年后呢？"], [97.6, "随访报告只追踪了训练组，没法再比较两组。"], [103.2, "所以，删掉“持续半年”，把比较对象和时间写清楚。"], [109.2, "选中修改后的结论，绑定这次合并的依据。"], [114.5, "点开这句话，就能沿着项目图谱，查回两项试验的原文。"], [120.9, "现在，我们可以回答审稿人了。"], [125.6, "卷中灯，让写下的每句话，都能找到来处。"]];
 const reader=document.getElementById('reader');
 function sync(){
  const caption=captions.filter(cue=>cue[0]<=player.currentTime).pop();
@@ -162,7 +158,7 @@ start.onclick=()=>go(player.ended?0:resume);
 quality.onchange=()=>{
  const at=player.ended?0:player.readyState?player.currentTime:resume;
  const playing=!player.paused;
- player.src=quality.value+'?voice=2';
+ player.src=quality.value+'?case=42';
  go(at,playing);
 };
 for(const btn of document.querySelectorAll('button[data-time]'))btn.onclick=()=>{
