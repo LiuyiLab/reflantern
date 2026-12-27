@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>卷中灯 RefLantern Lite · Windows 使用指南</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f7fc;color:#182e50;margin:0;font:16px/1.8 "Microsoft YaHei UI","PingFang SC",system-ui,sans-serif}main{max-width:880px;margin:0 auto;padding:40px 5% 60px}header{border-bottom:1px solid #d5def2;padding-bottom:24px}header b{color:#3855b5;letter-spacing:.06em}h1{font-size:clamp(26px,5vw,37px);line-height:1.35;margin:15px 0}h2{font-size:21px;margin:28px 0 10px}p{margin:6px 0}a{color:#284bb0;text-underline-offset:4px}aside{background:#e7edfd;padding:14px 20px;border-radius:12px}ol{padding-left:25px}li{padding-left:4px;margin:7px 0}small{font-size:14px;color:#465c80}strong{color:#234695}footer{margin-top:36px}code{word-break:break-all}nav{display:flex;flex-wrap:wrap;gap:5px 20px}
+</style>
+<main>
+<header><b>卷中灯 RefLantern Lite　/　Windows x64　3.3.1</b>
+<h1>从一篇文献开始</h1>
+<p>免费试用，无需注册或激活。先用自己的小样本文件夹体验检索和阅读，无需下载模型。</p>
+<nav><a href="#start">导入与阅读</a><a href="#zotero">使用 Zotero</a><a href="#model">本机问答</a><a href="#data">数据与卸载</a></nav></header>
+<h2>安装前</h2>
+<p>适用于 Windows 10 2004 及以上版本或 Windows 11 的 x64 电脑。文献库界面需要 Microsoft Edge WebView2 运行时。程序内含 .NET 运行组件，不含大模型权重。安装包未做商业代码签名，请从项目发布页下载并核对 SHA-256，遵循所在单位的软件安装要求。</p>
+<h2 id="start">导入、检索和阅读</h2>
+<ol><li>打开 <strong>个人知识库 → 导入文件夹</strong>，选择获准处理的目录，等待索引完成。可按需点「立即同步」。</li>
+<li>打开 <strong>文献库 · Zotero</strong>，用题名、作者或关键词查找，点击一条结果查看正文。PDF 可进入阅读器，按页核对摘录和笔记。</li>
+<li>扫描件可能没有可检索文字。涉及数据、图表、剂量或引用时，请核对原文。</li></ol>
+<h2 id="zotero">只读查看 Zotero 个人库</h2>
+<p>启动本机 Zotero，在其设置中允许本机 API 访问。打开「文献库 · Zotero」中的 Zotero 页签，选择题录。正文依赖 Zotero 已建立的全文索引；也可以跳回原条目。Lite 不会改名、移动附件或写回分类。</p>
+<h2 id="model">按需启用本机问答</h2>
+<ol><li>进入「本地模型」，选择模型和保存目录。文字问答可以从 4B 或 9B 开始，先查看资源大小和许可。模型下载需要联网，也可从文件夹导入匹配的离线组件。</li>
+<li>安装完成后选择问答模型，点「保存选择」。回到「对话工作区」提问，或在「个人知识库」中点「使用知识库提问」。运行本地模型需要处理器支持 AVX2，实际速度取决于硬件、模型和资料长度。</li>
+<li>任务结束后，可在「本地模型」选择「释放模型」。只做资料整理时可选择「关闭推理」。</li></ol>
+<aside>Lite 提供基础检索、单篇阅读和本机问答。不含 Pro 科研项目、综述与原始研究工作区、论文写作、WPS 联动、批量全文分析、外部模型 API 或支付激活入口。</aside>
+<h2 id="data">试用数据与卸载</h2>
+<p>Lite 使用单独的安装目录、快捷方式和本地记录目录 <code>%LOCALAPPDATA%\MuseGlimmerLite</code>。首次打开显示独立的空库，不会自动接入旧版的知识库或接口配置。为避免影响旧版，建议使用独立模型目录。不要移除其他程序仍在使用的共享模型。</p>
+<p>在 Windows 设置的应用列表中卸载「卷中灯 reflantern Lite」。卸载程序保留本地记录、原始资料和另行下载的模型。共享电脑试用请使用合成资料。</p>
+<footer><small>卷中灯 RefLantern Lite　·　<a href="https://github.com/LiuyiLab/reflantern/releases/tag/v3.3.1-lite.1">发布与校验</a>　·　<a href="https://github.com/LiuyiLab/reflantern">项目说明</a></small></footer>
+</main></html>
