@@ -28,7 +28,7 @@ for line in source.splitlines():
     anchor=f' id="step{section}"' if tag=='h2' else ''
     html.append(f'<{tag}{anchor}>{text}</{tag}>')
     if tag=='h1':
-        links=['批量改名','安装应用','模型与环境','首次对话','个人知识库','导入与移除','智能混合检索','文献研究','常见问题']
+        links=['研究工作区','批量改名','安装应用','模型与环境','首次对话','个人知识库','导入与移除','智能混合检索','文献研究','常见问题']
         html.append('<nav>'+''.join(f'<a href="#step{i}">{name}</a>' for i,name in enumerate(links,1))+'</nav>')
 assert section==len(links)
 html.append('<footer><a href="https://github.com/LiuyiLab/reflantern">项目首页 ↗</a></footer>')
