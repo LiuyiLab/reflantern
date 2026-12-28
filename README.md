@@ -1,36 +1,35 @@
-<p align="center"><img src="windows/icon.png" width="100" alt="卷中灯 reflantern"></p>
+<p align="center"><img src="https://liuyilab.github.io/reflantern/lite-r4-icon.png" width="100" alt="卷中灯 reflantern"></p>
 <h1 align="center">卷中灯 RefLantern Lite</h1>
-<p align="center">在本机查找文献、保存摘录，向自己的资料提问。</p>
-<p align="center"><a href="https://liuyilab.github.io/reflantern/">产品主页与双平台截图</a> · <a href="https://github.com/LiuyiLab/reflantern/releases/tag/v3.3.1-lite.3">发布说明</a> · <a href="https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-lite.3/SHA256SUMS">SHA-256 校验文件</a></p>
+<p align="center">从本机文献找到原文，比较研究结果，向自己的资料提问。</p>
+<p align="center"><a href="https://liuyilab.github.io/reflantern/">产品主页与双平台截图</a> · <a href="https://github.com/LiuyiLab/reflantern/releases/tag/v3.3.1-lite.4">发布说明</a> · <a href="https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-lite.4/SHA256SUMS">SHA-256 校验文件</a></p>
 <p align="center">我是卷中灯 reflantern 的开发者 Ethan。我已入驻<a href="https://afdian.com/a/reflantern">爱发电</a>，将在那里分享开发进展和使用方法。</p>
 
-## 免费试用版 · 3.3.1 Lite R3
+## 免费试用版 · 3.3.1 Lite R4
 
 | 安装包 | 系统要求 | 使用指南 |
 | --- | --- | --- |
-| **[下载 Mac Lite R3（ZIP，5.9 MiB）](https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-lite.3/reflantern-3.3.1-Lite-R3-macOS-arm64.zip)** | Apple 芯片 Mac，macOS 14 或更高版本 | [在线](macos/README.md) · [离线](https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-lite.3/Mac-Lite-Guide.html) |
-| **[下载 Windows Lite R3（EXE，67.5 MiB）](https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-lite.3/reflantern-3.3.1-Lite-R3-Windows-x64-Setup.exe)** | Windows 10 2004 及以上的 x64 系统，或支持 x64 仿真的 Windows 11 ARM64，需 WebView2 | [在线](windows/README.md) · [离线](https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-lite.3/Windows-Lite-Guide.html) |
+| **[下载 Mac Lite R4（ZIP，6.0 MiB）](https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-lite.4/reflantern-3.3.1-Lite-R4-macOS-arm64.zip)** | Apple 芯片 Mac，macOS 14 或更高版本 | [在线](macos/README.md) · [离线](https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-lite.4/Mac-Lite-Guide.html) |
+| **[下载 Windows Lite R4（EXE，68.1 MiB）](https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-lite.4/reflantern-3.3.1-Lite-R4-Windows-x64-Setup.exe)** | Windows 10 2004 及以上的 x64 系统，或支持 x64 仿真的 Windows 11 ARM64，需 WebView2 | [在线](windows/README.md) · [离线](https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-lite.4/Windows-Lite-Guide.html) |
 
-**Mac 和 Windows 均已更新。** 旧版 Lite 用户请先备份重要记录、退出旧版，下载上表中的 R3 安装包。免费试用，无需注册、激活或填写 API 密钥。
+**升级前请先备份。** 如果在 R3 的语料库里保存过手动摘录，请先在旧版中复制需要的内容。R4 保留原有数据，但已移除查看和新增摘录的入口。
 
-### 先找到原文，再保存摘录
+### R4 有哪些变化
 
-- **研究首页**　两端采用相同的侧栏。导入 PDF 或 Office 文档后，左侧选分类，中间选题名，右侧看原文。可收藏文献、回看阅读历史，也能进入单篇 PDF 阅读器做批注。
-- **手动语料库**　自行复制原文，点「手动摘录」后粘贴保存。可按文字或出处查找。点「复制原文」只复制当前一条正文，再自行粘贴到文档。Lite 不自动摘取段落、生成引文或写入文档。
-- **Zotero**　入口在「研究首页」内。启动本机 Zotero 并允许本机 API 访问后，可只读查看个人库题录和已索引的文本。
-- **本机问答**　检索、阅读和摘录无需安装模型。要向资料提问，请在「本地模型」下载或导入组件，再回到「对话工作区」。安装包不含模型权重，下载组件需要联网。
+Mac 和 Windows 都换上了新的 Lite 图标，沿用各自正式版的界面。Lite 移除了「文献检索」「学术写作」「语料库」三个独立模块，仍可在已有资料库中搜索文献。 免费试用，无需注册或激活。
 
-[查看三栏阅读](https://liuyilab.github.io/reflantern/lite-r3-mac-reading.png) · [查看手动语料库](https://liuyilab.github.io/reflantern/lite-r3-corpus.png) · [查看对话工作区](https://liuyilab.github.io/reflantern/lite-r3-win-chat.png)
+- **阅读文献**　从文件夹添加资料，按分类浏览，在文献库中搜索题名、作者或关键词。打开 PDF 做批注，再从收藏夹和阅读历史回到原文。
+- **整理研究项目**　选择文献，记录筛选理由，把结果和原文页码放进证据矩阵。Mac 侧栏的「研究项目」沿用正式版的 Pro 标记，Lite 也能打开。
+- **对话、翻译与文献问答**　安装包不含模型权重。检索本地资料和阅读原文无需模型。对话、翻译和文献问答可使用另行配置的本机模型，也可按需授权外部 API。 在「模型与 API」中管理模型和授权。联网补充、Zotero 访问和 MCP 共享分别设置。
 
-Lite 不含 Pro 科研项目、系统综述与原始研究工作区、论文写作、WPS 联动、批量全文分析和外部模型 API。
+[Mac 三栏阅读](https://liuyilab.github.io/reflantern/lite-r4-mac-reading.png)　·　[Windows 对话](https://liuyilab.github.io/reflantern/lite-r4-win-chat.png)　·　[研究项目](https://liuyilab.github.io/reflantern/lite-r4-project.png)
 
-## 安装提示
+### 安装提示
 
-- **Mac**　请先退出其他版本的卷中灯或 Glimmer，解压 ZIP，将「卷中灯 reflantern Lite」拖入「应用程序」。使用本机临时签名，未经 Apple 公证，不支持 Intel Mac。
-- **Windows**　运行 EXE。安装器支持可运行 x64 应用的 Windows 11 ARM64 虚拟机。本机推理还需 AVX2，使用虚拟机时请核实处理器支持。安装包未做商业代码签名。
-- **数据与校验**　请核对 [SHA-256](https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-lite.3/SHA256SUMS)，按设备和所在单位的安全要求安装。首次使用 Lite 时是独立空库，不会自动导入完整版资料。卸载后保留本地记录、资料和另行下载的模型。
+- **Mac**　退出已运行的卷中灯或 Glimmer，解压 ZIP，将「卷中灯 reflantern Lite.app」拖入「应用程序」。请保留完整版，避免同时运行。不支持 Intel Mac。
+- **Windows**　退出旧版 Lite，运行以 Setup.exe 结尾的安装程序。虚拟机中请分别核对 x64 应用仿真和本机推理所需的处理器指令支持。
+- **数据和校验**　请先核对 [SHA-256](https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-lite.4/SHA256SUMS)。Mac 版使用本机临时签名，未经 Apple 公证。Windows 安装包未做商业代码签名，本机推理需要 AVX2 支持。请遵守设备和所在单位的安全要求。 Lite 独立保存记录，不自动导入完整版资料。
 
-完整版下载入口仍暂停。下方演示和历史源码介绍旧版功能，Lite 的使用范围请参阅上方指南。
+完整版下载入口仍暂停。下方的历史演示和构建资料对应旧版，Lite 的使用范围请以上方指南为准。
 
 <details>
 <summary>查看旧版 Mac 和 Windows 的使用说明、历史演示与构建资料</summary>

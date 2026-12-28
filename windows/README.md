@@ -1,47 +1,45 @@
-[← 返回项目首页](../README.md)　·　[Mac Lite 指南](../macos/README.md)　·　[下载离线指南](https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-lite.3/Windows-Lite-Guide.html)
+[← 返回项目首页](../README.md)　·　[Mac Lite 指南](../macos/README.md)　·　[下载离线指南](https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-lite.4/Windows-Lite-Guide.html)
 
-# 卷中灯 RefLantern Lite 3.3.1 R3 · Windows
+# 卷中灯 RefLantern Lite 3.3.1 R4 · Windows
 
-**[下载 Windows Lite R3（EXE，67.5 MiB）](https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-lite.3/reflantern-3.3.1-Lite-R3-Windows-x64-Setup.exe)**　·　[发布说明](https://github.com/LiuyiLab/reflantern/releases/tag/v3.3.1-lite.3)　·　[SHA-256 校验文件](https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-lite.3/SHA256SUMS)
+**[下载 Windows Lite R4（EXE，68.1 MiB）](https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-lite.4/reflantern-3.3.1-Lite-R4-Windows-x64-Setup.exe)**　·　[发布说明](https://github.com/LiuyiLab/reflantern/releases/tag/v3.3.1-lite.4)　·　[SHA-256 校验文件](https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-lite.4/SHA256SUMS)
 
 适用于 **Windows 10 2004 及以上的 x64 系统，或支持 x64 仿真的 Windows 11 ARM64**，包括支持运行 x64 应用的 Windows 11 ARM64 虚拟机。文献库需要 Microsoft Edge WebView2。无需注册、激活或填写 API 密钥。
 
+**升级前请先备份。** 如果在 R3 的语料库里保存过手动摘录，请先在旧版中复制需要的内容。R4 保留原有数据，但已移除查看和新增摘录的入口。
+
 ## 安装或升级
 
-1. 更新前请先备份重要记录并退出旧版。在下载文件夹打开 PowerShell，运行下面的命令。将结果与 [SHA256SUMS](https://github.com/LiuyiLab/reflantern/releases/download/v3.3.1-lite.3/SHA256SUMS) 中同名 EXE 的 SHA-256 逐位比较。若不一致，请停止安装。
-2. 运行 R3 安装器。安装包未做商业代码签名，请遵循设备和所在单位的安全要求。旧安装器如提示系统版本不受支持，请核对下载文件名是否含 R3，并确认 Windows 版本和 x64 应用支持情况。
+1. 在下载文件夹打开 PowerShell，运行下方命令。与校验文件中同名安装包的 SHA-256 核对，不一致时请停止安装。
+2. 退出旧版 Lite，运行以 Windows-x64-Setup.exe 结尾的安装程序。安装包未做商业代码签名，请遵守设备和所在单位的安全要求。若提示不支持当前 Windows 版本，请先核对系统版本和运行 x64 应用的能力。
 
 ```powershell
-Get-FileHash -Algorithm SHA256 .\reflantern-3.3.1-Lite-R3-Windows-x64-Setup.exe
+Get-FileHash -Algorithm SHA256 .\reflantern-3.3.1-Lite-R4-Windows-x64-Setup.exe
 ```
 
-## 在研究首页阅读
+## 在本机查找与阅读
 
-点「添加文件夹」导入资料。先选分类，再点题名，在右侧查看原文。可收藏文献、查看阅读历史，或进入 PDF 阅读器做批注。可在「个人知识库」管理文件夹和同步。
+在「个人知识库」关联文件夹，确认扫描范围。点「文献库 · Zotero」查看文献，也可从「研究首页」进入项目。 选分类，点题名，核对原文。可搜索题名、作者或关键词，收藏文献，回看阅读历史，打开 PDF 做批注。扫描件未必有可搜索的文字。[查看 Windows 对话界面](https://liuyilab.github.io/reflantern/lite-r4-win-chat.png)
 
-先启动本机 Zotero 并允许本机 API 访问。在「研究首页」切换到「Zotero」页签，查看个人库题录和已索引文本。可跳回原条目，Lite 不移动附件或写回分类。
+Mac 和 Windows 都换上了新的 Lite 图标，沿用各自正式版的界面。Lite 移除了「文献检索」「学术写作」「语料库」三个独立模块，仍可在已有资料库中搜索文献。
 
-## 使用手动语料库
+## 比较多篇文献
 
-1. 阅读时选中所需段落并复制，点「手动摘录」，把文字粘贴到空白编辑框，核对出处后保存。也可以直接在「语料库」新建一条摘录。
-2. 可以按文字或出处查找、编辑、逐条删除。写作时点「复制原文」，再手动粘贴到目标文档。每次只复制这一条正文，不附带出处。
-3. 摘录保存在当前知识库。与本机文献关联的条目会随私密来源隐藏，独立手填的条目需自行管理。Lite 不会自动读取剪贴板、提取段落、生成引文或写入文档。
+在「研究首页」打开研究项目。 新建项目，选取文献，记录筛选理由。提取结果时附上原文页码，再在证据矩阵中比较各篇研究。批量分析和知识图谱仍可使用。[查看研究项目示例](https://liuyilab.github.io/reflantern/lite-r4-project.png)
 
-[查看语料库截图](https://liuyilab.github.io/reflantern/lite-r3-corpus.png) · [查看对话工作区](https://liuyilab.github.io/reflantern/lite-r3-win-chat.png)
+## 对话、翻译和文献问答
 
-## 在本机提问
+安装包不含模型权重。检索本地资料和阅读原文无需模型。对话、翻译和文献问答可使用另行配置的本机模型，也可按需授权外部 API。 在「模型与 API」先查看模型大小和可用空间，再下载或导入组件。选定模型后，在对话中提出问题或指定翻译的目标语言。针对文献提问时，请选定资料范围，回答后按引用核对原文。**Windows 本机推理需要 AVX2。** 虚拟机可以运行安装器时，还需另行核对指令集支持。
 
-检索、阅读和摘录无需模型。需要问答时，在「本地模型」下载或导入模型与引擎，保存选择后回到「对话工作区」。安装包不含模型权重，下载组件需要联网。**本机推理需要 AVX2。** 虚拟机可运行安装器并不保证能运行本地模型。
-
-Lite 不含 Pro 科研项目、系统综述与原始研究工作区、论文写作、WPS 联动、批量全文分析和外部模型 API。
+只需本地处理时，请保持仅本机设置。启用外部模型前请核对服务地址、任务授权和费用。联网补充、Zotero、MCP 共享均单独授权。通过 Zotero 写回分类时请核对预览并确认。
 
 ## 数据与卸载
 
-程序默认安装在 `%LOCALAPPDATA%\Programs\RefLantern-Lite`。本地索引、摘录及对话保存在 `%LOCALAPPDATA%\MuseGlimmerLite` 下，没有额外加密。首次使用 Lite 时为独立空库，不自动导入完整版资料。请只导入有权处理的资料。
+程序默认安装在 `%LOCALAPPDATA%\Programs\RefLantern-Lite`。本地索引及对话保存在 `%LOCALAPPDATA%\MuseGlimmerLite` 下，没有额外加密。首次使用 Lite 时为独立空库，不自动导入完整版资料。请只导入有权处理的资料。
 
 在 Windows 设置中的应用列表卸载 Lite 后，本地记录、原件和另行下载的模型会保留。请勿移除其他程序仍在使用的模型文件。
 
-本次在 Windows 11 Pro ARM64 虚拟机以合成文档验证了界面、阅读和语料库操作。[反馈问题](https://github.com/LiuyiLab/reflantern/issues)时请隐去个人信息、文件路径和文献内容。
+[反馈问题](https://github.com/LiuyiLab/reflantern/issues)时请隐去个人信息、文件路径和文献内容。
 
 <details>
 <summary>已安装旧版？展开 Windows 3.3.1 R2 完整版说明（下载暂停）</summary>
